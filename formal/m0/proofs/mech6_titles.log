@@ -1,0 +1,43 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m0/hls_sha256.spthy -D=ClientChecksTitle -D=UniqueTitles --output=<ARCHIVE>/formal/m0/proofs/mech6_titles.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m0/hls_sha256.spthy
+
+  output:          <ARCHIVE>/formal/m0/proofs/mech6_titles.spthy
+  processing time: 2.76s
+  
+  WARNING: 1 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  keys_secret (all-traces): verified (8 steps)
+  exec_association (exists-trace): verified (13 steps)
+  exec_protected_get (exists-trace): verified (20 steps)
+  agreement_client_noninj (all-traces): verified (10 steps)
+  agreement_client_injective (all-traces): verified (24 steps)
+  agreement_meter_noninj (all-traces): verified (10 steps)
+  agreement_meter_injective (all-traces): verified (24 steps)
+  agreement_meter_weak (all-traces): verified (10 steps)
+  request_authenticity (all-traces): verified (8 steps)
+  response_binding (all-traces): verified (9 steps)
+  value_secrecy (all-traces): verified (6 steps)
+  attack_reflection (exists-trace): falsified - no trace found (10 steps)
+  attack_parallel_session (exists-trace): falsified - no trace found (10 steps)
+  attack_unauthenticated_request (exists-trace): falsified - no trace found (8 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M0_HLS_SHA256] Theory loaded
+[Theory DLMS_M0_HLS_SHA256] Theory translated
+[Theory DLMS_M0_HLS_SHA256] Derivation checks started
+[Theory DLMS_M0_HLS_SHA256] Derivation checks ended
+[Theory DLMS_M0_HLS_SHA256] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 116948

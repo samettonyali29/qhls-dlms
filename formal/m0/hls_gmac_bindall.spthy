@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Samet Tonyalı
+theory DLMS_M0_HLS_GMAC_BindAll
+begin
+
+/*
+  M0 part 1, variant: f() covers both system titles and both challenges, the shape of mechanisms 6
+  and 7 (rules H6, H7). NOT the standard for mechanism 5.
+  Shared text: m0_prelude.inc (setup, compromise, passes 1-2) and m0_app.inc (first
+  application exchange and all lemmas). Only the three rules below differ between variants,
+  so the f() definitions can be compared side by side. See README.md.
+*/
+
+#include "m0_prelude.inc"
+
+/* ---------------------------------------------------------------- passes 3 and 4: f() */
+rule C3_Action:
+  let f3 = <'SC10', icc, gmac(ek, <$STc, icc>, <'SC10', ak, <$STc, STs, stoc, ctos>>)> in
+  [ StC1($C, $ks, $STc, ctos), !KeySet($ks, ek, ak), In(<'AARE', STs, stoc>), In(icc) ]
+  --[ C_Pass3($C, $ks, $STc, STs, ctos, stoc), C_Chal(stoc, ctos), C_Peer($ks, STs) ]->
+  [ Out(<'ACTION_REQ', f3>), StC2($C, $ks, $STc, STs, ctos, stoc) ]
+
+rule S4_Associate:
+  let f3 = <'SC10', icc, gmac(ek, <STc, icc>, <'SC10', ak, <STc, $STs, stoc, ctos>>)>
+      f4 = <'SC10', ics, gmac(ek, <$STs, ics>, <'SC10', ak, <$STs, STc, ctos, stoc>>)>
+  in
+  [ StS1($S, $ks, $STs, STc, ctos, stoc), !KeySet($ks, ek, ak),
+    In(<'ACTION_REQ', f3>), In(ics) ]
+  --[ S_Assoc($S, $ks, $STs, STc, ctos, stoc) ]->
+  [ Out(<'ACTION_RSP', f4>), !SrvAssoc($S, $ks, $STs, STc, ctos, stoc) ]
+
+rule C5_Accept:
+  let f4 = <'SC10', ics, gmac(ek, <STs, ics>, <'SC10', ak, <STs, $STc, ctos, stoc>>)> in
+  [ StC2($C, $ks, $STc, STs, ctos, stoc), !KeySet($ks, ek, ak), In(<'ACTION_RSP', f4>) ]
+  --[ C_Accept($C, $ks, $STc, STs, ctos, stoc) ]->
+  [ !CliAssoc($C, $ks, $STc, STs, ctos, stoc) ]
+
+#include "m0_exchange.inc"
+#include "m0_lemmas.inc"
+
+end

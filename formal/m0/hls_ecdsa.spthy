@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Samet Tonyalı
+theory DLMS_M0_HLS_ECDSA
+begin
+
+builtins: signing
+
+/*
+  M0 part 2: HLS mechanism 7 (ECDSA), rule H7.
+
+    pass 3 = Sign_C(ST_C || ST_S || StoC || CtoS)
+    pass 4 = Sign_S(ST_S || ST_C || CtoS || StoC)
+
+  Unlike mechanisms 3-6 there is no shared authentication secret: each device signs with its
+  own private key, and the peer's public key is fetched from a certificate indexed by system
+  title (rule H8). That is the structural difference this file exists to measure, so the
+  lemmas are the same ones used for mechanisms 5 and 6, from m0_lemmas_pk.inc, which differ
+  only in also excusing a revealed signing key.
+
+  The ciphering keys still protect the APDUs after association, so the application exchange
+  (m0_exchange.inc) and its lemmas are unchanged.
+
+  Extra flag:
+    RogueCert   certificates are not bound to the system title, so the adversary can register
+                a key of its own under any title (rule H8 off; baseline item 13)
+*/
+
+#include "m0_prelude.inc"
+
+/* ------------------------------------------- mechanism 7 credentials: signing keys */
+
+/* A provisioned device gets a signing key, and its certificate binds its system title to the
+   public key (rule H8). The public key is published. */
+rule Setup_Ltk_Meter:
+  [ !Meter($S, $STs, $ks), Fr(~sk) ]
+  --[ LtkUp($S, $STs), Once(<'ltk', $S>) ]->
+  [ !Ltk($S, $STs, ~sk), !PkTitle($STs, pk(~sk)), Out(pk(~sk)) ]
+
+rule Setup_Ltk_Client:
+  [ !Client($C, $STc, $ks), Fr(~sk) ]
+  --[ LtkUp($C, $STc), Once(<'ltk', $C>) ]->
+  [ !Ltk($C, $STc, ~sk), !PkTitle($STc, pk(~sk)), Out(pk(~sk)) ]
+
+rule Reveal_Ltk:
+  [ !Ltk($D, title, sk) ] --[ RevealLtk(title) ]-> [ Out(sk) ]
+
+#ifdef RogueCert
+/* Rule H8 switched off: nothing ties a certificate to a system title, so the adversary can
+   have a key of its own certified under somebody else's title (baseline item 13). */
+rule Rogue_Cert:
+  [ In(pkX), In(title) ] --[ RogueCert(title) ]-> [ !PkTitle(title, pkX) ]
+#endif
+
+/* ---------------------------------------------------------------- passes 3 and 4: f() */
+
+rule C3_Action:
+  let sig3 = sign(<$STc, STs, stoc, ctos>, skC) in
+  [ StC1($C, $ks, $STc, ctos), !Ltk($C, $STc, skC), In(<'AARE', STs, stoc>) ]
+  --[ C_Pass3($C, $ks, $STc, STs, ctos, stoc), C_Chal(stoc, ctos), C_Peer($ks, STs) ]->
+  [ Out(<'ACTION_REQ', sig3>), StC2($C, $ks, $STc, STs, ctos, stoc) ]
+
+rule S4_Associate:
+  let sig4 = sign(<$STs, STc, ctos, stoc>, skS) in
+  [ StS1($S, $ks, $STs, STc, ctos, stoc), !Ltk($S, $STs, skS),
+    !PkTitle(STc, pkC), In(<'ACTION_REQ', sig3>) ]
+  --[ Eq(verify(sig3, <STc, $STs, stoc, ctos>, pkC), true),
+      S_Assoc($S, $ks, $STs, STc, ctos, stoc) ]->
+  [ Out(<'ACTION_RSP', sig4>), !SrvAssoc($S, $ks, $STs, STc, ctos, stoc) ]
+
+rule C5_Accept:
+  [ StC2($C, $ks, $STc, STs, ctos, stoc), !PkTitle(STs, pkS), In(<'ACTION_RSP', sig4>) ]
+  --[ Eq(verify(sig4, <STs, $STc, ctos, stoc>, pkS), true),
+      C_Accept($C, $ks, $STc, STs, ctos, stoc) ]->
+  [ !CliAssoc($C, $ks, $STc, STs, ctos, stoc) ]
+
+#include "m0_exchange.inc"
+#include "m0_lemmas_pk.inc"
+
+end

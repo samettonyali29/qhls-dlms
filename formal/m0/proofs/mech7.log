@@ -1,0 +1,43 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m0/hls_ecdsa.spthy --output=<ARCHIVE>/formal/m0/proofs/mech7.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m0/hls_ecdsa.spthy
+
+  output:          <ARCHIVE>/formal/m0/proofs/mech7.spthy
+  processing time: 18.47s
+  
+  WARNING: 1 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  keys_secret (all-traces): verified (8 steps)
+  exec_association (exists-trace): verified (16 steps)
+  exec_protected_get (exists-trace): verified (24 steps)
+  agreement_client_noninj (all-traces): falsified - found trace (11 steps)
+  agreement_client_injective (all-traces): falsified - found trace (12 steps)
+  agreement_meter_noninj (all-traces): falsified - found trace (12 steps)
+  agreement_meter_injective (all-traces): falsified - found trace (13 steps)
+  agreement_meter_weak (all-traces): falsified - found trace (12 steps)
+  request_authenticity (all-traces): verified (108 steps)
+  response_binding (all-traces): verified (424 steps)
+  value_secrecy (all-traces): verified (28 steps)
+  attack_reflection (exists-trace): verified (8 steps)
+  attack_parallel_session (exists-trace): verified (10 steps)
+  attack_unauthenticated_request (exists-trace): falsified - no trace found (26 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M0_HLS_ECDSA] Theory loaded
+[Theory DLMS_M0_HLS_ECDSA] Theory translated
+[Theory DLMS_M0_HLS_ECDSA] Derivation checks started
+[Theory DLMS_M0_HLS_ECDSA] Derivation checks ended
+[Theory DLMS_M0_HLS_ECDSA] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 486936

@@ -1,0 +1,43 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m0/hls_gmac_bindboth.spthy -D=H3Check -D=ClientChecksTitle -D=UniqueTitles --output=<ARCHIVE>/formal/m0/proofs/bind_challenges.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m0/hls_gmac_bindboth.spthy
+
+  output:          <ARCHIVE>/formal/m0/proofs/bind_challenges.spthy
+  processing time: 3.25s
+  
+  WARNING: 1 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  keys_secret (all-traces): verified (8 steps)
+  exec_association (exists-trace): verified (13 steps)
+  exec_protected_get (exists-trace): verified (22 steps)
+  agreement_client_noninj (all-traces): verified (13 steps)
+  agreement_client_injective (all-traces): verified (27 steps)
+  agreement_meter_noninj (all-traces): falsified - found trace (9 steps)
+  agreement_meter_injective (all-traces): falsified - found trace (10 steps)
+  agreement_meter_weak (all-traces): falsified - found trace (9 steps)
+  request_authenticity (all-traces): verified (8 steps)
+  response_binding (all-traces): verified (9 steps)
+  value_secrecy (all-traces): verified (6 steps)
+  attack_reflection (exists-trace): falsified - no trace found (3 steps)
+  attack_parallel_session (exists-trace): falsified - no trace found (9 steps)
+  attack_unauthenticated_request (exists-trace): falsified - no trace found (8 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M0_HLS_GMAC_BindBoth] Theory loaded
+[Theory DLMS_M0_HLS_GMAC_BindBoth] Theory translated
+[Theory DLMS_M0_HLS_GMAC_BindBoth] Derivation checks started
+[Theory DLMS_M0_HLS_GMAC_BindBoth] Derivation checks ended
+[Theory DLMS_M0_HLS_GMAC_BindBoth] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 122368

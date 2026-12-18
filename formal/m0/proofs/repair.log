@@ -1,0 +1,2 @@
+<ARCHIVE>/formal/m0/../../_install/tamarin/bin/tamarin-prover --prove <ARCHIVE>/formal/m0/hls_gmac.spthy -D=H3Check -D=ClientChecksTitle -D=UniqueTitles -D=BindBoth --output=<ARCHIVE>/formal/m0/proofs/repair.spthy
+
