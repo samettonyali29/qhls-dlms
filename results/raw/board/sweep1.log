@@ -1,0 +1,13 @@
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_24_9600_128.elf), OpenOCD pid 356232, RTT 9090 log / 9091 bursts
+24MHz_9600_128: 90/90 associations completed with a protected read; 494 s
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_168_9600_128.elf), OpenOCD pid 356477, RTT 9090 log / 9091 bursts
+168MHz_9600_128: 90/90 associations completed with a protected read; 478 s
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_24_19200_512.elf), OpenOCD pid 356738, RTT 9090 log / 9091 bursts
+24MHz_19200_512: 90/90 associations completed with a protected read; 217 s
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_168_19200_512.elf), OpenOCD pid 357013, RTT 9090 log / 9091 bursts
+168MHz_19200_512: 90/90 associations completed with a protected read; 200 s
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_24_19200_128.elf), OpenOCD pid 357224, RTT 9090 log / 9091 bursts
+24MHz_19200_128: 90/90 associations completed with a protected read; 260 s
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_24_9600_512.elf), OpenOCD pid 357534, RTT 9090 log / 9091 bursts
+meter flashed (<ARCHIVE>/impl/fw/gurux_meter/gurux_meter_24_9600_512.elf), OpenOCD pid 358875, RTT 9090 log / 9091 bursts
+24MHz_9600_512: 90/90 associations completed with a protected read; 403 s
