@@ -1,0 +1,3 @@
+clock check: received bursts of >= 100 B span 1.0001 x the nominal byte time (32 bursts)
+assoc  frC  frS  I_C  I_S RR_C RR_S  bytes accept_s  wire_s  hes_s meter_s acc-meter med_hes_ms med_met_ms
+accept_s: first SNRM byte in to the last byte of the accepting frame out, at the STM32 UART; acc-meter: the same with zero meter turnaround (lower bound for any meter)
