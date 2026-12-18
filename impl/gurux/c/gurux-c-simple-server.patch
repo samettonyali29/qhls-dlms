@@ -1,0 +1,233 @@
+diff --git a/GuruxDLMSSimpleServerExample/src/main.c b/GuruxDLMSSimpleServerExample/src/main.c
+index 3eb0ae9..a244eb3 100644
+--- a/GuruxDLMSSimpleServerExample/src/main.c
++++ b/GuruxDLMSSimpleServerExample/src/main.c
+@@ -73,13 +73,21 @@ uint32_t SERIAL_NUMBER = 123456;
+ 
+ #define HDLC_HEADER_SIZE 17
+ #define HDLC_BUFFER_SIZE 128
++#ifdef DLMS_QHLS
++//Q-HLS: the largest APDU is the carriage (b) AARE of the Standard profile, 2,353 bytes (spec N2).
++#define PDU_BUFFER_SIZE 2560
++//A whole wrapper frame must fit in the frame buffer.
++#define FRAME_BUFFER_SIZE (8 + PDU_BUFFER_SIZE)
++#else
+ #define PDU_BUFFER_SIZE 512
++#define FRAME_BUFFER_SIZE (HDLC_BUFFER_SIZE + HDLC_HEADER_SIZE)
++#endif //DLMS_QHLS
+ #define WRAPPER_BUFFER_SIZE 8 + PDU_BUFFER_SIZE
+ //Buffer where frames are saved.
+-static unsigned char frameBuff[HDLC_BUFFER_SIZE + HDLC_HEADER_SIZE];
++static unsigned char frameBuff[FRAME_BUFFER_SIZE];
+ //Buffer where PDUs are saved.
+ static unsigned char pduBuff[PDU_BUFFER_SIZE];
+-static unsigned char replyFrame[HDLC_BUFFER_SIZE + HDLC_HEADER_SIZE];
++static unsigned char replyFrame[FRAME_BUFFER_SIZE];
+ //Define server system title.
+ static unsigned char SERVER_SYSTEM_TITLE[8] = { 0 };
+ static gxByteBuffer reply;
+@@ -106,6 +114,14 @@ static gxAssociationLogicalName associationNone;
+ static gxAssociationLogicalName associationLow;
+ static gxAssociationLogicalName associationHigh;
+ static gxAssociationLogicalName associationHighGMac;
++#ifdef DLMS_QHLS
++#include "qhls_glue.h"
++//Q-HLS (provisional mechanism 2.16.756.5.8.2.127), client SAP 0x30.
++static gxAssociationLogicalName associationQhls;
++static const char* qhlsKeyFile = NULL;
++//HDLC information field the meter offers (E5 sweeps: 128, 256, 512).
++static uint16_t qhlsInfoLength = 128;
++#endif //DLMS_QHLS
+ static gxRegister activePowerL1;
+ static gxScriptTable scriptTableGlobalMeterReset;
+ static gxScriptTable scriptTableDisconnectControl;
+@@ -126,6 +142,9 @@ static gxSecuritySetup securitySetupHighGMac;
+ //static gxObject* NONE_OBJECTS[] = { BASE(associationNone), BASE(ldn), BASE(sapAssignment), BASE(clock1) };
+ 
+ static gxObject* ALL_OBJECTS[] = { BASE(associationNone), BASE(associationLow), BASE(associationHigh), BASE(associationHighGMac), BASE(securitySetupHigh), BASE(securitySetupHighGMac),
++#ifdef DLMS_QHLS
++                                   BASE(associationQhls),
++#endif //DLMS_QHLS
+                                    BASE(ldn), BASE(sapAssignment), BASE(eventCode),
+                                    BASE(clock1), BASE(activePowerL1), BASE(pushSetup), BASE(scriptTableGlobalMeterReset), BASE(scriptTableDisconnectControl),
+                                    BASE(scriptTableActivateTestMode), BASE(scriptTableActivateNormalMode), BASE(loadProfile), BASE(eventLog), BASE(hdlc),
+@@ -648,7 +667,11 @@ int addAssociationHigh()
+     const unsigned char ln[6] = { 0, 0, 40, 0, 3, 255 };
+     if ((ret = INIT_OBJECT(associationHigh, DLMS_OBJECT_TYPE_ASSOCIATION_LOGICAL_NAME, ln)) == 0)
+     {
++#ifdef N4_HLS6 /* rule-source test N4: same association, mechanism 6 (HLS-SHA256) */
++        associationHigh.authenticationMechanismName.mechanismId = DLMS_AUTHENTICATION_HIGH_SHA256;
++#else
+         associationHigh.authenticationMechanismName.mechanismId = DLMS_AUTHENTICATION_HIGH;
++#endif
+         OA_ATTACH(associationHigh.objectList, ALL_OBJECTS);
+         BB_ATTACH(associationHigh.xDLMSContextInfo.cypheringInfo, CYPHERING_INFO, 0);
+         associationHigh.clientSAP = 0x12;
+@@ -704,6 +727,34 @@ int addAssociationHighGMac()
+     return ret;
+ }
+ 
++#ifdef DLMS_QHLS
++///////////////////////////////////////////////////////////////////////
++//Q-HLS association: the handshake runs in impl/c (spec §14); the session uses suite 0xF.
++///////////////////////////////////////////////////////////////////////
++int addAssociationQhls()
++{
++    int ret;
++    const unsigned char ln[6] = { 0, 0, 40, 0, 5, 255 };
++    if ((ret = INIT_OBJECT(associationQhls, DLMS_OBJECT_TYPE_ASSOCIATION_LOGICAL_NAME, ln)) == 0)
++    {
++        associationQhls.authenticationMechanismName.mechanismId = DLMS_AUTHENTICATION_QHLS;
++        associationQhls.applicationContextName.contextId = DLMS_APPLICATION_CONTEXT_NAME_LOGICAL_NAME_WITH_CIPHERING;
++        OA_ATTACH(associationQhls.objectList, ALL_OBJECTS);
++        associationQhls.clientSAP = 0x30;
++        associationQhls.xDLMSContextInfo.maxSendPduSize = associationQhls.xDLMSContextInfo.maxReceivePduSize = PDU_BUFFER_SIZE;
++        associationQhls.xDLMSContextInfo.conformance = (DLMS_CONFORMANCE)(DLMS_CONFORMANCE_BLOCK_TRANSFER_WITH_ACTION |
++            DLMS_CONFORMANCE_BLOCK_TRANSFER_WITH_SET_OR_WRITE |
++            DLMS_CONFORMANCE_BLOCK_TRANSFER_WITH_GET_OR_READ |
++            DLMS_CONFORMANCE_SET |
++            DLMS_CONFORMANCE_SELECTIVE_ACCESS |
++            DLMS_CONFORMANCE_ACTION |
++            DLMS_CONFORMANCE_MULTIPLE_REFERENCES |
++            DLMS_CONFORMANCE_GET);
++    }
++    return ret;
++}
++#endif //DLMS_QHLS
++
+ ///////////////////////////////////////////////////////////////////////
+ //This method adds security setup object for High authentication.
+ ///////////////////////////////////////////////////////////////////////
+@@ -1135,7 +1186,11 @@ int addIecHdlcSetup()
+     {
+         hdlc.communicationSpeed = DLMS_BAUD_RATE_9600;
+         hdlc.windowSizeReceive = hdlc.windowSizeTransmit = 1;
++#ifdef DLMS_QHLS
++        hdlc.maximumInfoLengthTransmit = hdlc.maximumInfoLengthReceive = qhlsInfoLength;
++#else
+         hdlc.maximumInfoLengthTransmit = hdlc.maximumInfoLengthReceive = 128;
++#endif //DLMS_QHLS
+         hdlc.inactivityTimeout = 120;
+         hdlc.deviceAddress = 0x10;
+     }
+@@ -1242,6 +1297,9 @@ int createObjects()
+         (ret = addAssociationLow()) != 0 ||
+         (ret = addAssociationHigh()) != 0 ||
+         (ret = addAssociationHighGMac()) != 0 ||
++#ifdef DLMS_QHLS
++        (ret = addAssociationQhls()) != 0 ||
++#endif //DLMS_QHLS
+         (ret = addSecuritySetupHigh()) != 0 ||
+         (ret = addSecuritySetupHighGMac()) != 0 ||
+         (ret = addPushSetup()) != 0 ||
+@@ -1274,6 +1332,10 @@ int createObjects()
+         executeTime = 0;
+         return ret;
+     }
++#ifdef DLMS_QHLS
++    //The command line (-F) wins over a saved HDLC setup.
++    hdlc.maximumInfoLengthTransmit = hdlc.maximumInfoLengthReceive = qhlsInfoLength;
++#endif //DLMS_QHLS
+     updateState(GURUX_EVENT_CODES_POWER_UP);
+     GXTRACE(("Meter started."), NULL);
+     return 0;
+@@ -2200,8 +2262,8 @@ void svr_postAction(
+ 
+ unsigned char svr_isTarget(
+     dlmsSettings* settings,
+-    unsigned long serverAddress,
+-    unsigned long clientAddress)
++    uint32_t serverAddress,
++    uint32_t clientAddress)
+ {
+     GXTRACE(("svr_isTarget."), NULL);
+     objectArray objects;
+@@ -2784,6 +2846,10 @@ void ListenerThread(void* pVoid)
+             //If client closes the connection.
+             if (ret == 0)
+             {
++#ifdef DLMS_QHLS
++                //The association ends with its connection; this erases the session keys.
++                svr_reset(&settings);
++#endif //DLMS_QHLS
+ #if defined(_WIN32) || defined(_WIN64)//If Windows
+                 closesocket(socket1);
+                 socket1 = INVALID_SOCKET;
+@@ -2934,6 +3000,11 @@ void showHelp()
+     printf(" -t\t [Error, Warning, Info, Verbose] Trace messages.\n");
+     printf(" -p\t Start port number. Default is 4060.\n");
+     printf(" -S\t serial port.\n");
++#ifdef DLMS_QHLS
++    printf(" -w\t TCP with the DLMS wrapper instead of HDLC.\n");
++    printf(" -K\t Q-HLS TEST key file (client SAP 0x30).\n");
++    printf(" -F\t HDLC information field length (default 128).\n");
++#endif //DLMS_QHLS
+ }
+ 
+ void println(char* desc, unsigned char* data, uint32_t size)
+@@ -3127,7 +3198,12 @@ int main(int argc, char* argv[])
+     int ret, ls = 0;
+     struct sockaddr_in add = { 0 };
+     char* serialPort = NULL;
++#ifdef DLMS_QHLS
++    DLMS_INTERFACE_TYPE interfaceType = DLMS_INTERFACE_TYPE_HDLC;
++    while ((opt = getopt(argc, argv, "t:p:S:wK:F:")) != -1)
++#else
+     while ((opt = getopt(argc, argv, "t:p:S:")) != -1)
++#endif //DLMS_QHLS
+     {
+         switch (opt)
+         {
+@@ -3156,6 +3232,25 @@ int main(int argc, char* argv[])
+         case 'S':
+             serialPort = optarg;
+             break;
++#ifdef DLMS_QHLS
++        case 'w':
++            //TCP with the IEC 62056-47 wrapper instead of HDLC.
++            interfaceType = DLMS_INTERFACE_TYPE_WRAPPER;
++            break;
++        case 'K':
++            //Q-HLS TEST key file (impl/tools/provision_test_keys.py).
++            qhlsKeyFile = optarg;
++            break;
++        case 'F':
++            //HDLC information field length offered by the meter (32..1024).
++            qhlsInfoLength = (uint16_t)atoi(optarg);
++            if (qhlsInfoLength < 32 || qhlsInfoLength > 1024)
++            {
++                printf("Invalid information field length.\n");
++                return 1;
++            }
++            break;
++#endif //DLMS_QHLS
+         case '?':
+         {
+             if (optarg[0] == 'p')
+@@ -3197,7 +3292,12 @@ int main(int argc, char* argv[])
+ 
+     bb_attach(&reply, replyFrame, 0, sizeof(replyFrame));
+     //Start server using logical name referencing and HDLC framing.
++#ifdef DLMS_QHLS
++    svr_init(&settings, 1, interfaceType, interfaceType == DLMS_INTERFACE_TYPE_WRAPPER ? WRAPPER_BUFFER_SIZE : qhlsInfoLength,
++             PDU_BUFFER_SIZE, frameBuff, sizeof(frameBuff), pduBuff, PDU_BUFFER_SIZE);
++#else
+     svr_init(&settings, 1, DLMS_INTERFACE_TYPE_HDLC, HDLC_BUFFER_SIZE, PDU_BUFFER_SIZE, frameBuff, HDLC_HEADER_SIZE + HDLC_BUFFER_SIZE, pduBuff, PDU_BUFFER_SIZE);
++#endif //DLMS_QHLS
+     //Allocate space for client challenge.
+     BB_ATTACH(settings.base.ctoSChallenge, C2S_CHALLENGE, 0);
+     //Allocate space for server challenge.
+@@ -3213,6 +3313,13 @@ int main(int argc, char* argv[])
+ 
+     //Set default clock.
+     settings.defaultClock = &clock1;
++#ifdef DLMS_QHLS
++    if (qhlsKeyFile == NULL || qhls_glue_init(&settings, qhlsKeyFile, &associationQhls) != 0)
++    {
++        printf("Q-HLS build: give the TEST key file with -K.\n");
++        return 1;
++    }
++#endif //DLMS_QHLS
+     if (serialPort != NULL)
+     {
+         printf("Serial port server started in port: %s\n", serialPort);

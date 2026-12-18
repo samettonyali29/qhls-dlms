@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Samet Tonyalı
+# Q-HLS build of the simple server (spec QHLS_spec_v0 §14): Gurux library built with -DDLMS_QHLS and -DDLMS_HDLC_ARQ (meter-side HDLC retransmission)
+# (development/lib_qhls), the impl/c Q-HLS module and OpenSSL 3.5.10 for ML-KEM / P-256 / RNG.
+QHLS  = ../../../impl/c
+OSSL ?= ../../../_install/openssl-3.5.10
+CFLAGS = -std=gnu99 -O2 -g -Wall -I. -I$(QHLS)/src -I$(OSSL)/include -DDLMS_QHLS -DDLMS_HDLC_ARQ
+SRC = src/main.c src/getopt.c src/qhls_glue.c \
+      $(QHLS)/src/qhls.c $(QHLS)/src/sha256.c $(QHLS)/src/qhls_crypto_openssl.c $(QHLS)/src/qhls_keyfile.c
+bin/gurux.dlms.simple.server.qhls.bin: $(SRC) src/qhls_glue.h $(QHLS)/src/*.h ../development/lib_qhls/libgurux_dlms_c.a
+	$(CC) $(CFLAGS) -o $@ $(SRC) -L../development/lib_qhls -lgurux_dlms_c -L$(OSSL)/lib -Wl,-rpath,$(abspath $(OSSL)/lib) -lcrypto -lpthread -lm

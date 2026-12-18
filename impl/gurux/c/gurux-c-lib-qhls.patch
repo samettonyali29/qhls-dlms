@@ -1,0 +1,489 @@
+diff --git a/development/include/ciphering.h b/development/include/ciphering.h
+index 7d24880..e7e23f3 100644
+--- a/development/include/ciphering.h
++++ b/development/include/ciphering.h
+@@ -45,6 +45,15 @@ extern "C"
+ 
+     /* Fixed storage keeps general ciphering usable without malloc. Lengths are
+        bounded explicitly; oversized fields are rejected rather than truncated. */
++    /* Suites that use AES-256 and the SC suite-nibble mask (rule S4: the suite is the low nibble of SC). */
++#ifdef DLMS_QHLS
++#define GX_SUITE_AES256(s) ((s) == DLMS_SECURITY_SUITE_V2 || (s) == DLMS_SECURITY_SUITE_QHLS)
++#define GX_SC_SUITE_MASK 0x0F
++#else
++#define GX_SUITE_AES256(s) ((s) == DLMS_SECURITY_SUITE_V2)
++#define GX_SC_SUITE_MASK 0x3
++#endif /*DLMS_QHLS */
++
+     typedef struct
+     {
+         unsigned char transactionId[8], transactionIdSize;
+diff --git a/development/include/dlmssettings.h b/development/include/dlmssettings.h
+index c2075c7..855128c 100644
+--- a/development/include/dlmssettings.h
++++ b/development/include/dlmssettings.h
+@@ -480,6 +480,33 @@ extern "C"
+         /*Flag ID is used when server is operating using optical probe.*/
+         unsigned char flagId[3];
+ #endif /*DLMS_IGNORE_IEC */
++#ifdef DLMS_QHLS
++        /* Q-HLS session lent to the cipher layer (svr_qhlsAccept), and what it replaced. */
++        unsigned char qhlsActive;
++#ifndef DLMS_IGNORE_MALLOC
++        unsigned char qhlsAk[32];
++        gxByteBuffer qhlsSavedAk;
++#else
++        unsigned char qhlsSavedAk[32]; /* the keys are fixed arrays here: the AK is copied, not lent */
++#endif /*DLMS_IGNORE_MALLOC */
++        uint32_t qhlsSavedIc;
++        DLMS_SECURITY_SUITE qhlsSavedSuite;
++#ifdef DLMS_COSEM_INVOCATION_COUNTER_SIZE64
++        uint64_t qhlsExpectedIc;
++        uint64_t *qhlsSavedExpectedIc;
++#else
++        uint32_t qhlsExpectedIc;
++        uint32_t *qhlsSavedExpectedIc;
++#endif /*DLMS_COSEM_INVOCATION_COUNTER_SIZE64 */
++#endif /*DLMS_QHLS */
++#ifdef DLMS_HDLC_ARQ
++#ifndef DLMS_HDLC_ARQ_MAX_FRAME
++#define DLMS_HDLC_ARQ_MAX_FRAME 1100
++#endif /*DLMS_HDLC_ARQ_MAX_FRAME */
++        /* HDLC ARQ (window 1): the last I frame sent, repeated when the client's RR does not acknowledge it. */
++        unsigned char hdlcArqFrame[DLMS_HDLC_ARQ_MAX_FRAME];
++        uint16_t hdlcArqLen;
++#endif /*DLMS_HDLC_ARQ */
+     } dlmsServerSettings;
+ 
+     /*Initialize server. */
+diff --git a/development/include/enums.h b/development/include/enums.h
+index 22c7854..28ffe92 100644
+--- a/development/include/enums.h
++++ b/development/include/enums.h
+@@ -169,6 +169,11 @@ extern "C"
+             AES-GCM-256 authenticated encryption, ECDSA P-384 digital signature, ECDH P-384 key agreement, SHA-384 hash, V.44 compression and AES-256 key wrap
+         */
+         DLMS_SECURITY_SUITE_V2 = 2
++#ifdef DLMS_QHLS
++        ,
++        /* Q-HLS (provisional, spec QHLS_spec_v0 K4): AES-256-GCM under a KEM-established dedicated key. */
++        DLMS_SECURITY_SUITE_QHLS = 0xF
++#endif /*DLMS_QHLS */
+     } DLMS_SECURITY_SUITE;
+ 
+     typedef enum
+@@ -1111,6 +1116,11 @@ typedef DLMS_ACCESS_MODE3 DLMS_ATTRIBUTE_ACCESS;
+         * High authentication is used. Password is hashed with ECDSA.
+         */
+         DLMS_AUTHENTICATION_HIGH_ECDSA = 7
++#ifdef DLMS_QHLS
++        ,
++        /* Q-HLS (provisional): mechanism name 2.16.756.5.8.2.127, the last arc gives the id. */
++        DLMS_AUTHENTICATION_QHLS = 127
++#endif /*DLMS_QHLS */
+     } DLMS_AUTHENTICATION;
+ 
+     /*Interface type that is used. */
+diff --git a/development/include/errorcodes.h b/development/include/errorcodes.h
+index 8056f12..ddc5ecb 100644
+--- a/development/include/errorcodes.h
++++ b/development/include/errorcodes.h
+@@ -166,6 +166,10 @@ extern "C"
+         DLMS_ERROR_CODE_VERIFY_FAILED,
+         /*Invalid X.509 certificate. */
+         DLMS_ERROR_CODE_INVALID_CERTIFICATE
++#ifdef DLMS_HDLC_ARQ
++        /*HDLC: the peer asks again for the last I frame (RR with N(R) = its N(S)). */
++        ,DLMS_ERROR_CODE_HDLC_RESEND
++#endif /*DLMS_HDLC_ARQ */
+     } DLMS_ERROR_CODE;
+ 
+ #ifdef __cplusplus
+diff --git a/development/include/server.h b/development/include/server.h
+index f272160..7e0049d 100644
+--- a/development/include/server.h
++++ b/development/include/server.h
+@@ -189,6 +189,24 @@ extern "C"
+         dlmsServerSettings *settings,
+         gxServerReply *sr);
+ 
++#ifdef DLMS_QHLS
++    /**
++    * Install a Q-HLS session: the cipher layer uses suite 0xF, K_ded and AK_sess, with IC = 1 in each
++    * direction, until the association ends. The global AK, IC and suite are restored afterwards.
++    */
++    int svr_qhlsAccept(
++        dlmsServerSettings *settings,
++        const unsigned char *dedicatedKey,
++        const unsigned char *authenticationKey,
++        const unsigned char *clientSystemTitle,
++        uint32_t conformance,
++        uint16_t clientMaxPduSize);
++
++    /** End the association (Q-HLS failure after accept, or local release). */
++    void svr_qhlsEnd(
++        dlmsServerSettings *settings);
++#endif /*DLMS_QHLS */
++
+     void svr_reset(
+         dlmsServerSettings *settings);
+ 
+diff --git a/development/include/serverevents.h b/development/include/serverevents.h
+index 6c5af59..c3eb302 100644
+--- a/development/include/serverevents.h
++++ b/development/include/serverevents.h
+@@ -128,6 +128,32 @@ extern "C"
+     extern int svr_disconnected(
+         dlmsServerSettings *settings);
+ 
++#ifdef DLMS_QHLS
++    /**
++    * Q-HLS (spec QHLS_spec_v0 §14). Is the current client SAP bound to Q-HLS? Every unciphered
++    * AARQ and GET/SET/ACTION/ACCESS request of such a client goes to svr_qhlsHandle; ciphered
++    * requests stay with the server and use the session installed by svr_qhlsAccept.
++    */
++    extern unsigned char svr_qhlsIsClient(
++        dlmsServerSettings *settings);
++
++    /**
++    * Handle one Q-HLS request. data holds the APDU from its tag (position 0) and receives the reply
++    * APDU. The application calls svr_qhlsAccept when its exchange reaches ASSOCIATED, and
++    * svr_qhlsEnd when a request aborts an association that was accepted.
++    */
++    extern int svr_qhlsHandle(
++        dlmsServerSettings *settings,
++        DLMS_COMMAND command,
++        gxByteBuffer *data);
++
++    /**
++    * Called whenever the association ends or a new AARQ arrives: abort any pending Q-HLS exchange.
++    */
++    extern void svr_qhlsReset(
++        dlmsServerSettings *settings);
++#endif /*DLMS_QHLS */
++
+     extern void svr_preGet(
+         dlmsSettings *settings,
+         gxValueEventCollection *args);
+diff --git a/development/src/ciphering.c b/development/src/ciphering.c
+index 8a30587..6697d1f 100644
+--- a/development/src/ciphering.c
++++ b/development/src/ciphering.c
+@@ -1887,7 +1887,7 @@ int cip_crypt(
+ #endif /*DLMS_USE_AES_HARDWARE_SECURITY_MODULE */
+ #endif /*GX_DLMS_MICROCONTROLLER */
+     int ret = 0;
+-    DLMS_AES aes = settings->suite == DLMS_SECURITY_SUITE_V2 ? DLMS_AES_256 : DLMS_AES_128;
++    DLMS_AES aes = GX_SUITE_AES256(settings->suite) ? DLMS_AES_256 : DLMS_AES_128;
+     if (ret == 0)
+     {
+         switch (security)
+@@ -2140,7 +2140,7 @@ int cip_encrypt(
+ 
+ #endif /*DLMS_DEBUG */
+ #ifndef DLMS_IGNORE_MALLOC
+-    keySize = settings->suite == DLMS_SECURITY_SUITE_V2 ? 32 : 16;
++    keySize = GX_SUITE_AES256(settings->suite) ? 32 : 16;
+     if (settings->security == DLMS_SECURITY_NONE ||
+         bb_available(&settings->authenticationKey) != keySize)
+     {
+@@ -2313,7 +2313,7 @@ int cip_decrypt(
+     *security = (DLMS_SECURITY)(ch & 0x30);
+     if (suite != NULL)
+     {
+-        *suite = (DLMS_SECURITY_SUITE)(ch & 0x3);
++        *suite = (DLMS_SECURITY_SUITE)(ch & GX_SC_SUITE_MASK);
+         if (settings->security != DLMS_SECURITY_NONE &&
+             *suite != settings->suite)
+         {
+diff --git a/development/src/dlms.c b/development/src/dlms.c
+index 21b4ac2..8a8b1b6 100644
+--- a/development/src/dlms.c
++++ b/development/src/dlms.c
+@@ -105,10 +105,10 @@ unsigned char dlms_useDedicatedKey(dlmsSettings *settings)
+ {
+ #ifndef DLMS_IGNORE_MALLOC
+     return settings->cipher.dedicatedKey != NULL &&
+-           settings->cipher.dedicatedKey->size == (settings->cipher.suite == DLMS_SECURITY_SUITE_V2 ? 32 : 16);
++           settings->cipher.dedicatedKey->size == (GX_SUITE_AES256(settings->cipher.suite) ? 32 : 16);
+ #else
+     return memcmp(settings->cipher.dedicatedKey, EMPTY_KEY,
+-                  (settings->cipher.suite == DLMS_SECURITY_SUITE_V2 ? 32 : 16)) != 0;
++                  (GX_SUITE_AES256(settings->cipher.suite) ? 32 : 16)) != 0;
+ #endif /*DLMS_IGNORE_MALLOC */
+ }
+ 
+@@ -169,7 +169,7 @@ int dlms_checkResponseSigning(dlmsSettings *settings)
+ #ifndef DLMS_IGNORE_MALLOC
+     if (settings->cipher.security != DLMS_SECURITY_NONE)
+     {
+-        unsigned int size = settings->cipher.suite == DLMS_SECURITY_SUITE_V2 ? 32 : 16;
++        unsigned int size = GX_SUITE_AES256(settings->cipher.suite) ? 32 : 16;
+         gxByteBuffer *block = (settings->connected & DLMS_CONNECTION_STATE_DLMS) != 0 && dlms_useDedicatedKey(settings)
+                                   ? settings->cipher.dedicatedKey
+                                   : &settings->cipher.blockCipherKey;
+@@ -3245,6 +3245,18 @@ int dlms_getHdlcFrame(dlmsSettings *settings, int frame, gxByteBuffer *data, gxB
+             }
+         }
+     }
++#ifdef DLMS_HDLC_ARQ
++    if (ret == 0 && settings->server && (frame & 1) == 0)
++    {
++        dlmsServerSettings *s = (dlmsServerSettings *)settings;
++        s->hdlcArqLen = 0;
++        if (reply->size - reply->position <= sizeof(s->hdlcArqFrame))
++        {
++            memcpy(s->hdlcArqFrame, reply->data + reply->position, reply->size - reply->position);
++            s->hdlcArqLen = (uint16_t)(reply->size - reply->position);
++        }
++    }
++#endif /*DLMS_HDLC_ARQ */
+     bb_clear(&primaryAddress);
+     bb_clear(&secondaryAddress);
+     return ret;
+@@ -3678,6 +3690,17 @@ int dlms_getHdlcData(unsigned char server, dlmsSettings *settings, gxByteBuffer
+             reply->position = eopPos + 1;
+             return DLMS_ERROR_CODE_INVALID_FRAME_NUMBER;
+         }
++#ifdef DLMS_HDLC_ARQ
++        /* RR that does not acknowledge the last I frame: the frame was lost; send it again. */
++        if (settings->server && !preEstablished && settings->windowSizeTX == 1 && (*frame & 0x0F) == 0x01 &&
++            (settings->connected & DLMS_CONNECTION_STATE_HDLC) != 0 &&
++            ((*frame >> 5) & 7) == ((settings->senderFrame >> 1) & 7) &&
++            ((dlmsServerSettings *)settings)->hdlcArqLen != 0)
++        {
++            reply->position = eopPos + 1;
++            return DLMS_ERROR_CODE_HDLC_RESEND;
++        }
++#endif /*DLMS_HDLC_ARQ */
+         /* With a single outstanding frame, N(R) must acknowledge the last I frame.
+          */
+         if (settings->server && !preEstablished && settings->windowSizeTX == 1 && (*frame & 3) != 3 &&
+diff --git a/development/src/dlmsSettings.c b/development/src/dlmsSettings.c
+index 6a19452..bfa40c6 100644
+--- a/development/src/dlmsSettings.c
++++ b/development/src/dlmsSettings.c
+@@ -617,6 +617,9 @@ void resetFrameSequence(dlmsSettings *settings)
+     {
+         settings->senderFrame = SERVER_START_SENDER_FRAME_SEQUENCE;
+         settings->receiverFrame = SERVER_START_RECEIVER_FRAME_SEQUENCE;
++#ifdef DLMS_HDLC_ARQ
++        ((dlmsServerSettings *)settings)->hdlcArqLen = 0;
++#endif /*DLMS_HDLC_ARQ */
+ #ifndef DLMS_IGNORE_HDLC_CHECK
+         /* No I-frame has been accepted; accepted controls always clear bit 0. */
+         settings->receiverFrame |= 1;
+diff --git a/development/src/server.c b/development/src/server.c
+index e4bb9dc..d9fe78a 100644
+--- a/development/src/server.c
++++ b/development/src/server.c
+@@ -502,8 +502,48 @@ int svr_updateShortNames(dlmsServerSettings *settings, unsigned char force)
+ #endif /*!defined(DLMS_IGNORE_ASSOCIATION_SHORT_NAME) && \
+           !defined(DLMS_IGNORE_MALLOC) */
+ 
++#ifdef DLMS_QHLS
++static void svr_qhlsWipe(unsigned char *p, uint32_t n)
++{
++    volatile unsigned char *v = p;
++    while (n-- != 0)
++    {
++        *v++ = 0;
++    }
++}
++
++/* Give the cipher layer back its AK, IC, suite and expected IC, erase the session keys
++ * (spec §12.3) and abort any pending Q-HLS exchange. */
++static void svr_qhlsRestore(dlmsServerSettings *settings)
++{
++    if (settings->qhlsActive)
++    {
++#ifndef DLMS_IGNORE_MALLOC
++        if (settings->base.cipher.dedicatedKey != NULL && settings->base.cipher.dedicatedKey->data != NULL)
++        {
++            svr_qhlsWipe(settings->base.cipher.dedicatedKey->data, bb_getCapacity(settings->base.cipher.dedicatedKey));
++        }
++        svr_qhlsWipe(settings->qhlsAk, sizeof(settings->qhlsAk));
++        settings->base.cipher.authenticationKey = settings->qhlsSavedAk;
++#else
++        svr_qhlsWipe(settings->base.cipher.dedicatedKey, sizeof(settings->base.cipher.dedicatedKey));
++        memcpy(settings->base.cipher.authenticationKey, settings->qhlsSavedAk, sizeof(settings->qhlsSavedAk));
++        svr_qhlsWipe(settings->qhlsSavedAk, sizeof(settings->qhlsSavedAk));
++#endif /*DLMS_IGNORE_MALLOC */
++        settings->base.cipher.invocationCounter = settings->qhlsSavedIc;
++        settings->base.cipher.suite = settings->qhlsSavedSuite;
++        settings->base.expectedInvocationCounter = settings->qhlsSavedExpectedIc;
++        settings->qhlsActive = 0;
++    }
++    svr_qhlsReset(settings);
++}
++#endif /*DLMS_QHLS */
++
+ static void svr_setInitialize(dlmsServerSettings *settings)
+ {
++#ifdef DLMS_QHLS
++    svr_qhlsRestore(settings);
++#endif /*DLMS_QHLS */
+     settings->base.protocolVersion = 0;
+ #ifndef DLMS_IGNORE_HIGH_GMAC
+ #ifndef DLMS_IGNORE_MALLOC
+@@ -583,6 +623,9 @@ static int svr_generateExceptionResponse(dlmsSettings *settings, DLMS_EXCEPTION_
+ /* Discard provisional authentication without closing an established HDLC link. */
+ static void svr_clearAarqAuthentication(dlmsServerSettings *settings)
+ {
++#ifdef DLMS_QHLS
++    svr_qhlsRestore(settings);
++#endif /*DLMS_QHLS */
+     settings->base.connected &= ~DLMS_CONNECTION_STATE_DLMS;
+     settings->base.authentication = DLMS_AUTHENTICATION_NONE;
+     settings->base.negotiatedConformance = DLMS_CONFORMANCE_NONE;
+@@ -616,6 +659,117 @@ static void svr_clearAarqAuthentication(dlmsServerSettings *settings)
+  * @param data Request buffer, replaced with the AARE on successful generation.
+  * @return Zero if an AARE was generated, including a rejection, or an error code.
+  */
++#ifdef DLMS_QHLS
++int svr_qhlsAccept(dlmsServerSettings *settings, const unsigned char *dedicatedKey,
++                   const unsigned char *authenticationKey, const unsigned char *clientSystemTitle,
++                   uint32_t conformance, uint16_t clientMaxPduSize)
++{
++    int ret;
++    if (settings->qhlsActive || dedicatedKey == NULL || authenticationKey == NULL || clientSystemTitle == NULL)
++    {
++        return DLMS_ERROR_CODE_INVALID_PARAMETER;
++    }
++#ifdef DLMS_IGNORE_MALLOC
++    (void)ret;
++    memcpy(settings->base.cipher.dedicatedKey, dedicatedKey, 32);
++    memcpy(settings->qhlsSavedAk, settings->base.cipher.authenticationKey, 32);
++    memcpy(settings->base.cipher.authenticationKey, authenticationKey, 32);
++    settings->qhlsSavedIc = settings->base.cipher.invocationCounter;
++    settings->qhlsSavedSuite = settings->base.cipher.suite;
++    settings->qhlsSavedExpectedIc = settings->base.expectedInvocationCounter;
++#else
++    if (settings->base.cipher.dedicatedKey == NULL)
++    {
++        settings->base.cipher.dedicatedKey = (gxByteBuffer *)gxmalloc(sizeof(gxByteBuffer));
++        if (settings->base.cipher.dedicatedKey == NULL)
++        {
++            return DLMS_ERROR_CODE_OUTOFMEMORY;
++        }
++        bb_init(settings->base.cipher.dedicatedKey);
++    }
++    bb_clear(settings->base.cipher.dedicatedKey);
++    if ((ret = bb_set(settings->base.cipher.dedicatedKey, dedicatedKey, 32)) != 0)
++    {
++        return ret;
++    }
++    settings->qhlsSavedAk = settings->base.cipher.authenticationKey;
++    settings->qhlsSavedIc = settings->base.cipher.invocationCounter;
++    settings->qhlsSavedSuite = settings->base.cipher.suite;
++    settings->qhlsSavedExpectedIc = settings->base.expectedInvocationCounter;
++    memcpy(settings->qhlsAk, authenticationKey, 32);
++    if ((ret = bb_attach(&settings->base.cipher.authenticationKey, settings->qhlsAk, 32, 32)) != 0)
++    {
++        settings->base.cipher.authenticationKey = settings->qhlsSavedAk;
++        return ret;
++    }
++#endif /*DLMS_IGNORE_MALLOC */
++    settings->qhlsActive = 1;
++    settings->base.cipher.suite = DLMS_SECURITY_SUITE_QHLS;
++    settings->base.cipher.security = DLMS_SECURITY_AUTHENTICATION_ENCRYPTION;
++    /* Each direction starts at IC = 1 under the fresh K_ded (spec §11, rule I1). */
++    settings->base.cipher.invocationCounter = 1;
++    settings->qhlsExpectedIc = 1;
++    settings->base.expectedInvocationCounter = &settings->qhlsExpectedIc;
++    memcpy(settings->base.sourceSystemTitle, clientSystemTitle, 8);
++    settings->base.authentication = DLMS_AUTHENTICATION_QHLS;
++    settings->base.isAuthenticationRequired = 0;
++    settings->base.negotiatedConformance = (DLMS_CONFORMANCE)conformance;
++    settings->base.maxPduSize = clientMaxPduSize < settings->base.maxServerPDUSize
++                                    ? clientMaxPduSize
++                                    : settings->base.maxServerPDUSize;
++    settings->base.connected |= DLMS_CONNECTION_STATE_DLMS;
++    return svr_connected(settings);
++}
++
++void svr_qhlsEnd(dlmsServerSettings *settings)
++{
++    svr_clearAarqAuthentication(settings);
++}
++
++/* Route the unciphered requests of a Q-HLS client to the application (spec §14). */
++static int svr_qhlsDispatch(dlmsServerSettings *settings, DLMS_COMMAND cmd, gxByteBuffer *data,
++                            unsigned char *handled)
++{
++    int ret;
++    *handled = 0;
++    if (settings->info.encryptedCommand != DLMS_COMMAND_NONE ||
++        (cmd != DLMS_COMMAND_AARQ && cmd != DLMS_COMMAND_GET_REQUEST && cmd != DLMS_COMMAND_SET_REQUEST &&
++         cmd != DLMS_COMMAND_METHOD_REQUEST && cmd != DLMS_COMMAND_ACCESS_REQUEST) ||
++        !svr_qhlsIsClient(settings))
++    {
++        return 0;
++    }
++    *handled = 1;
++    if (cmd == DLMS_COMMAND_AARQ)
++    {
++        /* Same entry steps as svr_HandleAarqRequest: a new AARQ ends the current association. */
++#ifndef DLMS_IGNORE_HDLC
++        if (IS_HDLC(settings->base.interfaceType) && (settings->base.connected & DLMS_CONNECTION_STATE_HDLC) == 0)
++        {
++            return DLMS_ERROR_CODE_REJECTED;
++        }
++#endif /*DLMS_IGNORE_HDLC */
++        settings->base.serviceClass = DLMS_SERVICE_CLASS_CONFIRMED;
++        svr_clearAarqAuthentication(settings);
++        if (settings->base.interfaceType == DLMS_INTERFACE_TYPE_WRAPPER ||
++            settings->base.interfaceType == DLMS_INTERFACE_TYPE_PDU)
++        {
++            svr_setInitialize(settings);
++        }
++    }
++    data->position = 0;
++    ret = svr_qhlsHandle(settings, cmd, data);
++#ifndef DLMS_IGNORE_HDLC
++    /* As every server reply builder does: the LLC header goes in front of the APDU on HDLC. */
++    if (ret == 0 && dlms_useHdlc(settings->base.interfaceType))
++    {
++        ret = dlms_addLLCBytes(&settings->base, data);
++    }
++#endif /*DLMS_IGNORE_HDLC */
++    return ret;
++}
++#endif /*DLMS_QHLS */
++
+ static int svr_HandleAarqRequest(dlmsServerSettings *settings, gxByteBuffer *data)
+ {
+     DLMS_ASSOCIATION_RESULT result;
+@@ -5068,6 +5222,11 @@ static int svr_handleCommand(dlmsServerSettings *settings, DLMS_COMMAND cmd, gxB
+ {
+     int ret = 0;
+     unsigned char frame = 0;
++#ifdef DLMS_QHLS
++    unsigned char qhlsHandled;
++    ret = svr_qhlsDispatch(settings, cmd, data, &qhlsHandled);
++    if (!qhlsHandled)
++#endif /*DLMS_QHLS */
+     switch (cmd)
+     {
+ #if !defined(DLMS_IGNORE_GENERAL_BLOCK_TRANSFER)
+@@ -5765,6 +5924,20 @@ int svr_handleRequest4(dlmsServerSettings *settings, gxServerReply *sr)
+                 reply_clear2(&settings->info, 1);
+                 return 0;
+             }
++#ifdef DLMS_HDLC_ARQ
++            else if (ret == DLMS_ERROR_CODE_HDLC_RESEND)
++            {
++                settings->dataReceived = time_elapsed();
++                settings->receivedData.position = settings->receivedData.size = 0;
++                return bb_set(sr->reply, settings->hdlcArqFrame, settings->hdlcArqLen);
++            }
++            else if (ret == DLMS_ERROR_CODE_WRONG_CRC)
++            {
++                /* Drop the damaged frame only; the PDU reassembled so far stays. */
++                settings->receivedData.position = settings->receivedData.size = 0;
++                return 0;
++            }
++#endif /*DLMS_HDLC_ARQ */
+             else if (ret == DLMS_ERROR_CODE_INVALID_FRAME_NUMBER)
+             {
+ #ifdef DLMS_DEBUG
