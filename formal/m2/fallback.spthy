@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Samet Tonyalı
+theory DLMS_M2_FALLBACK
+begin
+
+builtins: hashing
+
+/*
+  M2 part 2: cross-mechanism downgrade, spec 10.3. Goal G5, classical-fallback half.
+
+  The question part 1 could not ask. Part 1 showed that an attacker cannot move a client
+  between Q-HLS PROFILES. This part asks whether it can move a client off Q-HLS altogether,
+  onto a classical HLS mechanism that M0 has already shown to be broken -- which is the
+  migration risk that matters in a fleet where Suite 0/1 meters and Q-HLS meters coexist.
+
+  Spec 10.3 gives two defences, and the point of the 2x2 matrix below is that they protect
+  different parties:
+
+    HES pinning       once C marks a meter Q-HLS-capable (spec 4.2) it never opens a
+                      classical association with it. Protects the CLIENT.
+    Meter minimum     a meter whose SAP_C policy says "minimum = Q-HLS" rejects an AARQ
+                      naming any other mechanism. Protects the METER, which pinning cannot,
+                      because an attacker is not bound by the client's policy.
+
+  WHY THE CLASSICAL SIDE IS MODELLED AS FORGEABLE. M0 established that the classical HLS
+  mechanisms as deployed are broken: reflection needs no duplicate system title (rule H9),
+  a meter is an oracle for its own pass 3 (H10), and with the N4 deviation authentication is
+  a static replayable value. Rather than re-import those models, Adv_Classical_Assoc below
+  grants the adversary a classical association outright. That is a faithful summary of M0's
+  verdicts and it is the conservative direction: it can only make a downgrade easier to
+  find, never harder.
+
+  Flags name the PERMISSIVE behaviours, so no flags means both defences are on (Tamarin has
+  #ifdef but no #ifndef):
+    ClientUnpinned   the HES pinning rule of spec 10.3 is OFF
+    MeterPermissive  the meter's SAP_C minimum is NOT Q-HLS
+  Four configurations, one per policy pair.
+*/
+
+functions: hmac/2
+
+restriction equality:   "All x y #i. Eq(x, y) @ i ==> x = y"
+restriction inequality: "All x y #i. Neq(x, y) @ i ==> not(x = y)"
+restriction once:       "All x #i. Once(x) @ i ==> All #j. Once(x) @ j ==> #i = #j"
+
+/* ------------------------------------------------------------------ commissioning */
+
+rule Setup_Pair:
+  [ Fr(~psk) ]
+  --[ PairUp($C, $S, $STc, $STs), Once(<'pair', $C, $S>) ]->
+  [ !Pair($C, $S, $STc, $STs, ~psk) ]
+
+/* The meter supports Q-HLS and the client has marked it so (spec 4.2). Every meter in this
+   model is capable: the interesting question is about capable meters, since an incapable one
+   has nothing to be downgraded from. */
+rule Setup_Capable:
+  [ !Pair($C, $S, $STc, $STs, psk) ]
+  --[ Capable($S, $STs), Once(<'cap', $S>) ]->
+  [ !QhlsCapable($S, $STs) ]
+
+/* ------------------------------------------------------------- Q-HLS association */
+
+/* Abstracted to its outcome, as in part 1: M1 supplies the handshake's guarantees. */
+rule C_Open_Qhls:
+  [ !Pair($C, $S, $STc, $STs, psk), Fr(~n) ]
+  --[ C_Open($C, $STc, $STs, 'qhls') ]->
+  [ Out(<'AARQ', $STc, 'qhls', ~n>), StC($C, $S, $STc, $STs, psk, ~n) ]
+
+rule S_Assoc_Qhls:
+  [ !Pair($C, $S, STc, $STs, psk), In(<'AARQ', STc, 'qhls', n>) ]
+  --[ S_Assoc($S, $STs, STc, 'qhls') ]->
+  [ Out(<'AARE', $STs, 'qhls', hmac(psk, <STc, $STs, 'qhls', n>)>) ]
+
+rule C_Assoc_Qhls:
+  [ StC($C, $S, $STc, STs, psk, n), In(<'AARE', STs, 'qhls', MAC>) ]
+  --[ Eq(MAC, hmac(psk, <$STc, STs, 'qhls', n>)),
+      C_Assoc($C, $STc, STs, 'qhls') ]->
+  [ ]
+
+/* ---------------------------------------------------- classical association (HLS 3..7, LLS)
+
+   The mechanism name is adversary-chosen from the classical set. Both sides are guarded by
+   their policy flag. */
+
+#ifdef ClientUnpinned
+/* No pinning: the client will open a classical association even with a meter it knows to be
+   Q-HLS-capable. This is the behaviour spec 10.3 forbids. */
+rule C_Open_Classical:
+  [ !Pair($C, $S, $STc, $STs, psk), !QhlsCapable($S, $STs), In(m), Fr(~n) ]
+  --[ Neq(m, 'qhls'), C_Open($C, $STc, $STs, m) ]->
+  [ Out(<'AARQ', $STc, m, ~n>), StCc($C, $S, $STc, $STs, m, ~n) ]
+
+rule C_Assoc_Classical:
+  [ StCc($C, $S, $STc, STs, m, n), In(<'AARE', STs, m, 'classical-ok'>) ]
+  --[ Neq(m, 'qhls'), C_Assoc($C, $STc, STs, m) ]->
+  [ ]
+#endif
+
+#ifdef MeterPermissive
+/* No minimum policy: the meter answers an AARQ naming a classical mechanism. */
+rule S_Assoc_Classical:
+  [ !Pair($C, $S, STc, $STs, psk), In(<'AARQ', STc, m, n>) ]
+  --[ Neq(m, 'qhls'), S_Assoc($S, $STs, STc, m) ]->
+  [ Out(<'AARE', $STs, m, 'classical-ok'>) ]
+#endif
+
+/* The classical mechanisms are broken (M0): the adversary can produce the AARE a classical
+   client expects, without the meter. Granting this outright is conservative. */
+rule Adv_Classical_Assoc:
+  [ In(<$STs, m>) ]
+  --[ Neq(m, 'qhls'), AdvClassical($STs, m) ]->
+  [ Out(<'AARE', $STs, m, 'classical-ok'>) ]
+
+/* ================================================================== lemmas */
+
+lemma exec_qhls: exists-trace
+  "Ex C STc STs #i. C_Assoc(C, STc, STs, 'qhls') @ i"
+
+/* Executability of the thing we are trying to prevent, so a verdict of "no downgrade" is
+   never merely a model that cannot reach one. Expected reachable in the permissive
+   configurations and unreachable in the strict one: that IS the result. */
+lemma exec_classical: exists-trace
+  "Ex C STc STs m #i. C_Assoc(C, STc, STs, m) @ i & not (m = 'qhls')"
+
+/* ---------------------------------------------------------------- G5, classical half */
+
+/* The client's guarantee: an honest client never ends up in a classical association with a
+   meter it has marked Q-HLS-capable. Pinning is what should deliver this. */
+lemma client_never_classical:
+  "All C STc STs m #i.
+       C_Assoc(C, STc, STs, m) @ i & (Ex S #c. Capable(S, STs) @ c)
+   ==> m = 'qhls'"
+
+/* The meter's guarantee, which pinning cannot give: a Q-HLS-capable meter never associates
+   classically, whoever asks. An attacker is not bound by the client's policy, and M0 says
+   the classical mechanisms will not stop it. */
+lemma meter_never_classical:
+  "All S STs STc m #i.
+       S_Assoc(S, STs, STc, m) @ i & (Ex S2 #c. Capable(S2, STs) @ c)
+   ==> m = 'qhls'"
+
+/* The combined statement of spec 10.3: with both rules in place, stripping the Q-HLS AARQ
+   yields a failed association and never a classical session between a provisioned pair. */
+lemma no_classical_session:
+  "not (Ex C S STc STs m #i #j.
+          C_Assoc(C, STc, STs, m) @ i & S_Assoc(S, STs, STc, m) @ j & not (m = 'qhls'))"
+
+end

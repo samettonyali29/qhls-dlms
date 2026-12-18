@@ -1,0 +1,233 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Samet Tonyalı
+theory DLMS_M2_NEGO
+begin
+
+builtins: hashing
+
+/*
+  M2 part 1: Q-HLS profile negotiation and downgrade. Spec goal G5, spec 10.
+
+  The lemma: honest peers complete only with sel = Nego(L_C, A_S), where Nego is "the first
+  code in the client's ordered list that the meter allows" (spec 10.1).
+
+  SCOPE AND ABSTRACTION. This model does NOT redo M1's cryptography. M1 establishes injective
+  agreement on the transcript in both directions; M2 takes that as given and models the
+  negotiation logic in detail instead, which is the structure Bhargavan et al. (S&P 2016) use
+  for downgrade analysis. Concretely:
+
+    - the provisioned relationship between a head-end and a meter is abstracted to a shared
+      secret ~psk. Q-HLS is KEM-authenticated, not pre-shared; what justifies the abstraction
+      is M1's agreement result, not an implementation fact. Any downgrade this model finds is
+      therefore a negotiation-logic flaw, not a cryptographic one, which is the point.
+    - the key schedule is one hash per label over <psk, TH>, matching spec 8's shape.
+    - three abstract profile codes p1 > p2 > p3 in client preference order stand for the
+      four real codes of spec 3. Three is the smallest number that distinguishes "the
+      attacker forced the LAST acceptable choice" from "the attacker forced ANY other
+      choice", which is the distinction a minimum-acceptable-suite policy turns on.
+
+  Flags:
+    NoListInTranscript  the offered list is left out of TH (control: must falsify G5)
+    NoSelInTranscript   the selected code is left out of TH (control: must falsify G5)
+    WeakP3              profile p3's session keys are recoverable (a broken profile), so
+                        forcing p3 is a real attack and not merely a preference violation
+*/
+
+functions: hmac/2
+
+/* The transcript, as ONE definition used by both sides. The controls switch this macro, so a
+   control necessarily changes the meter and the client together. An earlier version guarded
+   only the client's transcript; the meter went on binding the list, no MAC ever matched, no
+   association completed, and the all-traces lemmas came out vacuous -- exec_nego reporting
+   "no trace found" is what exposed it. A control that stops the protocol from running is not
+   a control. */
+#ifdef NoListInTranscript
+macros: TRANS(STc, STs, Nc, Ns, L, sel) = <STc, STs, Nc, Ns, sel>
+#endif
+#ifdef NoSelInTranscript
+macros: TRANS(STc, STs, Nc, Ns, L, sel) = <STc, STs, Nc, Ns, L>
+#endif
+#ifdef Bound
+macros: TRANS(STc, STs, Nc, Ns, L, sel) = <STc, STs, Nc, Ns, L, sel>
+#endif
+
+restriction equality:   "All x y #i. Eq(x, y) @ i ==> x = y"
+restriction inequality: "All x y #i. Neq(x, y) @ i ==> not(x = y)"
+restriction once:       "All x #i. Once(x) @ i ==> All #j. Once(x) @ j ==> #i = #j"
+
+/* A profile is either allowed by a meter or not, never both. */
+restriction policy_consistent:
+  "All S p #i #j. PolAllow(S, p) @ i & PolDeny(S, p) @ j ==> F"
+
+/* ------------------------------------------------------------------ commissioning */
+
+rule Setup_Pair:
+  [ Fr(~psk) ]
+  --[ PairUp($C, $S, $STc, $STs), Once(<'pair', $C, $S>) ]->
+  [ !Pair($C, $S, $STc, $STs, ~psk) ]
+
+/* The meter's allowed set A_S, chosen per profile at commissioning. Each profile is given a
+   verdict exactly once, so a run fixes one policy. */
+rule Policy_Allow:
+  [ ] --[ PolAllow($S, $p), Once(<'pol', $S, $p>) ]-> [ !Allowed($S, $p) ]
+
+rule Policy_Deny:
+  [ ] --[ PolDeny($S, $p), Once(<'pol', $S, $p>) ]-> [ !Denied($S, $p) ]
+
+/* ------------------------------------------------------------------ compromise */
+
+/* A broken profile: whoever ends up selecting p3 has recoverable keys. Without this the
+   model can only speak about preference violations; with it, a forced downgrade to p3 is an
+   attack with a consequence. */
+#ifdef WeakP3
+/* The weakness is in the PROFILE, not in the pair: only a session that actually selected p3
+   has recoverable keys. An earlier version revealed psk outright, which models a compromised
+   head-end instead -- with psk the adversary simply forges the AARE, every lemma falls, and
+   the result says nothing about negotiation. The distinction matters: the attack we are
+   hunting is one where the adversary CANNOT break the crypto and instead manipulates the
+   negotiation into choosing something it can break. */
+rule Reveal_Weak_Session_C:
+  [ !CliAssoc($C, $STc, STs, L, sel, k) ] --[ Eq(sel, 'p3'), RevWeak('p3') ]-> [ Out(k) ]
+
+rule Reveal_Weak_Session_S:
+  [ !SrvAssoc($S, $STs, STc, L, sel, k) ] --[ Eq(sel, 'p3'), RevWeak('p3') ]-> [ Out(k) ]
+#endif
+
+/* ------------------------------------------------------------------ pass 1: AARQ */
+
+/* The client offers its ordered list L = <l1, l2, l3>. The list is a configuration, not a
+   choice made per run: a client never shortens it in response to a failure (spec 10.4). */
+rule C1_AARQ:
+  [ !Pair($C, $S, $STc, $STs, psk), Fr(~Nc) ]
+  --[ C_Offer($C, $STc, $STs, <$l1, $l2, $l3>, ~Nc) ]->
+  [ Out(<'AARQ', $STc, ~Nc, <$l1, $l2, $l3>>),
+    StC1($C, $S, $STc, $STs, psk, <$l1, $l2, $l3>, ~Nc) ]
+
+/* ------------------------------------------------------- pass 2: Nego and the AARE
+
+   Nego(L, A_S) is "the first code in L that S allows" (spec 10.1), written as one rule per
+   position. The Denied premises are what make it FIRST match rather than ANY match; drop
+   them and the meter would be free to pick any allowed entry, which is the classic
+   downgrade-by-preference bug. */
+
+rule S2_Sel1:
+  let L  = <l1, l2, l3>
+      TH = TRANS(STc, $STs, Nc, ~Ns, L, l1)
+  in
+  [ !Pair($C, $S, STc, $STs, psk), !Allowed($S, l1),
+    In(<'AARQ', STc, Nc, L>), Fr(~Ns) ]
+  --[ S_Nego($S, $STs, STc, L, l1), Pos($S, L, l1, 'first') ]->
+  [ Out(<'AARE', $STs, ~Ns, l1, hmac(h(<psk, TH, 'sfin'>), TH)>),
+    StS1($S, $STs, STc, psk, L, l1, TH) ]
+
+rule S2_Sel2:
+  let L  = <l1, l2, l3>
+      TH = TRANS(STc, $STs, Nc, ~Ns, L, l2)
+  in
+  [ !Pair($C, $S, STc, $STs, psk), !Denied($S, l1), !Allowed($S, l2),
+    In(<'AARQ', STc, Nc, L>), Fr(~Ns) ]
+  --[ S_Nego($S, $STs, STc, L, l2), Pos($S, L, l2, 'second') ]->
+  [ Out(<'AARE', $STs, ~Ns, l2, hmac(h(<psk, TH, 'sfin'>), TH)>),
+    StS1($S, $STs, STc, psk, L, l2, TH) ]
+
+rule S2_Sel3:
+  let L  = <l1, l2, l3>
+      TH = TRANS(STc, $STs, Nc, ~Ns, L, l3)
+  in
+  [ !Pair($C, $S, STc, $STs, psk), !Denied($S, l1), !Denied($S, l2), !Allowed($S, l3),
+    In(<'AARQ', STc, Nc, L>), Fr(~Ns) ]
+  --[ S_Nego($S, $STs, STc, L, l3), Pos($S, L, l3, 'third') ]->
+  [ Out(<'AARE', $STs, ~Ns, l3, hmac(h(<psk, TH, 'sfin'>), TH)>),
+    StS1($S, $STs, STc, psk, L, l3, TH) ]
+
+/* No code qualifies: rejected-permanent, diagnostic 11. No association is created. */
+rule S2_Reject:
+  let L = <l1, l2, l3> in
+  [ !Pair($C, $S, STc, $STs, psk), !Denied($S, l1), !Denied($S, l2), !Denied($S, l3),
+    In(<'AARQ', STc, Nc, L>) ]
+  --[ S_Reject($S, $STs, STc, L) ]->
+  [ Out(<'AARE-reject', $STs, 'diag11'>) ]
+
+/* ------------------------------------------------------------------ pass 3: the client */
+
+/* The client recomputes TH from ITS OWN list, not from anything the meter echoes, and checks
+   MAC_S over it. That recomputation is the whole of the downgrade defence (spec 10.2). */
+/* The client recomputes TH from ITS OWN list, not from anything the meter echoes, and checks
+   MAC_S over it. That recomputation is the whole of the downgrade defence (spec 10.2).
+   Three guarded copies rather than one rule with a conditional let: Tamarin's preprocessor
+   works at rule level, not inside a rule body. */
+
+rule C3_Accept:
+  let TH = TRANS($STc, STs, Nc, Ns, L, sel) in
+  [ StC1($C, $S, $STc, STs, psk, L, Nc), In(<'AARE', STs, Ns, sel, MACS>) ]
+  --[ Eq(MACS, hmac(h(<psk, TH, 'sfin'>), TH)),
+      C_Accept($C, $STc, STs, L, sel),
+      C_Key($C, $STc, STs, L, sel, h(<psk, TH, 'ded'>)) ]->
+  [ Out(<'ACTION', hmac(h(<psk, TH, 'cfin'>), TH)>),
+    !CliAssoc($C, $STc, STs, L, sel, h(<psk, TH, 'ded'>)) ]
+
+rule S4_Accept:
+  [ StS1($S, $STs, STc, psk, L, sel, TH), In(<'ACTION', MACC>) ]
+  --[ Eq(MACC, hmac(h(<psk, TH, 'cfin'>), TH)),
+      S_Accept($S, $STs, STc, L, sel),
+      S_Key($S, $STs, STc, L, sel, h(<psk, TH, 'ded'>)) ]->
+  [ !SrvAssoc($S, $STs, STc, L, sel, h(<psk, TH, 'ded'>)) ]
+
+/* ================================================================== lemmas */
+
+/* Sanity: a full negotiation runs, and both ends can reach the third position too. */
+lemma exec_nego: exists-trace
+  "Ex C S STc STs L sel #i #j.
+       C_Accept(C, STc, STs, L, sel) @ i
+     & S_Accept(S, STs, STc, L, sel) @ j
+     & not (Ex p #r. RevWeak(p) @ r)"
+
+lemma exec_third_choice: exists-trace
+  "Ex S L sel #i. Pos(S, L, sel, 'third') @ i"
+
+/* ---------------------------------------------------------------- G5 */
+
+/* The goal, spec 10: a client that accepts sel has the code its own list and the meter's own
+   policy determine. Stated through the meter's selection event, which is where Nego is
+   computed, so the lemma says the client's view of the negotiation equals the meter's. */
+lemma g5_no_downgrade:
+  "All C STc STs L sel #i.
+       C_Accept(C, STc, STs, L, sel) @ i
+     & not (Ex p #r. RevWeak(p) @ r)
+   ==> (Ex S #j. S_Nego(S, STs, STc, L, sel) @ j & #j < #i)"
+
+/* The sharper half: the client's accepted code is the FIRST entry of its own list that the
+   meter allows. An attacker who can delete l1 from the offered list in flight would break
+   this while leaving g5_no_downgrade intact, because the meter would genuinely have
+   negotiated the shortened list. */
+lemma g5_first_match:
+  "All C STc STs l1 l2 l3 sel #i.
+       C_Accept(C, STc, STs, <l1, l2, l3>, sel) @ i
+     & not (Ex p #r. RevWeak(p) @ r)
+   ==> (sel = l1)
+     | (Ex S #j. PolDeny(S, l1) @ j)"
+
+/* Both ends agree on the whole negotiation, not merely on the key. */
+lemma nego_agreement:
+  "All S STs STc L sel #i.
+       S_Accept(S, STs, STc, L, sel) @ i
+     & not (Ex p #r. RevWeak(p) @ r)
+   ==> (Ex C #j. C_Accept(C, STc, STs, L, sel) @ j & #j < #i)"
+
+/* The session key of an honest negotiation stays secret. Under WeakP3 this is expected to
+   fail only for sel = p3; the escape clause names the reveal, so a failure anywhere else is
+   a real finding. */
+lemma key_secrecy:
+  "All C STc STs L sel k #i.
+       C_Key(C, STc, STs, L, sel, k) @ i
+     & not (Ex p #r. RevWeak(p) @ r)
+   ==> not (Ex #j. K(k) @ j)"
+
+/* The attack the whole section exists to rule out: an honest client ends up on the broken
+   profile although its list preferred a sound one that the meter allows. */
+lemma no_forced_weak_profile:
+  "All C STc STs l2 l3 #i.
+       C_Accept(C, STc, STs, <'p1', l2, l3>, 'p3') @ i
+   ==> (Ex S #j. PolDeny(S, 'p1') @ j)"
+
+end

@@ -1,0 +1,205 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Samet Tonyalı
+theory DLMS_M2_RETRY
+begin
+
+builtins: hashing
+
+/*
+  M2 part 3: the carriage (b) retry hint, spec 10.4. Goal G5, last piece.
+
+  Carriage (b) has the client encapsulate speculatively for one profile, enc, before it knows
+  what the meter will select. When enc != Nego(L_C, A_S) the meter cannot proceed, so it
+  returns rejected-transient with an UNAUTHENTICATED blob ver || 0x1E || sel, and the client
+  retries encapsulating for sel.
+
+  An unauthenticated message that steers the client is exactly the shape of a downgrade bug,
+  so spec 10.4 fences it with four rules, and this model asks whether the fence holds:
+
+    the hint may change only which profile C encapsulates for FIRST, never the list;
+    C never shortens L_C in response to an unauthenticated failure;
+    C follows AT MOST ONE hint per association attempt, so it cannot be looped;
+    S recomputes Nego on the new AARQ and rejects a mismatch.
+
+  The claim to test is that a forged hint therefore buys the adversary denial of service and
+  nothing else. Each control below removes one of the four rules.
+
+  Flags (each names a DEVIATION from the spec; no flags = spec 10.4 as written):
+    NoNegoRecheck    the meter trusts enc instead of recomputing Nego on the retry
+    AllowListShorten the client drops the entries above the hint from its list
+    AllowHintLoop    the client follows a hint however often it is sent
+    NoHintCheck      the client accepts a hint whose code is not in its own list (V10 off)
+*/
+
+functions: hmac/2
+
+restriction equality:   "All x y #i. Eq(x, y) @ i ==> x = y"
+restriction inequality: "All x y #i. Neq(x, y) @ i ==> not(x = y)"
+restriction once:       "All x #i. Once(x) @ i ==> All #j. Once(x) @ j ==> #i = #j"
+restriction policy_consistent:
+  "All S p #i #j. PolAllow(S, p) @ i & PolDeny(S, p) @ j ==> F"
+
+/* Spec 10.4, last bullet (V10): a hint is accepted only if its code is in L_C. */
+#ifdef NoHintCheck
+#else
+restriction hint_in_list:
+  "All h l1 l2 l3 #i. HintAccept(h, <l1, l2, l3>) @ i ==> h = l1 | h = l2 | h = l3"
+#endif
+
+/* ------------------------------------------------------------------ commissioning */
+
+rule Setup_Pair:
+  [ Fr(~psk) ]
+  --[ PairUp($C, $S, $STc, $STs), Once(<'pair', $C, $S>) ]->
+  [ !Pair($C, $S, $STc, $STs, ~psk) ]
+
+rule Policy_Allow:
+  [ ] --[ PolAllow($S, $p), Once(<'pol', $S, $p>) ]-> [ !Allowed($S, $p) ]
+
+rule Policy_Deny:
+  [ ] --[ PolDeny($S, $p), Once(<'pol', $S, $p>) ]-> [ !Denied($S, $p) ]
+
+/* The client's configured list. Fixed per client: it is configuration, not a per-run choice,
+   which is the whole content of "C never shortens L_C". */
+rule Setup_List:
+  [ ] --[ ListCfg($C, <$l1, $l2, $l3>), Once(<'list', $C>) ]->
+  [ !List($C, <$l1, $l2, $l3>) ]
+
+/* ------------------------------------------------- attempt 1: speculative encapsulation */
+
+/* C encapsulates for the head of its own list and says so in enc. ~a identifies the
+   association ATTEMPT, so "at most one hint per attempt" is a statement about ~a. */
+rule C1_AARQ_b:
+  let L = <l1, l2, l3> in
+  [ !Pair($C, $S, $STc, $STs, psk), !List($C, L), Fr(~Nc), Fr(~a) ]
+  --[ C_Send($C, $STc, L, l1, ~a), C_Attempt($C, ~a) ]->
+  [ Out(<'AARQ11', $STc, ~Nc, L, l1>),
+    StC($C, $S, $STc, $STs, psk, L, l1, ~Nc, ~a, 'fresh') ]
+
+/* ------------------------------------------------------------- the meter: Nego and reply */
+
+/* Nego is first match, as in nego.spthy: the Denied premises are what make it first rather
+   than any. The meter recomputes it from the list IT RECEIVED on every attempt, which is
+   spec 10.4's fourth rule. */
+rule S_Sel1:
+  [ !Pair($C, $S, STc, $STs, psk), !Allowed($S, l1),
+    In(<'AARQ11', STc, Nc, <l1, l2, l3>, enc>) ]
+  --[ S_Nego($S, $STs, STc, <l1, l2, l3>, l1) ]->
+  [ StS($S, $STs, STc, psk, <l1, l2, l3>, l1, Nc, enc) ]
+
+rule S_Sel2:
+  [ !Pair($C, $S, STc, $STs, psk), !Denied($S, l1), !Allowed($S, l2),
+    In(<'AARQ11', STc, Nc, <l1, l2, l3>, enc>) ]
+  --[ S_Nego($S, $STs, STc, <l1, l2, l3>, l2) ]->
+  [ StS($S, $STs, STc, psk, <l1, l2, l3>, l2, Nc, enc) ]
+
+rule S_Sel3:
+  [ !Pair($C, $S, STc, $STs, psk), !Denied($S, l1), !Denied($S, l2), !Allowed($S, l3),
+    In(<'AARQ11', STc, Nc, <l1, l2, l3>, enc>) ]
+  --[ S_Nego($S, $STs, STc, <l1, l2, l3>, l3) ]->
+  [ StS($S, $STs, STc, psk, <l1, l2, l3>, l3, Nc, enc) ]
+
+/* enc matches the selection: proceed, and bind the list, the selection and enc (T07/T0A). */
+rule S_Proceed:
+  let TH = <STc, $STs, Nc, L, sel, enc> in
+  [ StS($S, $STs, STc, psk, L, sel, Nc, enc) ]
+  --[ Eq(enc, sel), S_Accept($S, $STs, STc, L, sel) ]->
+  [ Out(<'AARE12', $STs, sel, hmac(psk, TH)>) ]
+
+/* enc does not match: the unauthenticated hint. No key material, no MAC, nothing bound. */
+rule S_Hint:
+  [ StS($S, $STs, STc, psk, L, sel, Nc, enc) ]
+  --[ Neq(enc, sel), S_Hint($S, $STs, STc, L, sel) ]->
+  [ Out(<'AARE-retry', $STs, 'diag1', sel>) ]
+
+#ifdef NoNegoRecheck
+/* Deviation: the meter takes the client's enc as the selection on a retry instead of
+   recomputing Nego from the list it received. */
+rule S_Proceed_TrustEnc:
+  let TH = <STc, $STs, Nc, L, enc, enc> in
+  [ StS($S, $STs, STc, psk, L, sel, Nc, enc) ]
+  --[ Neq(enc, sel), S_Accept($S, $STs, STc, L, enc) ]->
+  [ Out(<'AARE12', $STs, enc, hmac(psk, TH)>) ]
+#endif
+
+/* ------------------------------------------------------------------ the client's retry */
+
+/* Spec 10.4 as written: one hint, same list, fresh randomness, encapsulate for the hint. */
+rule C_Follow_Hint:
+  [ StC($C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh'),
+    In(<'AARE-retry', STs, 'diag1', hint>), Fr(~Nc2) ]
+  --[ HintAccept(hint, L), C_Follow($C, a), C_Send($C, $STc, L, hint, a) ]->
+  [ Out(<'AARQ11', $STc, ~Nc2, L, hint>),
+    StC($C, $S, $STc, STs, psk, L, hint, ~Nc2, a, 'retried') ]
+
+#ifdef AllowHintLoop
+/* Deviation: a second and further hint is followed too. */
+rule C_Follow_Hint_Again:
+  [ StC($C, $S, $STc, STs, psk, L, enc, Nc, a, 'retried'),
+    In(<'AARE-retry', STs, 'diag1', hint>), Fr(~Nc2) ]
+  --[ HintAccept(hint, L), C_Follow($C, a), C_Send($C, $STc, L, hint, a) ]->
+  [ Out(<'AARQ11', $STc, ~Nc2, L, hint>),
+    StC($C, $S, $STc, STs, psk, L, hint, ~Nc2, a, 'retried') ]
+#endif
+
+#ifdef AllowListShorten
+/* Deviation: the client drops everything above the hint, "since the meter clearly will not
+   take it". This is the behaviour spec 10.4 forbids in its third bullet. */
+rule C_Follow_Hint_Shorten:
+  [ StC($C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh'),
+    In(<'AARE-retry', STs, 'diag1', hint>), Fr(~Nc2) ]
+  --[ HintAccept(hint, L), C_Follow($C, a),
+      C_Send($C, $STc, <hint, hint, hint>, hint, a) ]->
+  [ Out(<'AARQ11', $STc, ~Nc2, <hint, hint, hint>, hint>),
+    StC($C, $S, $STc, STs, psk, <hint, hint, hint>, hint, ~Nc2, a, 'retried') ]
+#endif
+
+/* The client completes only on a MAC over the transcript it computes from its OWN state. */
+rule C_Accept:
+  let TH = <$STc, STs, Nc, L, sel, enc> in
+  [ StC($C, $S, $STc, STs, psk, L, enc, Nc, a, st),
+    In(<'AARE12', STs, sel, MAC>) ]
+  --[ Eq(MAC, hmac(psk, TH)), C_Accept($C, $STc, STs, L, sel, a) ]->
+  [ ]
+
+/* ================================================================== lemmas */
+
+lemma exec_direct: exists-trace
+  "Ex C STc STs L sel a #i. C_Accept(C, STc, STs, L, sel, a) @ i
+     & not (Ex C2 a2 #h. C_Follow(C2, a2) @ h)"
+
+/* The retry path must actually work, or every lemma below is about a protocol that never
+   retries. */
+lemma exec_retry: exists-trace
+  "Ex C STc STs L sel a #h #i.
+       C_Follow(C, a) @ h & C_Accept(C, STc, STs, L, sel, a) @ i & #h < #i"
+
+/* ---------------------------------------------------------------- the four spec 10.4 rules */
+
+/* 1. The hint cannot change the outcome. Whatever hints are injected, a client accepts only
+      what the meter's own Nego on the client's own list produced. */
+lemma hint_cannot_downgrade:
+  "All C STc STs L sel a #i.
+       C_Accept(C, STc, STs, L, sel, a) @ i
+   ==> (Ex S #j. S_Nego(S, STs, STc, L, sel) @ j & #j < #i)"
+
+/* 2. The list is never shortened: every AARQ a client sends carries its configured list. */
+lemma list_never_shortened:
+  "All C STc L enc a #i.
+       C_Send(C, STc, L, enc, a) @ i
+   ==> (Ex #j. ListCfg(C, L) @ j)"
+
+/* 3. No loop: at most one hint is followed per association attempt. */
+lemma at_most_one_hint:
+  "All C a #i #j. C_Follow(C, a) @ i & C_Follow(C, a) @ j ==> #i = #j"
+
+/* 4. A forged hint buys denial of service only: if a client accepts at all, the selection is
+      the meter's, and the client's list was its own. Stated jointly because "only DoS" means
+      precisely "nothing except not completing". */
+lemma forged_hint_only_dos:
+  "All C STc STs L sel a #i.
+       C_Accept(C, STc, STs, L, sel, a) @ i
+   ==> (Ex #j. ListCfg(C, L) @ j)
+     & (Ex S #j. S_Nego(S, STs, STc, L, sel) @ j & #j < #i)"
+
+end

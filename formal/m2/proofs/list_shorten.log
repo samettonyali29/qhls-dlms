@@ -1,0 +1,32 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m2/retry.spthy -D=AllowListShorten --output=<ARCHIVE>/formal/m2/proofs/list_shorten.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m2/retry.spthy
+
+  output:          <ARCHIVE>/formal/m2/proofs/list_shorten.spthy
+  processing time: 3.84s
+  
+  exec_direct (exists-trace): verified (5 steps)
+  exec_retry (exists-trace): verified (8 steps)
+  hint_cannot_downgrade (all-traces): verified (28 steps)
+  list_never_shortened (all-traces): falsified - found trace (5 steps)
+  at_most_one_hint (all-traces): verified (60 steps)
+  forged_hint_only_dos (all-traces): falsified - found trace (7 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M2_RETRY] Theory loaded
+[Theory DLMS_M2_RETRY] Theory translated
+[Theory DLMS_M2_RETRY] Derivation checks started
+[Theory DLMS_M2_RETRY] Derivation checks ended
+[Theory DLMS_M2_RETRY] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 86552

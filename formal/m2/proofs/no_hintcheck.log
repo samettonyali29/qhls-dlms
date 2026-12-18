@@ -1,0 +1,32 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m2/retry.spthy -D=NoHintCheck --output=<ARCHIVE>/formal/m2/proofs/no_hintcheck.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m2/retry.spthy
+
+  output:          <ARCHIVE>/formal/m2/proofs/no_hintcheck.spthy
+  processing time: 2.77s
+  
+  exec_direct (exists-trace): verified (5 steps)
+  exec_retry (exists-trace): verified (6 steps)
+  hint_cannot_downgrade (all-traces): verified (10 steps)
+  list_never_shortened (all-traces): verified (7 steps)
+  at_most_one_hint (all-traces): verified (8 steps)
+  forged_hint_only_dos (all-traces): verified (14 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M2_RETRY] Theory loaded
+[Theory DLMS_M2_RETRY] Theory translated
+[Theory DLMS_M2_RETRY] Derivation checks started
+[Theory DLMS_M2_RETRY] Derivation checks ended
+[Theory DLMS_M2_RETRY] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 78308

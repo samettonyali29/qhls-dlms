@@ -1,0 +1,31 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m2/fallback.spthy --output=<ARCHIVE>/formal/m2/proofs/strict.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m2/fallback.spthy
+
+  output:          <ARCHIVE>/formal/m2/proofs/strict.spthy
+  processing time: 0.34s
+  
+  exec_qhls (exists-trace): verified (5 steps)
+  exec_classical (exists-trace): falsified - no trace found (2 steps)
+  client_never_classical (all-traces): verified (2 steps)
+  meter_never_classical (all-traces): verified (2 steps)
+  no_classical_session (all-traces): verified (2 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M2_FALLBACK] Theory loaded
+[Theory DLMS_M2_FALLBACK] Theory translated
+[Theory DLMS_M2_FALLBACK] Derivation checks started
+[Theory DLMS_M2_FALLBACK] Derivation checks ended
+[Theory DLMS_M2_FALLBACK] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 47484

@@ -1,0 +1,33 @@
+/usr/bin/time -f PEAK_RSS_KB %M <TAMARIN_PREFIX>/bin/tamarin-prover +RTS -M4G -RTS --prove <ARCHIVE>/formal/m2/nego.spthy -D=NoSelInTranscript --output=<ARCHIVE>/formal/m2/proofs/no_sel.spthy
+
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m2/nego.spthy
+
+  output:          <ARCHIVE>/formal/m2/proofs/no_sel.spthy
+  processing time: 6.45s
+  
+  exec_nego (exists-trace): verified (11 steps)
+  exec_third_choice (exists-trace): verified (7 steps)
+  g5_no_downgrade (all-traces): falsified - found trace (6 steps)
+  g5_first_match (all-traces): falsified - found trace (6 steps)
+  nego_agreement (all-traces): falsified - found trace (7 steps)
+  key_secrecy (all-traces): verified (4 steps)
+  no_forced_weak_profile (all-traces): falsified - found trace (6 steps)
+
+==============================================================================
+
+--- stderr ---
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DLMS_M2_NEGO] Theory loaded
+[Theory DLMS_M2_NEGO] Theory translated
+[Theory DLMS_M2_NEGO] Derivation checks started
+[Theory DLMS_M2_NEGO] Derivation checks ended
+[Theory DLMS_M2_NEGO] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 126988
