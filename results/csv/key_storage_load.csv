@@ -1,0 +1,9 @@
+section,form,cycles,stack_B
+results/keystore_24.log (24MHz),seed (re-expand per use),1021764,6428
+results/keystore_24.log (24MHz),"expanded, RAM cache",1098106,3948
+results/keystore_24.log (24MHz),"expanded, provisioned (flash)",488386,1788
+results/keystore_24.log (24MHz),expanded + 7.3 check per use,488386,1788
+results/keystore_168.log (168MHz),seed (re-expand per use),1263338,6428
+results/keystore_168.log (168MHz),"expanded, RAM cache",1379775,3948
+results/keystore_168.log (168MHz),"expanded, provisioned (flash)",562734,1788
+results/keystore_168.log (168MHz),expanded + 7.3 check per use,562734,1788

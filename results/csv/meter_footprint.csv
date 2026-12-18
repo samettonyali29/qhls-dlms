@@ -1,0 +1,13 @@
+component,flash_B,static_ram_B
+Q-HLS state machine (qhls.c),8671,0
+SHA-256 / HMAC / HKDF (sha256.c),3636,0
+backend glue + GCM (qhls_crypto_m4.c),1620,56
+ML-KEM-768 (pqm4),12668,0
+ML-KEM-512 (pqm4),12716,0
+Keccak / FIPS 202 (pqm4),9404,0
+AES-256 fixsliced (pqm4),5772,0
+GHASH ctmul (BearSSL),908,0
+P-256 (P256-Cortex-M4),5836,0
+libc / libgcc (memcpy etc.),1612,0
+"harness: main, vectors, HAL, libopencm3",553388,23263
+meter total (all but the harness),62843,56

@@ -1,0 +1,52 @@
+model,configuration,wall_seconds,peak_rss_mb,tamarin_args
+m0,as_found,4.6,133,-D=PlainAPDU
+m0,bind_all,3.0,129,-D=H3Check -D=ClientChecksTitle -D=UniqueTitles
+m0,bind_challenges,3.3,120,-D=H3Check -D=ClientChecksTitle -D=UniqueTitles
+m0,hardened,3.4,112,-D=H3Check -D=ClientChecksTitle -D=UniqueTitles
+m0,mech6,2.8,114,
+m0,mech6_n4,1.7,84,
+m0,mech6_titles,2.8,114,-D=ClientChecksTitle -D=UniqueTitles
+m0,mech7,18.6,476,
+m0,mech7_rogue_cert,24.2,914,-D=ClientChecksTitle -D=UniqueTitles -D=RogueCert
+m0,mech7_titles,6.7,264,-D=ClientChecksTitle -D=UniqueTitles
+m0,per_meter_keys,3.1,118,-D=H3Check -D=ClientChecksTitle -D=UniqueTitles -D=PerMeterKeys
+m0,strict_policy,2.5,101,
+m0,title_distinct,3.0,116,-D=H3Check -D=ClientChecksTitle -D=UniqueTitles -D=PerMeterKeys -D=ServerTitleDistinct
+m1,a_dh2_no_ecdh,258,798,+RTS -M6G -RTS --prove formal/m1/variants/a_dh2_no_ecdh.spthy
+m1,a_dh2_no_es,117,1728,+RTS -M6G -RTS --prove formal/m1/variants/a_dh2_no_es.spthy
+m1,a_dh2_no_se,187,3139,+RTS -M6G -RTS --prove formal/m1/variants/a_dh2_no_se.spthy
+m1,a_kem,38,927,+RTS -M6G -RTS --prove formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_fastget,73,2070,+RTS -M6G -RTS --prove -D=FastGet formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_fastget_unchecked,40,1079,+RTS -M6G -RTS --prove -D=FastGetUnchecked formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_malbind,100,1990,+RTS -M6G -RTS --prove -D=MalBind formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_malbind_both,116,2231,+RTS -M6G -RTS --prove -D=MalBind -D=MalBindCT formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_malbind_ct,45,1086,+RTS -M6G -RTS --prove -D=MalBindCT formal/m1/variants/a_kem_branch.spthy
+m1,a_kem_realaead,403,4576,+RTS -M6G -RTS --prove --auto-sources -D=RealAEAD formal/m1/variants/a_kem_branch.spthy
+m1,b_dh2_no_ecdh,159,820,+RTS -M6G -RTS --prove formal/m1/variants/b_dh2_no_ecdh.spthy
+m1,b_dh2_no_ecdh_cf,156,725,+RTS -M6G -RTS --prove -D=ClientFirst formal/m1/variants/b_dh2_no_ecdh.spthy
+m1,b_dh2_no_es,153,2300,+RTS -M6G -RTS --prove formal/m1/variants/b_dh2_no_es.spthy
+m1,b_dh2_no_se,186,2168,+RTS -M6G -RTS --prove formal/m1/variants/b_dh2_no_se.spthy
+m1,b_kem,44,1039,+RTS -M6G -RTS --prove formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_cf_malbind,90,1762,+RTS -M6G -RTS --prove -D=ClientFirst -D=MalBind formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_cf_malbind_both,112,1991,+RTS -M6G -RTS --prove -D=ClientFirst -D=MalBind -D=MalBindCT formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_cf_realaead,243,2856,+RTS -M6G -RTS --prove --auto-sources -D=RealAEAD -D=ClientFirst formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_clientfirst,32,860,+RTS -M6G -RTS --prove -D=ClientFirst formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_malbind,123,2215,+RTS -M6G -RTS --prove -D=MalBind formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_malbind_both,157,2437,+RTS -M6G -RTS --prove -D=MalBind -D=MalBindCT formal/m1/variants/b_kem_branch.spthy
+m1,b_kem_realaead,547,4927,+RTS -M6G -RTS --prove --auto-sources -D=RealAEAD formal/m1/variants/b_kem_branch.spthy
+m1,ctrl_no_bundle_hash,27,768,+RTS -M6G -RTS --prove formal/m1/variants/ctrl_no_bundle_hash.spthy
+m1,ctrl_no_mac_check,33,969,+RTS -M6G -RTS --prove formal/m1/variants/ctrl_no_mac_check.spthy
+m1,kem_branch,,,
+m1,nodh,,,
+m2,bound,4.2,107,-D=Bound
+m2,bound_weakp3,5.2,127,-D=Bound -D=WeakP3
+m2,list_shorten,3.9,84,-D=AllowListShorten
+m2,no_hintcheck,2.8,76,-D=NoHintCheck
+m2,no_list,6.0,115,-D=NoListInTranscript
+m2,no_recheck,3.5,90,-D=NoNegoRecheck
+m2,no_sel,6.5,124,-D=NoSelInTranscript
+m2,permissive,0.6,49,-D=ClientUnpinned -D=MeterPermissive
+m2,permissive_s,0.5,47,-D=MeterPermissive
+m2,spec104,3.1,84,
+m2,strict,0.4,46,
+m2,unpinned,0.5,47,-D=ClientUnpinned

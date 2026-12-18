@@ -1,0 +1,14 @@
+file,rows,contents,generated_from
+formal_lemma_results.csv,624,"Every lemma verdict Tamarin produced, one row per lemma per configuration",formal/m*/proofs/*.log
+formal_proof_cost.csv,51,Prover time and peak memory per configuration,formal/m*/proofs/*.meta
+key_storage_load.csv,8,"Cost of loading the meter's own static ML-KEM key, by storage form",results/reports/key_storage.md
+key_storage_per_association.csv,16,Meter cycles per association in each key-storage form,results/reports/key_storage.md
+line_board_runs_raw.csv,936,"Every head-end run behind the board line sweeps, one row per association",results/raw/board/*/*/runs.csv
+line_board_sweep.csv,54,"Time to accept and to the first protected GET, real serial line, STM32 meter; split at the meter's UART",results/reports/line_board_sweep.md
+line_loss_sweep.csv,80,"Frame-loss sweep on the real serial line, STM32 meter at 24 MHz",results/reports/line_board_loss.md
+line_paced_sweep.csv,136,"Time to accept and to the first protected GET, paced virtual line, PC meter",results/reports/line_paced_sweep.md
+message_sizes.csv,22,"Bytes and modelled line time per association, computed from the wire format",spec/qhls_sizes.py --md
+meter_cycles_by_profile.csv,8,"Meter compute per association, STM32F407, by profile and carriage",results/reports/meter_cycles.md
+meter_cycles_by_step.csv,28,"Meter compute per protocol step, STM32F407 at 24 MHz",results/reports/meter_cycles.md
+meter_footprint.csv,12,"Flash and static RAM by component, from the linker map",results/reports/meter_cycles.md
+meter_primitives.csv,14,"Cryptographic primitive cost on the STM32F407, 10 runs each",results/reports/meter_cycles.md
