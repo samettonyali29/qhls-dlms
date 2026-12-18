@@ -1,0 +1,2 @@
+hdlc_line board: waiting for the head-end on 127.0.0.1:4071
+hdlc_line: head-end sent 1403 frames, received 1326; frames hit: C 77/1403, S 60/1326

@@ -20,12 +20,12 @@
 #define DK_FORM_NAME (QHLS_DK_STORE == 0 ? "seed form" : QHLS_DK_STORE == 1 ? "expanded, RAM cache" : \
                       QHLS_DK_STORE == 2 ? "expanded in flash" : "expanded in flash, checked before each use")
 #include "board.h"
-#include "../../../_work/gurux-c-base/development/include/server.h"
-#include "../../../_work/gurux-c-base/development/include/serverevents.h"
-#include "../../../_work/gurux-c-base/development/include/cosem.h"
-#include "../../../_work/gurux-c-base/development/include/gxset.h"
-#include "../../../_work/gurux-c-base/development/include/gxmem.h"
-#include "../../../_work/gurux-c-base/GuruxDLMSSimpleServerExample/src/qhls_glue.h"
+#include <server.h>
+#include <serverevents.h>
+#include <cosem.h>
+#include <gxset.h>
+#include <gxmem.h>
+#include <qhls_glue.h>
 #include <stdio.h>
 #include <string.h>
 

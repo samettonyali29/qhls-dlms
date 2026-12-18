@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory QHLS_M1_Spike] Theory loaded
+[Theory QHLS_M1_Spike] Theory translated
+[Theory QHLS_M1_Spike] Derivation checks started
+[Theory QHLS_M1_Spike] Derivation checks ended
+[Theory QHLS_M1_Spike] Theory closed
+Command exited with non-zero status 124
+PEAK_RSS_KB 624120

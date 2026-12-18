@@ -1,0 +1,2410 @@
+Archive member included to satisfy reference by file (symbol)
+
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+                              build/m4fspeed/hal-opencm3.o (flash_prefetch_enable)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                              build/m4fspeed/hal-opencm3.o (gpio_mode_setup)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+                              build/m4fspeed/hal-opencm3.o (rcc_periph_clock_enable)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                              build/m4fspeed/hal-opencm3.o (rcc_clock_setup_pll)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+                              build/m4fspeed/hal-opencm3.o (rng_enable)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                              build/m4fspeed/hal-opencm3.o (usart_set_baudrate)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+                              ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o) (usart_send)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                              (reset_handler)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                              build/m4fspeed/hal-opencm3.o (systick_set_reload)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+                              build/m4fspeed/main_24.o (dwt_enable_cycle_counter)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                              ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o) (flash_dcache_enable)
+../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+                              ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o) (pwr_set_vos_scale)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                              build/m4fspeed/main_24.o (memcpy)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+                              build/m4fspeed/hal-opencm3.o (errno)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                              build/m4fspeed/main_24.o (memcmp)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                              build/m4fspeed/main_24.o (strlen)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o) (_free_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                              build/m4fspeed/main_24.o (memset)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o) (_impure_ptr)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o) (__malloc_lock)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+                              build/m4fspeed/main_24.o (strcmp)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+                              build/m4fspeed/main_24.o (strncpy)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o) (sysconf)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o) (__sf)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_fwalk_sglue)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o) (__errno)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_malloc_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o) (_sbrk_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (__sread)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_fclose_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_read_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_write_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_close_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o) (__sflush_r)
+/usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+                              /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_lseek_r)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/m4fspeed/main_24.o
+ .data          0x00000000        0x0 build/m4fspeed/main_24.o
+ .bss           0x00000000        0x0 build/m4fspeed/main_24.o
+ .text          0x00000000        0x0 build/m4fspeed/qhls.o
+ .data          0x00000000        0x0 build/m4fspeed/qhls.o
+ .bss           0x00000000        0x0 build/m4fspeed/qhls.o
+ .text.qhls_meter_take_session
+                0x00000000      0x110 build/m4fspeed/qhls.o
+ .text          0x00000000        0x0 build/m4fspeed/sha256.o
+ .data          0x00000000        0x0 build/m4fspeed/sha256.o
+ .bss           0x00000000        0x0 build/m4fspeed/sha256.o
+ .text          0x00000000        0x0 build/m4fspeed/qhls_crypto_m4.o
+ .data          0x00000000        0x0 build/m4fspeed/qhls_crypto_m4.o
+ .bss           0x00000000        0x0 build/m4fspeed/qhls_crypto_m4.o
+ .text          0x00000000        0x0 build/m4fspeed/fips202.o
+ .data          0x00000000        0x0 build/m4fspeed/fips202.o
+ .bss           0x00000000        0x0 build/m4fspeed/fips202.o
+ .text.keccak_absorb.constprop.0
+                0x00000000       0x84 build/m4fspeed/fips202.o
+ .text.shake128_inc_init
+                0x00000000       0x18 build/m4fspeed/fips202.o
+ .text.shake128_inc_absorb
+                0x00000000       0x78 build/m4fspeed/fips202.o
+ .text.shake128_inc_finalize
+                0x00000000       0x58 build/m4fspeed/fips202.o
+ .text.shake128_inc_squeeze
+                0x00000000       0x8c build/m4fspeed/fips202.o
+ .text.shake128_inc_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.shake128_inc_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.shake256_inc_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.cshake128_simple_absorb
+                0x00000000       0x4c build/m4fspeed/fips202.o
+ .text.cshake128_simple_squeezeblocks
+                0x00000000       0x28 build/m4fspeed/fips202.o
+ .text.cshake128_simple
+                0x00000000      0x128 build/m4fspeed/fips202.o
+ .text.shake128
+                0x00000000      0x108 build/m4fspeed/fips202.o
+ .text.shake128_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.shake128_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.shake256_absorb
+                0x00000000       0x20 build/m4fspeed/fips202.o
+ .text.shake256_squeezeblocks
+                0x00000000       0x28 build/m4fspeed/fips202.o
+ .text.shake256_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.shake256_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.sha3_256_inc_init
+                0x00000000       0x18 build/m4fspeed/fips202.o
+ .text.sha3_256_inc_absorb
+                0x00000000       0x78 build/m4fspeed/fips202.o
+ .text.sha3_256_inc_finalize
+                0x00000000       0x74 build/m4fspeed/fips202.o
+ .text.sha3_256_inc_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.sha3_256_inc_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.sha3_384_inc_init
+                0x00000000       0x18 build/m4fspeed/fips202.o
+ .text.sha3_384_inc_absorb
+                0x00000000       0x78 build/m4fspeed/fips202.o
+ .text.sha3_384_inc_finalize
+                0x00000000       0x80 build/m4fspeed/fips202.o
+ .text.sha3_384_inc_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.sha3_384_inc_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.sha3_384
+                0x00000000       0xe8 build/m4fspeed/fips202.o
+ .text.sha3_512_inc_init
+                0x00000000       0x18 build/m4fspeed/fips202.o
+ .text.sha3_512_inc_absorb
+                0x00000000       0x78 build/m4fspeed/fips202.o
+ .text.sha3_512_inc_finalize
+                0x00000000       0x80 build/m4fspeed/fips202.o
+ .text.sha3_512_inc_ctx_clone
+                0x00000000        0x8 build/m4fspeed/fips202.o
+ .text.sha3_512_inc_ctx_release
+                0x00000000        0x4 build/m4fspeed/fips202.o
+ .text.cshake256_simple_absorb
+                0x00000000       0x4c build/m4fspeed/fips202.o
+ .text.cshake256_simple_squeezeblocks
+                0x00000000       0x28 build/m4fspeed/fips202.o
+ .text.cshake256_simple
+                0x00000000      0x128 build/m4fspeed/fips202.o
+ .data          0x00000000        0x0 build/m4fspeed/keccakf1600.o
+ .bss           0x00000000        0x0 build/m4fspeed/keccakf1600.o
+ .text          0x00000000        0x0 build/m4fspeed/aes.o
+ .data          0x00000000        0x0 build/m4fspeed/aes.o
+ .bss           0x00000000        0x0 build/m4fspeed/aes.o
+ .text.aes128_ecb_keyexp
+                0x00000000        0x4 build/m4fspeed/aes.o
+ .text.aes128_ecb
+                0x00000000       0x44 build/m4fspeed/aes.o
+ .text.aes128_ctr_keyexp
+                0x00000000        0x4 build/m4fspeed/aes.o
+ .text.aes128_ctr
+                0x00000000       0xc0 build/m4fspeed/aes.o
+ .text.aes128_ctx_release
+                0x00000000        0x4 build/m4fspeed/aes.o
+ .text.aes256_ctr_keyexp
+                0x00000000        0x4 build/m4fspeed/aes.o
+ .text.aes256_ctr
+                0x00000000       0xc0 build/m4fspeed/aes.o
+ .text.aes256_ctx_release
+                0x00000000        0x4 build/m4fspeed/aes.o
+ .data          0x00000000        0x0 build/m4fspeed/aes-encrypt.o
+ .bss           0x00000000        0x0 build/m4fspeed/aes-encrypt.o
+ .data          0x00000000        0x0 build/m4fspeed/aes-keyschedule.o
+ .bss           0x00000000        0x0 build/m4fspeed/aes-keyschedule.o
+ .text          0x00000000        0x0 build/m4fspeed/hal-opencm3.o
+ .data          0x00000000        0x0 build/m4fspeed/hal-opencm3.o
+ .bss           0x00000000        0x0 build/m4fspeed/hal-opencm3.o
+ .text.systick_setup
+                0x00000000       0x1c build/m4fspeed/hal-opencm3.o
+ .text.hal_get_time
+                0x00000000       0x34 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__sbrk
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.hal_get_stack_size
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__open
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__close
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__fstat
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__getpid
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__isatty
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__kill
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__lseek
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__read
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .text.__wrap__write
+                0x00000000       0x10 build/m4fspeed/hal-opencm3.o
+ .rodata.stackpattern
+                0x00000000        0x4 build/m4fspeed/hal-opencm3.o
+ .text          0x00000000        0x0 build/m4fspeed/randombytes.o
+ .data          0x00000000        0x0 build/m4fspeed/randombytes.o
+ .bss           0x00000000        0x0 build/m4fspeed/randombytes.o
+ .text.PQCLEAN_randombytes
+                0x00000000       0x7c build/m4fspeed/randombytes.o
+ .debug_info    0x00000000      0x133 build/m4fspeed/randombytes.o
+ .debug_abbrev  0x00000000       0xe5 build/m4fspeed/randombytes.o
+ .debug_loclists
+                0x00000000       0xd3 build/m4fspeed/randombytes.o
+ .debug_aranges
+                0x00000000       0x20 build/m4fspeed/randombytes.o
+ .debug_rnglists
+                0x00000000       0x13 build/m4fspeed/randombytes.o
+ .debug_line    0x00000000      0x1c2 build/m4fspeed/randombytes.o
+ .debug_str     0x00000000      0x1da build/m4fspeed/randombytes.o
+ .comment       0x00000000       0x27 build/m4fspeed/randombytes.o
+ .debug_frame   0x00000000       0x3c build/m4fspeed/randombytes.o
+ .ARM.attributes
+                0x00000000       0x34 build/m4fspeed/randombytes.o
+ .text          0x00000000        0x0 build/m4fspeed/p256-cortex-m4.o
+ .data          0x00000000        0x0 build/m4fspeed/p256-cortex-m4.o
+ .bss           0x00000000        0x0 build/m4fspeed/p256-cortex-m4.o
+ .text.p256_scalarmult_base
+                0x00000000       0x30 build/m4fspeed/p256-cortex-m4.o
+ .data          0x00000000        0x0 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .bss           0x00000000        0x0 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .text          0x00000000        0x0 build/m4fspeed/ghash_ctmul.o
+ .data          0x00000000        0x0 build/m4fspeed/ghash_ctmul.o
+ .bss           0x00000000        0x0 build/m4fspeed/ghash_ctmul.o
+ .text          0x00000000        0x0 build/m4fspeed/vectors.o
+ .data          0x00000000        0x0 build/m4fspeed/vectors.o
+ .bss           0x00000000        0x0 build/m4fspeed/vectors.o
+ .text.crypto_kem_keypair
+                0x00000000       0x68 build/m4fspeed/kem512.o
+ .text.crypto_kem_enc
+                0x00000000       0x6c build/m4fspeed/kem512.o
+ .text.crypto_kem_dec
+                0x00000000       0x78 build/m4fspeed/kem512.o
+ .text.poly_frombytes_mul_32_32
+                0x00000000        0xc build/m4fspeed/kem512.o
+ .text.poly_basemul_acc_opt_32_32
+                0x00000000        0x4 build/m4fspeed/kem512.o
+ .text.poly_fromplant
+                0x00000000        0x4 build/m4fspeed/kem512.o
+ .text.poly_zeroize
+                0x00000000        0xc build/m4fspeed/kem512.o
+ .text.polyvec_compress
+                0x00000000       0xd8 build/m4fspeed/kem512.o
+ .text.polyvec_decompress
+                0x00000000       0x90 build/m4fspeed/kem512.o
+ .text.polyvec_frombytes
+                0x00000000       0x1c build/m4fspeed/kem512.o
+ .text.polyvec_invntt
+                0x00000000       0x14 build/m4fspeed/kem512.o
+ .text.polyvec_reduce
+                0x00000000       0x14 build/m4fspeed/kem512.o
+ .text.polyvec_add
+                0x00000000       0x20 build/m4fspeed/kem512.o
+ .text.verify   0x00000000       0x38 build/m4fspeed/kem512.o
+ .data          0x00000000        0x0 build/m4fspeed/kem512.o
+ .bss           0x00000000        0x0 build/m4fspeed/kem512.o
+ .text.crypto_kem_keypair
+                0x00000000       0x68 build/m4fspeed/kem768.o
+ .text.crypto_kem_enc
+                0x00000000       0x6c build/m4fspeed/kem768.o
+ .text.crypto_kem_dec
+                0x00000000       0x78 build/m4fspeed/kem768.o
+ .text.poly_fromplant
+                0x00000000        0x4 build/m4fspeed/kem768.o
+ .text.poly_zeroize
+                0x00000000        0xc build/m4fspeed/kem768.o
+ .text.polyvec_compress
+                0x00000000       0xd8 build/m4fspeed/kem768.o
+ .text.polyvec_decompress
+                0x00000000       0x94 build/m4fspeed/kem768.o
+ .text.polyvec_frombytes
+                0x00000000       0x28 build/m4fspeed/kem768.o
+ .text.polyvec_invntt
+                0x00000000       0x1c build/m4fspeed/kem768.o
+ .text.polyvec_reduce
+                0x00000000       0x1c build/m4fspeed/kem768.o
+ .text.polyvec_add
+                0x00000000       0x20 build/m4fspeed/kem768.o
+ .text.verify   0x00000000       0x38 build/m4fspeed/kem768.o
+ .data          0x00000000        0x0 build/m4fspeed/kem768.o
+ .bss           0x00000000        0x0 build/m4fspeed/kem768.o
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .text.flash_prefetch_disable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .text.flash_unlock_option_bytes
+                0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_peripheral_enable_clock
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_peripheral_disable_clock
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_peripheral_reset
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_peripheral_clear_reset
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_periph_clock_disable
+                0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_periph_reset_pulse
+                0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_periph_reset_hold
+                0x00000000        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_periph_reset_release
+                0x00000000        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_set_mco
+                0x00000000       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_osc_bypass_enable
+                0x00000000       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_osc_bypass_disable
+                0x00000000       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .text.rcc_get_div_from_hpre
+                0x00000000       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_osc_ready_int_clear
+                0x00000000       0x6c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_osc_ready_int_enable
+                0x00000000       0x6c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_osc_ready_int_disable
+                0x00000000       0x6c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_osc_ready_int_flag
+                0x00000000       0x6c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_css_int_clear
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_css_int_flag
+                0x00000000       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_wait_for_sysclk_status
+                0x00000000       0x40 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_css_enable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_css_disable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_plli2s_config
+                0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_pllsai_config
+                0x00000000       0x2c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_pllsai_postscalers
+                0x00000000       0x28 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_set_pll_source
+                0x00000000       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_set_rtcpre
+                0x00000000       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_system_clock_source
+                0x00000000       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_clock_setup_hse_3v3
+                0x00000000        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_get_timer_clk_freq
+                0x00000000       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_get_i2c_clk_freq
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .text.rcc_get_spi_clk_freq
+                0x00000000       0x20 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .rodata.rcc_hse_25mhz_3v3
+                0x00000000       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .rodata.rcc_hse_16mhz_3v3
+                0x00000000       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .rodata.rcc_hse_12mhz_3v3
+                0x00000000       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .rodata.rcc_hsi_configs
+                0x00000000       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000      0xcea ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000      0x143 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x00000000       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text.rng_disable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text.rng_interrupt_enable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text.rng_interrupt_disable
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text.rng_get_random
+                0x00000000       0x2c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .text.rng_get_random_blocking
+                0x00000000       0x64 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_get_databits
+                0x00000000        0xe ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_get_stopbits
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_get_parity
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_recv_blocking
+                0x00000000       0x12 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_rx_dma
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable_rx_dma
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_tx_dma
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable_tx_dma
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_rx_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_tx_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_tx_complete_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable_tx_complete_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_idle_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable_idle_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_enable_error_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .text.usart_disable_error_interrupt
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00000000      0xcea ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .text.usart_recv
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .text.usart_wait_recv_ready
+                0x00000000        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .text.usart_get_flag
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x94 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000      0x29e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0xa0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00000000      0xcea ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_get_reload
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_get_value
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_set_frequency
+                0x00000000       0x38 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_interrupt_disable
+                0x00000000        0xe ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_counter_disable
+                0x00000000        0xe ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_get_countflag
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_clear
+                0x00000000        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .text.systick_get_calib
+                0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .text.dwt_read_cycle_counter
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .text.flash_dcache_reset
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .text.flash_icache_reset
+                0x00000000       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000      0x143 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00000000       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .group         0x00000000        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .text          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .data          0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .bss           0x00000000        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_macro   0x00000000       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .text          0x00000000       0x6c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .bss           0x00000000        0x4 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_info    0x00000000      0x831 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_abbrev  0x00000000      0x22a /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_loclists
+                0x00000000       0x6e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_line    0x00000000      0x1f0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_str     0x00000000      0x4c6 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_frame   0x00000000       0x3c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .text          0x00000000      0x2a8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_info    0x00000000      0xb55 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_abbrev  0x00000000      0x27f /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_loclists
+                0x00000000      0x49e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_line    0x00000000      0x551 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_str     0x00000000      0x617 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_frame   0x00000000       0x84 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .text          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .data          0x00000000      0x128 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .debug_info    0x00000000      0x729 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .debug_abbrev  0x00000000      0x185 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .debug_aranges
+                0x00000000       0x18 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .debug_line    0x00000000       0xe7 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .debug_str     0x00000000      0x4ac /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .text          0x00000000        0x8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_info    0x00000000      0x73a /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_abbrev  0x00000000      0x1ce /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_line    0x00000000      0x153 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_str     0x00000000      0x4c5 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_frame   0x00000000       0x30 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+ .text          0x00000000       0x1c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_info    0x00000000       0xc1 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_abbrev  0x00000000       0x80 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_loclists
+                0x00000000       0x3b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_line    0x00000000       0xe6 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_str     0x00000000      0x19d /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_frame   0x00000000       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .text          0x00000000      0x224 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .data          0x00000000        0xc /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .bss           0x00000000      0x13c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_info    0x00000000      0xea8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_abbrev  0x00000000      0x446 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_loclists
+                0x00000000      0x1d0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_rnglists
+                0x00000000       0x77 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_line    0x00000000      0x4fc /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_str     0x00000000      0x6af /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .debug_frame   0x00000000       0xf4 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text          0x00000000       0x44 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_info    0x00000000      0x7e4 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_abbrev  0x00000000      0x1d9 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_loclists
+                0x00000000       0x87 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_line    0x00000000      0x1d1 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_str     0x00000000      0x4b7 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_frame   0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .text          0x00000000        0xc /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_info    0x00000000      0x70f /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_abbrev  0x00000000      0x19a /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_line    0x00000000      0x10c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_str     0x00000000      0x4a1 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_frame   0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .text          0x00000000      0x590 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .data          0x00000000      0x410 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss           0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_info    0x00000000      0xcd9 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_abbrev  0x00000000      0x2d7 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_loclists
+                0x00000000      0xa0d /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_rnglists
+                0x00000000       0x2b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_line    0x00000000      0x8de /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_str     0x00000000      0x6cf /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_frame   0x00000000       0x4c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .text          0x00000000       0x24 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_info    0x00000000      0x796 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_abbrev  0x00000000      0x216 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_loclists
+                0x00000000       0x4b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_line    0x00000000      0x193 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_str     0x00000000      0x4b0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_frame   0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .text          0x00000000       0x94 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_info    0x00000000      0xa9e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_abbrev  0x00000000      0x260 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_loclists
+                0x00000000      0x23b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_line    0x00000000      0x229 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_str     0x00000000      0x514 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_frame   0x00000000       0x8c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text          0x00000000       0xa0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_info    0x00000000      0x8f3 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_abbrev  0x00000000      0x2ef /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_loclists
+                0x00000000      0x103 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_rnglists
+                0x00000000       0x1d /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_line    0x00000000      0x268 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_str     0x00000000      0x506 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_frame   0x00000000       0x3c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .text          0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_info    0x00000000      0x7d3 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_abbrev  0x00000000      0x1ec /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_loclists
+                0x00000000       0x9e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_line    0x00000000      0x198 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_str     0x00000000      0x4ab /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_frame   0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .text          0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_info    0x00000000      0x7d9 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_abbrev  0x00000000      0x1f1 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_loclists
+                0x00000000       0x9e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_line    0x00000000      0x199 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_str     0x00000000      0x4ad /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_frame   0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .text          0x00000000       0x24 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_info    0x00000000      0x771 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_abbrev  0x00000000      0x1ec /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_loclists
+                0x00000000       0x4b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_line    0x00000000      0x193 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_str     0x00000000      0x49d /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_frame   0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .text          0x00000000      0x1a8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_info    0x00000000      0xa4f /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_abbrev  0x00000000      0x322 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_loclists
+                0x00000000      0x2ad /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_rnglists
+                0x00000000       0x59 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_line    0x00000000      0x453 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_str     0x00000000      0x52e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_frame   0x00000000       0x88 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .text          0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_info    0x00000000      0x7bc /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_abbrev  0x00000000      0x200 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_loclists
+                0x00000000       0x9e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_line    0x00000000      0x199 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_str     0x00000000      0x4ab /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_frame   0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ram              0x20000000         0x0001c000         xrw
+ram2             0x2001c000         0x00004000         xrw
+rom              0x08000000         0x00100000         xr
+ccm              0x10000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/m4fspeed/main_24.o
+LOAD build/m4fspeed/qhls.o
+LOAD build/m4fspeed/sha256.o
+LOAD build/m4fspeed/qhls_crypto_m4.o
+LOAD build/m4fspeed/fips202.o
+LOAD build/m4fspeed/keccakf1600.o
+LOAD build/m4fspeed/aes.o
+LOAD build/m4fspeed/aes-encrypt.o
+LOAD build/m4fspeed/aes-keyschedule.o
+LOAD build/m4fspeed/hal-opencm3.o
+LOAD build/m4fspeed/randombytes.o
+LOAD build/m4fspeed/p256-cortex-m4.o
+LOAD build/m4fspeed/p256-cortex-m4-asm-gcc.o
+LOAD build/m4fspeed/ghash_ctmul.o
+LOAD build/m4fspeed/vectors.o
+LOAD build/m4fspeed/kem512.o
+LOAD build/m4fspeed/kem768.o
+LOAD ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+END GROUP
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libnosys.a
+END GROUP
+
+.text           0x08000000    0x97c24
+ *(.vectors)
+ .vectors       0x08000000      0x1ac ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                0x08000000                vector_table
+ *(.text*)
+ .text.u        0x080001ac      0x178 build/m4fspeed/main_24.o
+ .text.unhex    0x08000324       0x68 build/m4fspeed/main_24.o
+ .text.eq       0x0800038c       0x30 build/m4fspeed/main_24.o
+ .text.test_rng
+                0x080003bc      0x140 build/m4fspeed/main_24.o
+ .text.prim     0x080004fc      0x718 build/m4fspeed/main_24.o
+ .text.prof_line
+                0x08000c14      0x3a0 build/m4fspeed/main_24.o
+ .text.replay   0x08000fb4     0x34f0 build/m4fspeed/main_24.o
+ .text.startup.main
+                0x080044a4      0x6dc build/m4fspeed/main_24.o
+                0x080044a4                main
+ .text.berlen   0x08004b80       0x74 build/m4fspeed/qhls.o
+ .text.put      0x08004bf4       0x2c build/m4fspeed/qhls.o
+ .text.tr_add   0x08004c20       0x38 build/m4fspeed/qhls.o
+ .text.inner    0x08004c58      0x12c build/m4fspeed/qhls.o
+ .text.parse_action
+                0x08004d84       0xb8 build/m4fspeed/qhls.o
+ .text.action_rsp
+                0x08004e3c       0x9c build/m4fspeed/qhls.o
+ .text.putlen   0x08004ed8       0x88 build/m4fspeed/qhls.o
+ .text.aare_rejected
+                0x08004f60      0x2b8 build/m4fspeed/qhls.o
+ .text.process_msg3
+                0x08005218      0x454 build/m4fspeed/qhls.o
+ .text.on_aarq.constprop.0
+                0x0800566c      0xd14 build/m4fspeed/qhls.o
+ .text.qhls_bundle_peer
+                0x08006380      0x100 build/m4fspeed/qhls.o
+                0x08006380                qhls_bundle_peer
+ .text.qhls_bundle_own
+                0x08006480       0xa4 build/m4fspeed/qhls.o
+                0x08006480                qhls_bundle_own
+ .text.qhls_meter_init
+                0x08006524       0x84 build/m4fspeed/qhls.o
+                0x08006524                qhls_meter_init
+ .text.qhls_meter_handle
+                0x080065a8      0x764 build/m4fspeed/qhls.o
+                0x080065a8                qhls_meter_handle
+ .text.block    0x08006d0c      0x33c build/m4fspeed/sha256.o
+ .text.qh_sha256_init
+                0x08007048       0x4c build/m4fspeed/sha256.o
+                0x08007048                qh_sha256_init
+ .text.qh_sha256_update
+                0x08007094       0x68 build/m4fspeed/sha256.o
+                0x08007094                qh_sha256_update
+ .text.qh_sha256_final
+                0x080070fc      0x1e0 build/m4fspeed/sha256.o
+                0x080070fc                qh_sha256_final
+ .text.qh_sha256
+                0x080072dc       0x8c build/m4fspeed/sha256.o
+                0x080072dc                qh_sha256
+ .text.qh_hmac_init
+                0x08007368      0x2b4 build/m4fspeed/sha256.o
+                0x08007368                qh_hmac_init
+ .text.qh_hmac_update
+                0x0800761c       0x68 build/m4fspeed/sha256.o
+                0x0800761c                qh_hmac_update
+ .text.qh_hmac_final
+                0x08007684       0x90 build/m4fspeed/sha256.o
+                0x08007684                qh_hmac_final
+ .text.qh_hkdf_extract
+                0x08007714       0xe4 build/m4fspeed/sha256.o
+                0x08007714                qh_hkdf_extract
+ .text.qh_hkdf_expand
+                0x080077f8      0x214 build/m4fspeed/sha256.o
+                0x080077f8                qh_hkdf_expand
+ .text.qh_memzero
+                0x08007a0c       0x14 build/m4fspeed/sha256.o
+                0x08007a0c                qh_memzero
+ .text.ctr_xor  0x08007a20      0x148 build/m4fspeed/qhls_crypto_m4.o
+ .text.gcm_tag  0x08007b68       0xf8 build/m4fspeed/qhls_crypto_m4.o
+ .text.qc_mlkem_keygen
+                0x08007c60       0x44 build/m4fspeed/qhls_crypto_m4.o
+                0x08007c60                qc_mlkem_keygen
+ .text.qc_mlkem_encaps
+                0x08007ca4       0x4c build/m4fspeed/qhls_crypto_m4.o
+                0x08007ca4                qc_mlkem_encaps
+ .text.qc_mlkem_decaps
+                0x08007cf0       0x48 build/m4fspeed/qhls_crypto_m4.o
+                0x08007cf0                qc_mlkem_decaps
+ .text.qc_p256_valid
+                0x08007d38       0x64 build/m4fspeed/qhls_crypto_m4.o
+                0x08007d38                qc_p256_valid
+ .text.qc_p256_public
+                0x08007d9c       0x70 build/m4fspeed/qhls_crypto_m4.o
+                0x08007d9c                qc_p256_public
+ .text.qc_p256_ecdh
+                0x08007e0c       0x90 build/m4fspeed/qhls_crypto_m4.o
+                0x08007e0c                qc_p256_ecdh
+ .text.qc_gcm_encrypt
+                0x08007e9c       0xd0 build/m4fspeed/qhls_crypto_m4.o
+                0x08007e9c                qc_gcm_encrypt
+ .text.qc_gcm_decrypt
+                0x08007f6c       0xec build/m4fspeed/qhls_crypto_m4.o
+                0x08007f6c                qc_gcm_decrypt
+ .text.keccak_absorb.constprop.1
+                0x08008058       0x84 build/m4fspeed/fips202.o
+ .text.shake256_inc_init
+                0x080080dc       0x18 build/m4fspeed/fips202.o
+                0x080080dc                shake256_inc_init
+ .text.shake256_inc_absorb
+                0x080080f4       0x78 build/m4fspeed/fips202.o
+                0x080080f4                shake256_inc_absorb
+ .text.shake256_inc_finalize
+                0x0800816c       0x58 build/m4fspeed/fips202.o
+                0x0800816c                shake256_inc_finalize
+ .text.shake256_inc_squeeze
+                0x080081c4       0x8c build/m4fspeed/fips202.o
+                0x080081c4                shake256_inc_squeeze
+ .text.shake256_inc_ctx_release
+                0x08008250        0x4 build/m4fspeed/fips202.o
+                0x08008250                shake256_inc_ctx_release
+ .text.shake128_absorb
+                0x08008254       0x20 build/m4fspeed/fips202.o
+                0x08008254                shake128_absorb
+ .text.shake128_squeezeblocks
+                0x08008274       0x28 build/m4fspeed/fips202.o
+                0x08008274                shake128_squeezeblocks
+ .text.shake256
+                0x0800829c      0x108 build/m4fspeed/fips202.o
+                0x0800829c                shake256
+ .text.sha3_256
+                0x080083a4       0xe8 build/m4fspeed/fips202.o
+                0x080083a4                sha3_256
+ .text.sha3_512
+                0x0800848c       0xe8 build/m4fspeed/fips202.o
+                0x0800848c                sha3_512
+ *fill*         0x08008574       0x8c 
+ .text          0x08008600     0x1fa0 build/m4fspeed/keccakf1600.o
+                0x08008600                KeccakF1600_Initialize
+                0x08008700                KeccakF1600_StateXORBytes
+                0x08008a00                KeccakF1600_StateExtractBytes
+                0x08008e00                KeccakF1600_StatePermute
+ .text.aes256_ecb_keyexp
+                0x0800a5a0        0x4 build/m4fspeed/aes.o
+                0x0800a5a0                aes256_ecb_keyexp
+ .text.aes256_ecb
+                0x0800a5a4       0x44 build/m4fspeed/aes.o
+                0x0800a5a4                aes256_ecb
+ .text          0x0800a5e8      0xa54 build/m4fspeed/aes-encrypt.o
+                0x0800ae6c                aes128_encrypt_ffs
+                0x0800af44                aes256_encrypt_ffs
+ .text          0x0800b03c      0xbf0 build/m4fspeed/aes-keyschedule.o
+                0x0800b9a0                aes128_keyschedule_ffs
+                0x0800babc                aes256_keyschedule_ffs
+ .text.usart_setup
+                0x0800bc2c       0x84 build/m4fspeed/hal-opencm3.o
+                0x0800bc2c                usart_setup
+ .text.hal_setup
+                0x0800bcb0       0x58 build/m4fspeed/hal-opencm3.o
+                0x0800bcb0                hal_setup
+ .text.hal_send_str
+                0x0800bd08       0x30 build/m4fspeed/hal-opencm3.o
+                0x0800bd08                hal_send_str
+ .text.sys_tick_handler
+                0x0800bd38       0x1c build/m4fspeed/hal-opencm3.o
+                0x0800bd38                sys_tick_handler
+ .text.hal_spraystack
+                0x0800bd54       0x24 build/m4fspeed/hal-opencm3.o
+                0x0800bd54                hal_spraystack
+ .text.hal_checkstack
+                0x0800bd78       0x30 build/m4fspeed/hal-opencm3.o
+                0x0800bd78                hal_checkstack
+ .text.scalarmult_fixed_base
+                0x0800bda8      0x1d0 build/m4fspeed/p256-cortex-m4.o
+ .text.scalarmult_variable_base
+                0x0800bf78      0x188 build/m4fspeed/p256-cortex-m4.o
+ .text.p256_convert_endianness
+                0x0800c100       0x28 build/m4fspeed/p256-cortex-m4.o
+                0x0800c100                p256_convert_endianness
+ .text.p256_keygen
+                0x0800c128       0x30 build/m4fspeed/p256-cortex-m4.o
+                0x0800c128                p256_keygen
+ .text.p256_ecdh_calc_shared_secret
+                0x0800c158       0x90 build/m4fspeed/p256-cortex-m4.o
+                0x0800c158                p256_ecdh_calc_shared_secret
+ .text.p256_octet_string_to_point
+                0x0800c1e8      0x1a8 build/m4fspeed/p256-cortex-m4.o
+                0x0800c1e8                p256_octet_string_to_point
+ .text          0x0800c390      0xcc4 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+                0x0800ca78                P256_to_montgomery
+                0x0800ca90                P256_from_montgomery
+                0x0800cab6                P256_check_range_p
+                0x0800cae4                P256_order
+                0x0800cb08                P256_check_range_n
+                0x0800cb90                P256_point_is_on_curve
+                0x0800cc28                P256_jacobian_to_affine
+                0x0800cc78                P256_double_j
+                0x0800ce10                P256_add_sub_j
+                0x0800d044                P256_negate_mod_n_if
+                0x0800d048                P256_negate_mod_p_if
+ .text.br_ghash_ctmul
+                0x0800d054      0x38c build/m4fspeed/ghash_ctmul.o
+                0x0800d054                br_ghash_ctmul
+ .text          0x0800d3e0     0x2124 build/m4fspeed/kem512.o
+ .text.cbd_eta1
+                0x0800f504      0x108 build/m4fspeed/kem512.o
+ .text.cbd_eta2
+                0x0800f60c      0x174 build/m4fspeed/kem512.o
+ .text.indcpa_keypair_derand
+                0x0800f780      0x108 build/m4fspeed/kem512.o
+ .text.indcpa_enc
+                0x0800f888      0x114 build/m4fspeed/kem512.o
+ .text.indcpa_enc_cmp
+                0x0800f99c      0x124 build/m4fspeed/kem512.o
+ .text.indcpa_dec
+                0x0800fac0       0x74 build/m4fspeed/kem512.o
+ .text.matacc_cache32
+                0x0800fb34       0xc4 build/m4fspeed/kem512.o
+ .text.matacc_opt32
+                0x0800fbf8       0xb4 build/m4fspeed/kem512.o
+ .text.qc_mlkem512_keygen
+                0x0800fcac       0x48 build/m4fspeed/kem512.o
+                0x0800fcac                qc_mlkem512_keygen
+ .text.qc_mlkem512_encaps
+                0x0800fcf4       0x78 build/m4fspeed/kem512.o
+                0x0800fcf4                qc_mlkem512_encaps
+ .text.qc_mlkem512_decaps
+                0x0800fd6c       0xc0 build/m4fspeed/kem512.o
+                0x0800fd6c                qc_mlkem512_decaps
+ .text.ntt      0x0800fe2c        0xc build/m4fspeed/kem512.o
+ .text.invntt   0x0800fe38        0xc build/m4fspeed/kem512.o
+ .text.poly_compress
+                0x0800fe44      0x168 build/m4fspeed/kem512.o
+ .text.poly_decompress
+                0x0800ffac       0xbc build/m4fspeed/kem512.o
+ .text.poly_packcompress
+                0x08010068       0xc8 build/m4fspeed/kem512.o
+ .text.poly_unpackdecompress
+                0x08010130       0x90 build/m4fspeed/kem512.o
+ .text.cmp_poly_compress
+                0x080101c0      0x164 build/m4fspeed/kem512.o
+ .text.cmp_poly_packcompress
+                0x08010324       0xe8 build/m4fspeed/kem512.o
+ .text.poly_tobytes
+                0x0801040c       0x40 build/m4fspeed/kem512.o
+ .text.poly_frombytes
+                0x0801044c       0x3c build/m4fspeed/kem512.o
+ .text.poly_frombytes_mul_16_32
+                0x08010488        0xc build/m4fspeed/kem512.o
+ .text.poly_frombytes_mul_32_16
+                0x08010494       0x18 build/m4fspeed/kem512.o
+ .text.poly_noise_eta1
+                0x080104ac       0x24 build/m4fspeed/kem512.o
+ .text.poly_noise_eta2
+                0x080104d0       0x24 build/m4fspeed/kem512.o
+ .text.poly_basemul_opt_16_32
+                0x080104f4        0x4 build/m4fspeed/kem512.o
+ .text.poly_basemul_acc_opt_32_16
+                0x080104f8        0x4 build/m4fspeed/kem512.o
+ .text.poly_ntt
+                0x080104fc        0x4 build/m4fspeed/kem512.o
+ .text.poly_invntt
+                0x08010500        0x4 build/m4fspeed/kem512.o
+ .text.poly_reduce
+                0x08010504        0x4 build/m4fspeed/kem512.o
+ .text.poly_add
+                0x08010508        0x4 build/m4fspeed/kem512.o
+ .text.poly_sub
+                0x0801050c        0x4 build/m4fspeed/kem512.o
+ .text.poly_frommsg
+                0x08010510       0x44 build/m4fspeed/kem512.o
+ .text.poly_tomsg
+                0x08010554      0x13c build/m4fspeed/kem512.o
+ .text.polyvec_tobytes
+                0x08010690       0x1c build/m4fspeed/kem512.o
+ .text.polyvec_ntt
+                0x080106ac       0x14 build/m4fspeed/kem512.o
+ .text.kyber_shake128_absorb
+                0x080106c0       0x4c build/m4fspeed/kem512.o
+ .text.kyber_shake256_prf
+                0x0801070c       0x48 build/m4fspeed/kem512.o
+ .text.kyber_shake256_rkprf
+                0x08010754       0x40 build/m4fspeed/kem512.o
+ .text.cmov     0x08010794       0xb4 build/m4fspeed/kem512.o
+ .text          0x08010848     0x2124 build/m4fspeed/kem768.o
+ .text.cbd      0x0801296c      0x174 build/m4fspeed/kem768.o
+ .text.indcpa_keypair_derand
+                0x08012ae0      0x14c build/m4fspeed/kem768.o
+ .text.indcpa_enc
+                0x08012c2c      0x164 build/m4fspeed/kem768.o
+ .text.indcpa_enc_cmp
+                0x08012d90      0x188 build/m4fspeed/kem768.o
+ .text.indcpa_dec
+                0x08012f18       0x94 build/m4fspeed/kem768.o
+ .text.matacc_cache32
+                0x08012fac      0x10c build/m4fspeed/kem768.o
+ .text.matacc_opt32
+                0x080130b8       0xf4 build/m4fspeed/kem768.o
+ .text.qc_mlkem768_keygen
+                0x080131ac       0x48 build/m4fspeed/kem768.o
+                0x080131ac                qc_mlkem768_keygen
+ .text.qc_mlkem768_encaps
+                0x080131f4       0x78 build/m4fspeed/kem768.o
+                0x080131f4                qc_mlkem768_encaps
+ .text.qc_mlkem768_decaps
+                0x0801326c       0xc4 build/m4fspeed/kem768.o
+                0x0801326c                qc_mlkem768_decaps
+ .text.ntt      0x08013330        0xc build/m4fspeed/kem768.o
+ .text.invntt   0x0801333c        0xc build/m4fspeed/kem768.o
+ .text.poly_compress
+                0x08013348      0x168 build/m4fspeed/kem768.o
+ .text.poly_decompress
+                0x080134b0       0xbc build/m4fspeed/kem768.o
+ .text.poly_packcompress
+                0x0801356c       0xc8 build/m4fspeed/kem768.o
+ .text.poly_unpackdecompress
+                0x08013634       0x90 build/m4fspeed/kem768.o
+ .text.cmp_poly_compress
+                0x080136c4      0x164 build/m4fspeed/kem768.o
+ .text.cmp_poly_packcompress
+                0x08013828       0xe8 build/m4fspeed/kem768.o
+ .text.poly_tobytes
+                0x08013910       0x40 build/m4fspeed/kem768.o
+ .text.poly_frombytes
+                0x08013950       0x3c build/m4fspeed/kem768.o
+ .text.poly_frombytes_mul_16_32
+                0x0801398c        0xc build/m4fspeed/kem768.o
+ .text.poly_frombytes_mul_32_32
+                0x08013998        0xc build/m4fspeed/kem768.o
+ .text.poly_frombytes_mul_32_16
+                0x080139a4       0x18 build/m4fspeed/kem768.o
+ .text.poly_noise
+                0x080139bc       0x24 build/m4fspeed/kem768.o
+ .text.poly_basemul_opt_16_32
+                0x080139e0        0x4 build/m4fspeed/kem768.o
+ .text.poly_basemul_acc_opt_32_32
+                0x080139e4        0x4 build/m4fspeed/kem768.o
+ .text.poly_basemul_acc_opt_32_16
+                0x080139e8        0x4 build/m4fspeed/kem768.o
+ .text.poly_ntt
+                0x080139ec        0x4 build/m4fspeed/kem768.o
+ .text.poly_invntt
+                0x080139f0        0x4 build/m4fspeed/kem768.o
+ .text.poly_reduce
+                0x080139f4        0x4 build/m4fspeed/kem768.o
+ .text.poly_add
+                0x080139f8        0x4 build/m4fspeed/kem768.o
+ .text.poly_sub
+                0x080139fc        0x4 build/m4fspeed/kem768.o
+ .text.poly_frommsg
+                0x08013a00       0x44 build/m4fspeed/kem768.o
+ .text.poly_tomsg
+                0x08013a44      0x13c build/m4fspeed/kem768.o
+ .text.polyvec_tobytes
+                0x08013b80       0x28 build/m4fspeed/kem768.o
+ .text.polyvec_ntt
+                0x08013ba8       0x1c build/m4fspeed/kem768.o
+ .text.kyber_shake128_absorb
+                0x08013bc4       0x4c build/m4fspeed/kem768.o
+ .text.kyber_shake256_prf
+                0x08013c10       0x48 build/m4fspeed/kem768.o
+ .text.kyber_shake256_rkprf
+                0x08013c58       0x40 build/m4fspeed/kem768.o
+ .text.cmov     0x08013c98       0xb4 build/m4fspeed/kem768.o
+ .text.flash_prefetch_enable
+                0x08013d4c       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+                0x08013d4c                flash_prefetch_enable
+ .text.flash_set_ws
+                0x08013d60       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+                0x08013d60                flash_set_ws
+ .text.gpio_mode_setup
+                0x08013d78       0x40 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                0x08013d78                gpio_mode_setup
+ .text.gpio_set_output_options
+                0x08013db8       0x36 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                0x08013db8                gpio_set_output_options
+ .text.gpio_set_af
+                0x08013dee       0x58 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                0x08013dee                gpio_set_af
+ .text.rcc_periph_clock_enable
+                0x08013e46       0x1a ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+                0x08013e46                rcc_periph_clock_enable
+ .text.rcc_is_osc_ready
+                0x08013e60       0x64 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013e60                rcc_is_osc_ready
+ .text.rcc_wait_for_osc_ready
+                0x08013ec4       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013ec4                rcc_wait_for_osc_ready
+ .text.rcc_osc_on
+                0x08013ed4       0x74 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013ed4                rcc_osc_on
+ .text.rcc_osc_off
+                0x08013f48       0x74 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013f48                rcc_osc_off
+ .text.rcc_set_sysclk_source
+                0x08013fbc       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013fbc                rcc_set_sysclk_source
+ .text.rcc_set_ppre2
+                0x08013fd4       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013fd4                rcc_set_ppre2
+ .text.rcc_set_ppre1
+                0x08013fec       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08013fec                rcc_set_ppre1
+ .text.rcc_set_hpre
+                0x08014004       0x18 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08014004                rcc_set_hpre
+ .text.rcc_set_main_pll_hsi
+                0x0801401c       0x44 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x0801401c                rcc_set_main_pll_hsi
+ .text.rcc_set_main_pll_hse
+                0x08014060       0x44 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08014060                rcc_set_main_pll_hse
+ .text.rcc_clock_setup_pll
+                0x080140a4       0xe4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x080140a4                rcc_clock_setup_pll
+ .text.rcc_get_usart_clk_freq
+                0x08014188       0x20 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08014188                rcc_get_usart_clk_freq
+ .text.rng_enable
+                0x080141a8       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+                0x080141a8                rng_enable
+ .text.usart_set_baudrate
+                0x080141bc       0x16 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x080141bc                usart_set_baudrate
+ .text.usart_set_databits
+                0x080141d2       0x12 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x080141d2                usart_set_databits
+ .text.usart_set_stopbits
+                0x080141e4        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x080141e4                usart_set_stopbits
+ .text.usart_set_parity
+                0x080141f0        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x080141f0                usart_set_parity
+ .text.usart_set_mode
+                0x080141fc        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x080141fc                usart_set_mode
+ .text.usart_set_flow_control
+                0x08014208        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x08014208                usart_set_flow_control
+ .text.usart_enable
+                0x08014214        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x08014214                usart_enable
+ .text.usart_send_blocking
+                0x0801421e       0x16 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x0801421e                usart_send_blocking
+ .text.usart_disable_rx_interrupt
+                0x08014234        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x08014234                usart_disable_rx_interrupt
+ .text.usart_disable_tx_interrupt
+                0x0801423e        0xa ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                0x0801423e                usart_disable_tx_interrupt
+ .text.usart_send
+                0x08014248        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+                0x08014248                usart_send
+ .text.usart_wait_send_ready
+                0x08014250        0x8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+                0x08014250                usart_wait_send_ready
+ .text.blocking_handler
+                0x08014258        0x2 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                0x08014258                dma2_stream1_isr
+                0x08014258                tim8_brk_tim12_isr
+                0x08014258                dma1_stream7_isr
+                0x08014258                usart3_isr
+                0x08014258                tim7_isr
+                0x08014258                dma2d_isr
+                0x08014258                uart8_isr
+                0x08014258                dma1_stream2_isr
+                0x08014258                otg_hs_isr
+                0x08014258                blocking_handler
+                0x08014258                tim5_isr
+                0x08014258                rtc_wkup_isr
+                0x08014258                otg_fs_isr
+                0x08014258                spi1_isr
+                0x08014258                i2c3_er_isr
+                0x08014258                exti2_isr
+                0x08014258                spi5_isr
+                0x08014258                usb_fs_wkup_isr
+                0x08014258                tamp_stamp_isr
+                0x08014258                can1_rx1_isr
+                0x08014258                dma2_stream0_isr
+                0x08014258                usart1_isr
+                0x08014258                i2c3_ev_isr
+                0x08014258                usage_fault_handler
+                0x08014258                can2_rx0_isr
+                0x08014258                dma1_stream6_isr
+                0x08014258                can2_rx1_isr
+                0x08014258                can1_sce_isr
+                0x08014258                tim1_cc_isr
+                0x08014258                can1_tx_isr
+                0x08014258                tim1_up_tim10_isr
+                0x08014258                sdio_isr
+                0x08014258                eth_isr
+                0x08014258                spi6_isr
+                0x08014258                dma2_stream5_isr
+                0x08014258                pvd_isr
+                0x08014258                can1_rx0_isr
+                0x08014258                rcc_isr
+                0x08014258                dma2_stream3_isr
+                0x08014258                flash_isr
+                0x08014258                uart4_isr
+                0x08014258                lcd_tft_isr
+                0x08014258                rtc_alarm_isr
+                0x08014258                exti15_10_isr
+                0x08014258                hash_rng_isr
+                0x08014258                tim1_trg_com_tim11_isr
+                0x08014258                hard_fault_handler
+                0x08014258                exti1_isr
+                0x08014258                i2c1_ev_isr
+                0x08014258                usart6_isr
+                0x08014258                spi2_isr
+                0x08014258                cryp_isr
+                0x08014258                nvic_wwdg_isr
+                0x08014258                dma1_stream1_isr
+                0x08014258                dma2_stream4_isr
+                0x08014258                exti3_isr
+                0x08014258                tim3_isr
+                0x08014258                usart2_isr
+                0x08014258                sai1_isr
+                0x08014258                fpu_isr
+                0x08014258                dma1_stream4_isr
+                0x08014258                i2c2_er_isr
+                0x08014258                i2c2_ev_isr
+                0x08014258                uart5_isr
+                0x08014258                dma2_stream6_isr
+                0x08014258                spi4_isr
+                0x08014258                adc_isr
+                0x08014258                dma2_stream7_isr
+                0x08014258                tim8_up_tim13_isr
+                0x08014258                fsmc_isr
+                0x08014258                exti4_isr
+                0x08014258                tim6_dac_isr
+                0x08014258                dma1_stream3_isr
+                0x08014258                tim8_trg_com_tim14_isr
+                0x08014258                mem_manage_handler
+                0x08014258                lcd_tft_err_isr
+                0x08014258                can2_tx_isr
+                0x08014258                exti9_5_isr
+                0x08014258                tim1_brk_tim9_isr
+                0x08014258                uart7_isr
+                0x08014258                can2_sce_isr
+                0x08014258                tim4_isr
+                0x08014258                otg_hs_wkup_isr
+                0x08014258                i2c1_er_isr
+                0x08014258                dma1_stream0_isr
+                0x08014258                tim8_cc_isr
+                0x08014258                dcmi_isr
+                0x08014258                dma2_stream2_isr
+                0x08014258                eth_wkup_isr
+                0x08014258                bus_fault_handler
+                0x08014258                otg_hs_ep1_out_isr
+                0x08014258                spi3_isr
+                0x08014258                dma1_stream5_isr
+                0x08014258                otg_hs_ep1_in_isr
+                0x08014258                tim2_isr
+                0x08014258                exti0_isr
+ .text.null_handler
+                0x0801425a        0x2 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                0x0801425a                null_handler
+                0x0801425a                sv_call_handler
+                0x0801425a                pend_sv_handler
+                0x0801425a                debug_monitor_handler
+                0x0801425a                nmi_handler
+ .text.reset_handler
+                0x0801425c       0xa0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                0x0801425c                reset_handler
+ .text.systick_set_reload
+                0x080142fc        0xc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                0x080142fc                systick_set_reload
+ .text.systick_set_clocksource
+                0x08014308       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                0x08014308                systick_set_clocksource
+ .text.systick_interrupt_enable
+                0x0801431c        0xe ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                0x0801431c                systick_interrupt_enable
+ .text.systick_counter_enable
+                0x0801432a        0xe ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                0x0801432a                systick_counter_enable
+ .text.dwt_enable_cycle_counter
+                0x08014338       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+                0x08014338                dwt_enable_cycle_counter
+ .text.flash_dcache_enable
+                0x08014368       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                0x08014368                flash_dcache_enable
+ .text.flash_dcache_disable
+                0x0801437c       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                0x0801437c                flash_dcache_disable
+ .text.flash_icache_enable
+                0x08014390       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                0x08014390                flash_icache_enable
+ .text.flash_icache_disable
+                0x080143a4       0x14 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                0x080143a4                flash_icache_disable
+ .text.pwr_set_vos_scale
+                0x080143b8       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+                0x080143b8                pwr_set_vos_scale
+ .text          0x080143c8      0x134 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                0x080143c8                memcpy
+ .text          0x080144fc       0x5c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                0x080144fc                memcmp
+ *fill*         0x08014558       0x28 
+ .text          0x08014580       0xd8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                0x08014580                strlen
+ .text          0x08014658       0x9c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                0x08014658                memset
+ *fill*         0x080146f4        0xc 
+ .text          0x08014700      0x2e0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+                0x08014700                strcmp
+ .text          0x080149e0       0x68 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+                0x080149e0                strncpy
+                0x08014a48                        . = ALIGN (0x4)
+ *(.rodata*)
+ .rodata.prim.str1.4
+                0x08014a48      0x624 build/m4fspeed/main_24.o
+                                 0x12 (size before relaxing)
+ .rodata.replay.str1.4
+                0x0801506c        0x0 build/m4fspeed/main_24.o
+                                 0xfd (size before relaxing)
+ .rodata.main.str1.4
+                0x0801506c        0x0 build/m4fspeed/main_24.o
+                                0x3e4 (size before relaxing)
+ .rodata.parse_action.str1.4
+                0x0801506c        0x0 build/m4fspeed/qhls.o
+                                  0x3 (size before relaxing)
+ .rodata.aare_rejected.str1.4
+                0x0801506c        0x0 build/m4fspeed/qhls.o
+                                  0x8 (size before relaxing)
+ .rodata.process_msg3.str1.4
+                0x0801506c        0x0 build/m4fspeed/qhls.o
+                                 0x8a (size before relaxing)
+ .rodata.on_aarq.constprop.0.str1.4
+                0x0801506c        0x0 build/m4fspeed/qhls.o
+                                 0x44 (size before relaxing)
+ .rodata.qhls_meter_handle.str1.4
+                0x0801506c        0x0 build/m4fspeed/qhls.o
+                                 0x27 (size before relaxing)
+ .rodata.ireq_head.0
+                0x0801506c        0x9 build/m4fspeed/qhls.o
+ *fill*         0x08015075        0x3 
+ .rodata.P256_N
+                0x08015078       0x20 build/m4fspeed/qhls.o
+ .rodata.PROFILES
+                0x08015098        0xc build/m4fspeed/qhls.o
+ .rodata.CLOCK_LN
+                0x080150a4        0x6 build/m4fspeed/qhls.o
+ *fill*         0x080150aa        0x2 
+ .rodata.ACTION_HEAD
+                0x080150ac        0xa build/m4fspeed/qhls.o
+ *fill*         0x080150b6        0x2 
+ .rodata.MECH   0x080150b8        0x7 build/m4fspeed/qhls.o
+ *fill*         0x080150bf        0x1 
+ .rodata.CTX    0x080150c0        0x7 build/m4fspeed/qhls.o
+ *fill*         0x080150c7        0x1 
+ .rodata.iv.0   0x080150c8       0x20 build/m4fspeed/sha256.o
+ .rodata.K      0x080150e8      0x100 build/m4fspeed/sha256.o
+ .rodata.str1.4
+                0x080151e8        0x0 build/m4fspeed/qhls_crypto_m4.o
+                                 0x4c (size before relaxing)
+ .rodata.qc_prof_name
+                0x080151e8       0x1c build/m4fspeed/qhls_crypto_m4.o
+                0x080151e8                qc_prof_name
+ .rodata.benchmarkclock
+                0x08015204       0x1c build/m4fspeed/hal-opencm3.o
+                0x08015204                benchmarkclock
+ .rodata.p256_basepoint_precomp2
+                0x08015220      0x400 build/m4fspeed/p256-cortex-m4.o
+ .rodata.one_montgomery
+                0x08015620       0x20 build/m4fspeed/p256-cortex-m4.o
+ .rodata.vectors
+                0x08015640    0x81774 build/m4fspeed/vectors.o
+                0x08015640                vec_txt
+                0x08096db3                vec_txt_end
+ .rodata.zetas_inv_CT_asm
+                0x08096db4      0x400 build/m4fspeed/kem512.o
+ .rodata.zetas_asm
+                0x080971b4      0x200 build/m4fspeed/kem512.o
+ .rodata.zetas  0x080973b4      0x100 build/m4fspeed/kem512.o
+ .rodata.zetas_inv_CT_asm
+                0x080974b4      0x400 build/m4fspeed/kem768.o
+ .rodata.zetas_asm
+                0x080978b4      0x200 build/m4fspeed/kem768.o
+ .rodata.zetas  0x08097ab4      0x100 build/m4fspeed/kem768.o
+ .rodata.rcc_hse_8mhz_3v3
+                0x08097bb4       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x08097bb4                rcc_hse_8mhz_3v3
+                0x08097c24                        . = ALIGN (0x4)
+
+.glue_7         0x08097c24        0x0
+ .glue_7        0x08097c24        0x0 linker stubs
+
+.glue_7t        0x08097c24        0x0
+ .glue_7t       0x08097c24        0x0 linker stubs
+
+.vfp11_veneer   0x08097c24        0x0
+ .vfp11_veneer  0x08097c24        0x0 linker stubs
+
+.v4_bx          0x08097c24        0x0
+ .v4_bx         0x08097c24        0x0 linker stubs
+
+.iplt           0x08097c24        0x0
+ .iplt          0x08097c24        0x0 build/m4fspeed/main_24.o
+
+.preinit_array  0x08097c24        0x0
+                0x08097c24                        . = ALIGN (0x4)
+                0x08097c24                        __preinit_array_start = .
+ *(.preinit_array)
+                0x08097c24                        __preinit_array_end = .
+
+.init_array     0x08097c24        0x0
+                0x08097c24                        . = ALIGN (0x4)
+                0x08097c24                        __init_array_start = .
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array)
+                0x08097c24                        __init_array_end = .
+
+.fini_array     0x08097c24        0x0
+                0x08097c24                        . = ALIGN (0x4)
+                0x08097c24                        __fini_array_start = .
+ *(.fini_array)
+ *(SORT_BY_NAME(.fini_array.*))
+                0x08097c24                        __fini_array_end = .
+
+.ARM.extab
+ *(.ARM.extab*)
+
+.ARM.exidx      0x08097c24        0x8
+                0x08097c24                        __exidx_start = .
+ *(.ARM.exidx*)
+ .ARM.exidx     0x08097c24        0x8 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.exidx     0x08097c2c        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                                  0x8 (size before relaxing)
+ .ARM.exidx     0x08097c2c        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+                                  0x8 (size before relaxing)
+                0x08097c2c                        __exidx_end = .
+
+.rel.dyn        0x08097c2c        0x0
+ .rel.iplt      0x08097c2c        0x0 build/m4fspeed/main_24.o
+                0x08097c2c                        . = ALIGN (0x4)
+                0x08097c2c                        _etext = .
+
+.data           0x20000000       0x10 load address 0x08097c2c
+                0x20000000                        _data = .
+ *(.data*)
+ .data.heap_end
+                0x20000000        0x4 build/m4fspeed/hal-opencm3.o
+ .data.rcc_apb2_frequency
+                0x20000004        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x20000004                rcc_apb2_frequency
+ .data.rcc_apb1_frequency
+                0x20000008        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x20000008                rcc_apb1_frequency
+ .data.rcc_ahb_frequency
+                0x2000000c        0x4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                0x2000000c                rcc_ahb_frequency
+                0x20000010                        . = ALIGN (0x4)
+                0x20000010                        _edata = .
+                0x08097c2c                        _data_loadaddr = LOADADDR (.data)
+
+.igot.plt       0x20000010        0x0 load address 0x08097c3c
+ .igot.plt      0x20000010        0x0 build/m4fspeed/main_24.o
+
+.bss            0x20000010     0x5b18 load address 0x08097c3c
+ *(.bss*)
+ .bss.ctt.0     0x20000010      0x410 build/m4fspeed/main_24.o
+ .bss.h.1       0x20000420       0x20 build/m4fspeed/main_24.o
+ .bss.z.2       0x20000440       0x20 build/m4fspeed/main_24.o
+ .bss.ss.3      0x20000460       0x20 build/m4fspeed/main_24.o
+ .bss.pub.4     0x20000480       0x40 build/m4fspeed/main_24.o
+ .bss.ss2.5     0x200004c0       0x20 build/m4fspeed/main_24.o
+ .bss.ct.6      0x200004e0      0x440 build/m4fspeed/main_24.o
+ .bss.ek.7      0x20000920      0x4a0 build/m4fspeed/main_24.o
+ .bss.pt.8      0x20000dc0      0x400 build/m4fspeed/main_24.o
+ .bss.iv.9      0x200011c0        0xc build/m4fspeed/main_24.o
+ .bss.key.10    0x200011cc       0x20 build/m4fspeed/main_24.o
+ .bss.d.11      0x200011ec       0x20 build/m4fspeed/main_24.o
+ .bss.seed.12   0x2000120c       0x40 build/m4fspeed/main_24.o
+ .bss.d.13      0x2000124c       0x3c build/m4fspeed/main_24.o
+ .bss.c.14      0x20001288       0x48 build/m4fspeed/main_24.o
+ .bss.p.15      0x200012d0       0x3c build/m4fspeed/main_24.o
+ .bss.a.16      0x2000130c       0x14 build/m4fspeed/main_24.o
+ .bss.iv.17     0x20001320        0xc build/m4fspeed/main_24.o
+ .bss.k.18      0x2000132c       0x20 build/m4fspeed/main_24.o
+ .bss.okm.19    0x2000134c       0x2a build/m4fspeed/main_24.o
+ *fill*         0x20001376        0x2 
+ .bss.prk.20    0x20001378       0x20 build/m4fspeed/main_24.o
+ .bss.info.21   0x20001398        0xa build/m4fspeed/main_24.o
+ *fill*         0x200013a2        0x2 
+ .bss.salt.22   0x200013a4        0xd build/m4fspeed/main_24.o
+ *fill*         0x200013b1        0x3 
+ .bss.ikm.23    0x200013b4       0x16 build/m4fspeed/main_24.o
+ *fill*         0x200013ca        0x2 
+ .bss.h.24      0x200013cc       0x20 build/m4fspeed/main_24.o
+ .bss.buf       0x200013ec     0x1000 build/m4fspeed/main_24.o
+ *fill*         0x200023ec        0x4 
+ .bss.c         0x200023f0     0x34d8 build/m4fspeed/main_24.o
+ .bss.t_stack   0x200058c8        0x4 build/m4fspeed/main_24.o
+ .bss.t_cyc     0x200058cc        0x4 build/m4fspeed/main_24.o
+ .bss.fails     0x200058d0        0x4 build/m4fspeed/main_24.o
+ .bss.checks    0x200058d4        0x4 build/m4fspeed/main_24.o
+ .bss.cur       0x200058d8        0x4 build/m4fspeed/main_24.o
+ .bss.lp        0x200058dc        0x4 build/m4fspeed/main_24.o
+ .bss.line      0x200058e0      0x200 build/m4fspeed/main_24.o
+ .bss.qc_prof   0x20005ae0       0x38 build/m4fspeed/qhls_crypto_m4.o
+                0x20005ae0                qc_prof
+ .bss.last_sp   0x20005b18        0x4 build/m4fspeed/hal-opencm3.o
+ *fill*         0x20005b1c        0x4 
+ .bss.overflowcnt
+                0x20005b20        0x8 build/m4fspeed/hal-opencm3.o
+ *(COMMON)
+                0x20005b28                        . = ALIGN (0x4)
+                0x20005b28                        _ebss = .
+                0x20005b28                        end = .
+
+.ram2           0x2001c000        0x0
+ *(.ram2*)
+                0x2001c000                        . = ALIGN (0x4)
+
+.ccm            0x10000000        0x0
+ *(.ccmram*)
+                0x10000000                        . = ALIGN (0x4)
+                0x10000000                        _eccm = .
+
+/DISCARD/
+ *(.eh_frame)
+                0x10000000                        . = ALIGN (0x4)
+                0x2001c000                        PROVIDE (_stack = DEFINED (STACK_IN_CCM)?(ORIGIN (ccm) + LENGTH (ccm)):(ORIGIN (ram) + LENGTH (ram)))
+OUTPUT(build/m4fspeed/qhls_m4_24.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000    0x21840
+ .debug_info    0x00000000     0x474e build/m4fspeed/main_24.o
+ .debug_info    0x0000474e     0x8685 build/m4fspeed/qhls.o
+ .debug_info    0x0000cdd3     0x14d6 build/m4fspeed/sha256.o
+ .debug_info    0x0000e2a9     0x1172 build/m4fspeed/qhls_crypto_m4.o
+ .debug_info    0x0000f41b     0x2e4b build/m4fspeed/fips202.o
+ .debug_info    0x00012266       0x25 build/m4fspeed/keccakf1600.o
+ .debug_info    0x0001228b      0x95e build/m4fspeed/aes.o
+ .debug_info    0x00012be9       0x25 build/m4fspeed/aes-encrypt.o
+ .debug_info    0x00012c0e       0x25 build/m4fspeed/aes-keyschedule.o
+ .debug_info    0x00012c33     0x117d build/m4fspeed/hal-opencm3.o
+ .debug_info    0x00013db0     0x1008 build/m4fspeed/p256-cortex-m4.o
+ .debug_info    0x00014db8      0x130 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .debug_info    0x00014ee8      0x5a8 build/m4fspeed/ghash_ctmul.o
+ .debug_info    0x00015490     0x4873 build/m4fspeed/kem512.o
+ .debug_info    0x00019d03     0x4aa8 build/m4fspeed/kem768.o
+ .debug_info    0x0001e7ab       0xe5 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_info    0x0001e890      0x1f4 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_info    0x0001ea84      0x90b ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_info    0x0001f38f      0xf7a ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_info    0x00020309      0x191 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_info    0x0002049a      0x649 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_info    0x00020ae3      0x176 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_info    0x00020c59      0x2cd ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_info    0x00020f26      0x275 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_info    0x0002119b       0xae ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_info    0x00021249       0xdd ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_info    0x00021326       0xd7 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_info    0x000213fd       0x33 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_info    0x00021430      0x12b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_info    0x0002155b       0x33 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_info    0x0002158e      0x135 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_info    0x000216c3       0x33 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .debug_info    0x000216f6      0x14a /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_abbrev   0x00000000     0x4c73
+ .debug_abbrev  0x00000000      0x52a build/m4fspeed/main_24.o
+ .debug_abbrev  0x0000052a      0x591 build/m4fspeed/qhls.o
+ .debug_abbrev  0x00000abb      0x2b2 build/m4fspeed/sha256.o
+ .debug_abbrev  0x00000d6d      0x2e3 build/m4fspeed/qhls_crypto_m4.o
+ .debug_abbrev  0x00001050      0x32d build/m4fspeed/fips202.o
+ .debug_abbrev  0x0000137d       0x14 build/m4fspeed/keccakf1600.o
+ .debug_abbrev  0x00001391      0x234 build/m4fspeed/aes.o
+ .debug_abbrev  0x000015c5       0x14 build/m4fspeed/aes-encrypt.o
+ .debug_abbrev  0x000015d9       0x14 build/m4fspeed/aes-keyschedule.o
+ .debug_abbrev  0x000015ed      0x3c5 build/m4fspeed/hal-opencm3.o
+ .debug_abbrev  0x000019b2      0x2bd build/m4fspeed/p256-cortex-m4.o
+ .debug_abbrev  0x00001c6f       0x28 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .debug_abbrev  0x00001c97      0x216 build/m4fspeed/ghash_ctmul.o
+ .debug_abbrev  0x00001ead      0xf1b build/m4fspeed/kem512.o
+ .debug_abbrev  0x00002dc8      0xef8 build/m4fspeed/kem768.o
+ .debug_abbrev  0x00003cc0       0x96 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_abbrev  0x00003d56       0xc3 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_abbrev  0x00003e19      0x186 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_abbrev  0x00003f9f      0x2db ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_abbrev  0x0000427a      0x127 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_abbrev  0x000043a1      0x1ab ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_abbrev  0x0000454c       0xb8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_abbrev  0x00004604      0x15f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_abbrev  0x00004763      0x14f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_abbrev  0x000048b2       0x57 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_abbrev  0x00004909       0x56 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_abbrev  0x0000495f       0x97 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_abbrev  0x000049f6       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_abbrev  0x00004a1e       0x90 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_abbrev  0x00004aae       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_abbrev  0x00004ad6       0xb7 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_abbrev  0x00004b8d       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .debug_abbrev  0x00004bb5       0xbe /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_loclists
+                0x00000000    0x1f95f
+ .debug_loclists
+                0x00000000     0xa7be build/m4fspeed/main_24.o
+ .debug_loclists
+                0x0000a7be     0x6ed9 build/m4fspeed/qhls.o
+ .debug_loclists
+                0x00011697     0x128d build/m4fspeed/sha256.o
+ .debug_loclists
+                0x00012924      0xe0f build/m4fspeed/qhls_crypto_m4.o
+ .debug_loclists
+                0x00013733     0x1de9 build/m4fspeed/fips202.o
+ .debug_loclists
+                0x0001551c      0x4d2 build/m4fspeed/aes.o
+ .debug_loclists
+                0x000159ee      0x26e build/m4fspeed/hal-opencm3.o
+ .debug_loclists
+                0x00015c5c      0xbf3 build/m4fspeed/p256-cortex-m4.o
+ .debug_loclists
+                0x0001684f      0xb25 build/m4fspeed/ghash_ctmul.o
+ .debug_loclists
+                0x00017374     0x3e5a build/m4fspeed/kem512.o
+ .debug_loclists
+                0x0001b1ce     0x38a3 build/m4fspeed/kem768.o
+ .debug_loclists
+                0x0001ea71       0x17 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_loclists
+                0x0001ea88       0xf9 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_loclists
+                0x0001eb81       0x87 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_loclists
+                0x0001ec08      0x52f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_loclists
+                0x0001f137       0x72 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_loclists
+                0x0001f1a9      0x18e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_loclists
+                0x0001f337       0x79 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_loclists
+                0x0001f3b0       0xa8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_loclists
+                0x0001f458      0x192 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_loclists
+                0x0001f5ea       0x27 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_loclists
+                0x0001f611       0xcf /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_loclists
+                0x0001f6e0      0x18a /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_loclists
+                0x0001f86a       0xf5 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_aranges  0x00000000     0x11c8
+ .debug_aranges
+                0x00000000       0x58 build/m4fspeed/main_24.o
+ .debug_aranges
+                0x00000058       0x90 build/m4fspeed/qhls.o
+ .debug_aranges
+                0x000000e8       0x70 build/m4fspeed/sha256.o
+ .debug_aranges
+                0x00000158       0x68 build/m4fspeed/qhls_crypto_m4.o
+ .debug_aranges
+                0x000001c0      0x198 build/m4fspeed/fips202.o
+ .debug_aranges
+                0x00000358       0x20 build/m4fspeed/keccakf1600.o
+ .debug_aranges
+                0x00000378       0x68 build/m4fspeed/aes.o
+ .debug_aranges
+                0x000003e0       0x20 build/m4fspeed/aes-encrypt.o
+ .debug_aranges
+                0x00000400       0x20 build/m4fspeed/aes-keyschedule.o
+ .debug_aranges
+                0x00000420       0xb0 build/m4fspeed/hal-opencm3.o
+ .debug_aranges
+                0x000004d0       0x50 build/m4fspeed/p256-cortex-m4.o
+ .debug_aranges
+                0x00000520       0x20 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .debug_aranges
+                0x00000540       0x20 build/m4fspeed/ghash_ctmul.o
+ .debug_aranges
+                0x00000560      0x388 build/m4fspeed/kem512.o
+ .debug_aranges
+                0x000008e8      0x378 build/m4fspeed/kem768.o
+ .debug_aranges
+                0x00000c60       0x38 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_aranges
+                0x00000c98       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_aranges
+                0x00000cc8       0x80 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_aranges
+                0x00000d48      0x110 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_aranges
+                0x00000e58       0x48 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_aranges
+                0x00000ea0       0xf0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_aranges
+                0x00000f90       0x40 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_aranges
+                0x00000fd0       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_aranges
+                0x00001000       0x78 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_aranges
+                0x00001078       0x28 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_aranges
+                0x000010a0       0x48 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_aranges
+                0x000010e8       0x20 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_aranges
+                0x00001108       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_aranges
+                0x00001128       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_aranges
+                0x00001148       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_aranges
+                0x00001168       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_aranges
+                0x00001188       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .debug_aranges
+                0x000011a8       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_rnglists
+                0x00000000     0x30e9
+ .debug_rnglists
+                0x00000000     0x11e5 build/m4fspeed/main_24.o
+ .debug_rnglists
+                0x000011e5      0xcb4 build/m4fspeed/qhls.o
+ .debug_rnglists
+                0x00001e99      0x347 build/m4fspeed/sha256.o
+ .debug_rnglists
+                0x000021e0       0xa6 build/m4fspeed/qhls_crypto_m4.o
+ .debug_rnglists
+                0x00002286      0x35c build/m4fspeed/fips202.o
+ .debug_rnglists
+                0x000025e2       0x93 build/m4fspeed/aes.o
+ .debug_rnglists
+                0x00002675       0x8f build/m4fspeed/hal-opencm3.o
+ .debug_rnglists
+                0x00002704      0x18e build/m4fspeed/p256-cortex-m4.o
+ .debug_rnglists
+                0x00002892       0x66 build/m4fspeed/ghash_ctmul.o
+ .debug_rnglists
+                0x000028f8      0x241 build/m4fspeed/kem512.o
+ .debug_rnglists
+                0x00002b39      0x23c build/m4fspeed/kem768.o
+ .debug_rnglists
+                0x00002d75       0x25 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_rnglists
+                0x00002d9a       0x1f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_rnglists
+                0x00002db9       0x5b ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_rnglists
+                0x00002e14       0xe0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_rnglists
+                0x00002ef4       0x3d ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_rnglists
+                0x00002f31       0xaf ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_rnglists
+                0x00002fe0       0x2b ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_rnglists
+                0x0000300b       0x20 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_rnglists
+                0x0000302b       0x61 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_rnglists
+                0x0000308c       0x19 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_rnglists
+                0x000030a5       0x31 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_rnglists
+                0x000030d6       0x13 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+
+.debug_line     0x00000000    0x1c55c
+ .debug_line    0x00000000     0x89b9 build/m4fspeed/main_24.o
+ .debug_line    0x000089b9     0x5327 build/m4fspeed/qhls.o
+ .debug_line    0x0000dce0     0x1a68 build/m4fspeed/sha256.o
+ .debug_line    0x0000f748      0xe84 build/m4fspeed/qhls_crypto_m4.o
+ .debug_line    0x000105cc     0x150d build/m4fspeed/fips202.o
+ .debug_line    0x00011ad9       0xdf build/m4fspeed/keccakf1600.o
+ .debug_line    0x00011bb8      0x41d build/m4fspeed/aes.o
+ .debug_line    0x00011fd5      0x201 build/m4fspeed/aes-encrypt.o
+ .debug_line    0x000121d6      0x333 build/m4fspeed/aes-keyschedule.o
+ .debug_line    0x00012509      0x584 build/m4fspeed/hal-opencm3.o
+ .debug_line    0x00012a8d      0xc70 build/m4fspeed/p256-cortex-m4.o
+ .debug_line    0x000136fd      0x40b build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .debug_line    0x00013b08      0x4e1 build/m4fspeed/ghash_ctmul.o
+ .debug_line    0x00013fe9     0x2b9a build/m4fspeed/kem512.o
+ .debug_line    0x00016b83     0x2b14 build/m4fspeed/kem768.o
+ .debug_line    0x00019697      0x246 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_line    0x000198dd      0x37c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_line    0x00019c59      0x344 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_line    0x00019f9d      0x9b0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_line    0x0001a94d      0x2c8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_line    0x0001ac15      0x580 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_line    0x0001b195      0x29c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_line    0x0001b431      0x2c3 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_line    0x0001b6f4      0x26e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_line    0x0001b962      0x12d ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_line    0x0001ba8f      0x25f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_line    0x0001bcee      0x183 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_line    0x0001be71       0xb9 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_line    0x0001bf2a      0x17b /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_line    0x0001c0a5       0x86 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_line    0x0001c12b      0x1a7 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_line    0x0001c2d2      0x10e /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .debug_line    0x0001c3e0      0x17c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_str      0x00000000    0x13053
+ .debug_str     0x00000000    0x13053 build/m4fspeed/main_24.o
+                                0x6b2 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/qhls.o
+                                0x762 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/sha256.o
+                                0x2a7 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/qhls_crypto_m4.o
+                                0x3dd (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/fips202.o
+                                0x6db (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/keccakf1600.o
+                                 0x6c (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/aes.o
+                                0x2f5 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/aes-encrypt.o
+                                 0x6c (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/aes-keyschedule.o
+                                 0x70 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/hal-opencm3.o
+                                0xdb1 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/p256-cortex-m4.o
+                                0x4cd (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+                                0x1e3 (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/ghash_ctmul.o
+                                0x20e (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/kem512.o
+                               0x1edb (size before relaxing)
+ .debug_str     0x00013053        0x0 build/m4fspeed/kem768.o
+                               0x1e71 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+                               0x5675 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                               0x632b (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+                               0x96c8 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                               0x9f3d (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+                               0x5087 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                               0xa194 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+                               0x9f00 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                               0x6bd3 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                               0x422c (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+                               0x4bfd (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                               0x5697 (size before relaxing)
+ .debug_str     0x00013053        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+                               0x52f1 (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                                 0xaa (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                                0x194 (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                                 0xa9 (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                                0x1a8 (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+                                 0xa9 (size before relaxing)
+ .debug_str     0x00013053        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+                                0x1be (size before relaxing)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/m4fspeed/main_24.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/qhls.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/sha256.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/qhls_crypto_m4.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/fips202.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/aes.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/hal-opencm3.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/p256-cortex-m4.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/ghash_ctmul.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/kem512.o
+                                0x15f (size before relaxing)
+ .comment       0x00000026        0x0 build/m4fspeed/kem768.o
+                                0x15f (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+                                 0x27 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x34 build/m4fspeed/main_24.o
+ .ARM.attributes
+                0x00000034       0x34 build/m4fspeed/qhls.o
+ .ARM.attributes
+                0x00000068       0x34 build/m4fspeed/sha256.o
+ .ARM.attributes
+                0x0000009c       0x34 build/m4fspeed/qhls_crypto_m4.o
+ .ARM.attributes
+                0x000000d0       0x34 build/m4fspeed/fips202.o
+ .ARM.attributes
+                0x00000104       0x20 build/m4fspeed/keccakf1600.o
+ .ARM.attributes
+                0x00000124       0x34 build/m4fspeed/aes.o
+ .ARM.attributes
+                0x00000158       0x20 build/m4fspeed/aes-encrypt.o
+ .ARM.attributes
+                0x00000178       0x20 build/m4fspeed/aes-keyschedule.o
+ .ARM.attributes
+                0x00000198       0x34 build/m4fspeed/hal-opencm3.o
+ .ARM.attributes
+                0x000001cc       0x34 build/m4fspeed/p256-cortex-m4.o
+ .ARM.attributes
+                0x00000200       0x20 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+ .ARM.attributes
+                0x00000220       0x34 build/m4fspeed/ghash_ctmul.o
+ .ARM.attributes
+                0x00000254       0x20 build/m4fspeed/vectors.o
+ .ARM.attributes
+                0x00000274       0x32 build/m4fspeed/kem512.o
+ .ARM.attributes
+                0x000002a6       0x32 build/m4fspeed/kem768.o
+ .ARM.attributes
+                0x000002d8       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .ARM.attributes
+                0x0000030c       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .ARM.attributes
+                0x00000340       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .ARM.attributes
+                0x00000374       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .ARM.attributes
+                0x000003a8       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .ARM.attributes
+                0x000003dc       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .ARM.attributes
+                0x00000410       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .ARM.attributes
+                0x00000444       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .ARM.attributes
+                0x00000478       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .ARM.attributes
+                0x000004ac       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .ARM.attributes
+                0x000004e0       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .ARM.attributes
+                0x00000514       0x34 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .ARM.attributes
+                0x00000548       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.attributes
+                0x00000568       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .ARM.attributes
+                0x0000059c       0x1c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .ARM.attributes
+                0x000005b8       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .ARM.attributes
+                0x000005ec       0x20 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .ARM.attributes
+                0x0000060c       0x34 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_frame    0x00000000     0x2928
+ .debug_frame   0x00000000      0x164 build/m4fspeed/main_24.o
+ .debug_frame   0x00000164      0x240 build/m4fspeed/qhls.o
+ .debug_frame   0x000003a4      0x1d4 build/m4fspeed/sha256.o
+ .debug_frame   0x00000578      0x174 build/m4fspeed/qhls_crypto_m4.o
+ .debug_frame   0x000006ec      0x5ac build/m4fspeed/fips202.o
+ .debug_frame   0x00000c98      0x140 build/m4fspeed/aes.o
+ .debug_frame   0x00000dd8      0x184 build/m4fspeed/hal-opencm3.o
+ .debug_frame   0x00000f5c      0x124 build/m4fspeed/p256-cortex-m4.o
+ .debug_frame   0x00001080       0x44 build/m4fspeed/ghash_ctmul.o
+ .debug_frame   0x000010c4      0x760 build/m4fspeed/kem512.o
+ .debug_frame   0x00001824      0x724 build/m4fspeed/kem768.o
+ .debug_frame   0x00001f48       0x50 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_frame   0x00001f98       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_frame   0x00002008       0xe0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_frame   0x000020e8      0x234 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_frame   0x0000231c       0x7c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_frame   0x00002398      0x1ec ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_frame   0x00002584       0x60 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_frame   0x000025e4       0x4c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_frame   0x00002630       0xd8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_frame   0x00002708       0x30 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_frame   0x00002738       0x70 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_frame   0x000027a8       0x20 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)
+ .debug_frame   0x000027c8       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_frame   0x000027f0       0x38 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_frame   0x00002828       0x30 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_frame   0x00002858       0x2c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_frame   0x00002884       0x7c /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+ .debug_frame   0x00002900       0x28 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strncpy.o)
+
+.debug_line_str
+                0x00000000      0x221
+ .debug_line_str
+                0x00000000      0x221 build/m4fspeed/keccakf1600.o
+                                 0x5d (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 build/m4fspeed/aes-encrypt.o
+                                 0x5d (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 build/m4fspeed/aes-keyschedule.o
+                                 0x61 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 build/m4fspeed/p256-cortex-m4-asm-gcc.o
+                                 0x72 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 build/m4fspeed/kem512.o
+                                0x398 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 build/m4fspeed/kem768.o
+                                0x398 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                                 0x94 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                                 0x93 (size before relaxing)
+ .debug_line_str
+                0x00000221        0x0 /usr/lib/gcc/arm-none-eabi/14.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strcmp.o)
+                                 0x93 (size before relaxing)
+
+.debug_macro    0x00000000     0x3aa5
+ .debug_macro   0x00000000       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x0000008e      0xacc ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00000b5a       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00000b76      0x34e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00000ec4       0x22 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00000ee6       0xe8 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00000fce       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00001044      0x280 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x000012c4       0x1c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x000012e0      0x143 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00001423       0x10 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_all.o)
+ .debug_macro   0x00001433       0x88 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x000014bb       0x76 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00001531      0x37e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x000018af       0xca ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(gpio_common_f0234.o)
+ .debug_macro   0x00001979       0xa7 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00001a20       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00001aae       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x00001af4      0xcea ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc_common_all.o)
+ .debug_macro   0x000027de       0xdb ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x000028b9       0x16 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rcc.o)
+ .debug_macro   0x000028cf       0x6a ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x00002939       0x46 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(rng_common_v1.o)
+ .debug_macro   0x0000297f       0xc2 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00002a41       0x94 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00002ad5      0x29e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00002d73       0xa0 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_all.o)
+ .debug_macro   0x00002e13       0xc2 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(usart_common_f124.o)
+ .debug_macro   0x00002ed5       0x8a ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x00002f5f      0x452 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x000033b1       0x6e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x0000341f      0x22c ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(vector.o)
+ .debug_macro   0x0000364b       0x49 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x00003694       0x69 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(systick.o)
+ .debug_macro   0x000036fd       0x52 ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x0000374f       0xeb ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x0000383a      0x16e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(dwt.o)
+ .debug_macro   0x000039a8       0x8e ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(flash_common_idcache.o)
+ .debug_macro   0x00003a36       0x6f ../../../pqm4/libopencm3/lib/libopencm3_stm32f4.a(pwr.o)

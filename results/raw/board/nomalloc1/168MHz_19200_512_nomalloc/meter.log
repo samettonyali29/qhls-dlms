@@ -1,0 +1,234 @@
+
+gurux_meter 168 MHz, 19200 Bd, info 512, no-malloc build
+rng: CTR_DRBG AES-256 KAT ok in 602125 cycles; instantiated in 196158 cycles
+qhls: client SAP 48, LDA 1, 2 meter bundle(s), conformance (bit string) 001E1D, max PDU 2560
+boot: key bundles loaded (seed form) in 5067441 cycles; heap 0 B, stack 9032 B
+ready: SAP 0x10 none, 1 HLS-GMAC, 0x30 Q-HLS; server logical address 1
+frame: reply 170 B after 452126 cycles (2691 us)
+frame: reply 520 B after 7047978 cycles (41952 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #1 profile 01 carriage a; meter time AARQ 2.62 ms, msg3 41.70 ms, msg5 0.014 ms
+frame: reply 51 B after 265580 cycles (1580 us)
+mem: disconnect #1 heap_peak 516 stack_peak 8040 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 1, rng errors 0
+frame: reply 34 B after 238264 cycles (1418 us)
+frame: reply 170 B after 452120 cycles (2691 us)
+frame: reply 520 B after 7047582 cycles (41949 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #2 profile 01 carriage a; meter time AARQ 2.62 ms, msg3 41.70 ms, msg5 0.014 ms
+frame: reply 51 B after 265947 cycles (1583 us)
+mem: disconnect #2 heap_peak 516 stack_peak 8040 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149354 cycles; reseeds 2, rng errors 0
+frame: reply 34 B after 238264 cycles (1418 us)
+frame: reply 170 B after 452163 cycles (2691 us)
+frame: reply 520 B after 7047982 cycles (41952 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #3 profile 01 carriage a; meter time AARQ 2.62 ms, msg3 41.70 ms, msg5 0.014 ms
+frame: reply 51 B after 266616 cycles (1587 us)
+mem: disconnect #3 heap_peak 516 stack_peak 8040 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 3, rng errors 0
+frame: reply 34 B after 238263 cycles (1418 us)
+frame: reply 520 B after 7490139 cycles (44584 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #4 profile 01 carriage b; meter time AARQ 44.31 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 266520 cycles (1586 us)
+mem: disconnect #4 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 4, rng errors 0
+frame: reply 34 B after 237083 cycles (1411 us)
+frame: reply 520 B after 7490515 cycles (44586 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #5 profile 01 carriage b; meter time AARQ 44.31 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265916 cycles (1582 us)
+mem: disconnect #5 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149316 cycles; reseeds 5, rng errors 0
+frame: reply 34 B after 237086 cycles (1411 us)
+frame: reply 520 B after 7490054 cycles (44583 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #6 profile 01 carriage b; meter time AARQ 44.31 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 266379 cycles (1585 us)
+mem: disconnect #6 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149354 cycles; reseeds 6, rng errors 0
+frame: reply 34 B after 237122 cycles (1411 us)
+frame: reply 170 B after 452121 cycles (2691 us)
+frame: reply 520 B after 6655333 cycles (39615 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #7 profile 02 carriage a; meter time AARQ 2.62 ms, msg3 39.37 ms, msg5 0.014 ms
+frame: reply 51 B after 263768 cycles (1570 us)
+mem: disconnect #7 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149350 cycles; reseeds 7, rng errors 0
+frame: reply 34 B after 237080 cycles (1411 us)
+frame: reply 170 B after 452158 cycles (2691 us)
+frame: reply 520 B after 6654631 cycles (39610 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #8 profile 02 carriage a; meter time AARQ 2.62 ms, msg3 39.37 ms, msg5 0.014 ms
+frame: reply 51 B after 265105 cycles (1578 us)
+mem: disconnect #8 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149352 cycles; reseeds 8, rng errors 0
+frame: reply 34 B after 237082 cycles (1411 us)
+frame: reply 170 B after 452178 cycles (2691 us)
+frame: reply 520 B after 6654704 cycles (39611 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #9 profile 02 carriage a; meter time AARQ 2.62 ms, msg3 39.37 ms, msg5 0.014 ms
+frame: reply 51 B after 264554 cycles (1574 us)
+mem: disconnect #9 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149354 cycles; reseeds 9, rng errors 0
+frame: reply 34 B after 237122 cycles (1411 us)
+frame: reply 520 B after 7089968 cycles (42202 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #10 profile 02 carriage b; meter time AARQ 41.98 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 264426 cycles (1573 us)
+mem: disconnect #10 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149352 cycles; reseeds 10, rng errors 0
+frame: reply 34 B after 237631 cycles (1414 us)
+frame: reply 520 B after 7090403 cycles (42204 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #11 profile 02 carriage b; meter time AARQ 41.98 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 266451 cycles (1586 us)
+mem: disconnect #11 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149315 cycles; reseeds 11, rng errors 0
+frame: reply 34 B after 237599 cycles (1414 us)
+frame: reply 520 B after 7089905 cycles (42201 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #12 profile 02 carriage b; meter time AARQ 41.98 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265874 cycles (1582 us)
+mem: disconnect #12 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149348 cycles; reseeds 12, rng errors 0
+frame: reply 34 B after 237593 cycles (1414 us)
+frame: reply 170 B after 452078 cycles (2690 us)
+frame: reply 520 B after 5578891 cycles (33207 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #13 profile 03 carriage a; meter time AARQ 2.62 ms, msg3 33.02 ms, msg5 0.014 ms
+frame: reply 51 B after 267492 cycles (1592 us)
+mem: disconnect #13 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149317 cycles; reseeds 13, rng errors 0
+frame: reply 34 B after 237601 cycles (1414 us)
+frame: reply 170 B after 452157 cycles (2691 us)
+frame: reply 520 B after 5578899 cycles (33207 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #14 profile 03 carriage a; meter time AARQ 2.62 ms, msg3 33.02 ms, msg5 0.014 ms
+frame: reply 51 B after 266126 cycles (1584 us)
+mem: disconnect #14 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 14, rng errors 0
+frame: reply 34 B after 237598 cycles (1414 us)
+frame: reply 170 B after 452152 cycles (2691 us)
+frame: reply 520 B after 5578809 cycles (33207 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #15 profile 03 carriage a; meter time AARQ 2.62 ms, msg3 33.02 ms, msg5 0.014 ms
+frame: reply 51 B after 267914 cycles (1594 us)
+mem: disconnect #15 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149352 cycles; reseeds 15, rng errors 0
+frame: reply 34 B after 237580 cycles (1414 us)
+frame: reply 520 B after 6021656 cycles (35843 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #16 profile 03 carriage b; meter time AARQ 35.63 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265693 cycles (1581 us)
+mem: disconnect #16 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149350 cycles; reseeds 16, rng errors 0
+frame: reply 34 B after 237632 cycles (1414 us)
+frame: reply 520 B after 6021279 cycles (35840 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #17 profile 03 carriage b; meter time AARQ 35.63 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265244 cycles (1578 us)
+mem: disconnect #17 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149355 cycles; reseeds 17, rng errors 0
+frame: reply 34 B after 237635 cycles (1414 us)
+frame: reply 520 B after 6021373 cycles (35841 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #18 profile 03 carriage b; meter time AARQ 35.63 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265634 cycles (1581 us)
+mem: disconnect #18 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 18, rng errors 0
+frame: reply 34 B after 237597 cycles (1414 us)
+frame: reply 170 B after 452136 cycles (2691 us)
+frame: reply 520 B after 6006429 cycles (35752 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #19 profile 04 carriage a; meter time AARQ 2.62 ms, msg3 35.60 ms, msg5 0.014 ms
+frame: reply 51 B after 266999 cycles (1589 us)
+mem: disconnect #19 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149351 cycles; reseeds 19, rng errors 0
+frame: reply 34 B after 237634 cycles (1414 us)
+frame: reply 170 B after 452110 cycles (2691 us)
+frame: reply 520 B after 6006426 cycles (35752 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #20 profile 04 carriage a; meter time AARQ 2.62 ms, msg3 35.60 ms, msg5 0.014 ms
+frame: reply 51 B after 268147 cycles (1596 us)
+mem: disconnect #20 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149351 cycles; reseeds 20, rng errors 0
+frame: reply 34 B after 237596 cycles (1414 us)
+frame: reply 170 B after 452141 cycles (2691 us)
+frame: reply 520 B after 6006270 cycles (35751 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #21 profile 04 carriage a; meter time AARQ 2.62 ms, msg3 35.59 ms, msg5 0.014 ms
+frame: reply 51 B after 266072 cycles (1583 us)
+mem: disconnect #21 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149349 cycles; reseeds 21, rng errors 0
+frame: reply 34 B after 237641 cycles (1414 us)
+frame: reply 520 B after 6449664 cycles (38390 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #22 profile 04 carriage b; meter time AARQ 38.21 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 264482 cycles (1574 us)
+mem: disconnect #22 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149352 cycles; reseeds 22, rng errors 0
+frame: reply 34 B after 237598 cycles (1414 us)
+frame: reply 520 B after 6449516 cycles (38389 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #23 profile 04 carriage b; meter time AARQ 38.21 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 266558 cycles (1586 us)
+mem: disconnect #23 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149358 cycles; reseeds 23, rng errors 0
+frame: reply 34 B after 237604 cycles (1414 us)
+frame: reply 520 B after 6449584 cycles (38390 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #24 profile 04 carriage b; meter time AARQ 38.21 ms, msg3 0.00 ms, msg5 0.014 ms
+frame: reply 51 B after 265270 cycles (1578 us)
+mem: disconnect #24 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149361 cycles; reseeds 24, rng errors 0
+frame: reply 34 B after 237605 cycles (1414 us)
+frame: reply 121 B after 227915 cycles (1356 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 402135 cycles (2393 us)
+frame: reply 51 B after 212508 cycles (1264 us)
+mem: disconnect #25 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149348 cycles; reseeds 25, rng errors 0
+frame: reply 34 B after 237192 cycles (1411 us)
+frame: reply 121 B after 229110 cycles (1363 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 403005 cycles (2398 us)
+frame: reply 51 B after 213288 cycles (1269 us)
+mem: disconnect #26 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149357 cycles; reseeds 26, rng errors 0
+frame: reply 34 B after 237199 cycles (1411 us)
+frame: reply 121 B after 228617 cycles (1360 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 402545 cycles (2396 us)
+frame: reply 51 B after 213195 cycles (1269 us)
+mem: disconnect #27 heap_peak 516 stack_peak 8512 uart_err 0 rx_ovf 0 log_drop 0
+heap: 6 allocations, 368 B requested; callers c:0803ff07 m:0803bc3d c:0803ff23
+rng: reseed ok in 149353 cycles; reseeds 27, rng errors 0
+frame: reply 34 B after 237161 cycles (1411 us)

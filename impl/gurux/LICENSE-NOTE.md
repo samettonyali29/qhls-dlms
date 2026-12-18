@@ -6,11 +6,11 @@ Copyright (c) 2026 Samet Tonyalı
 
 This directory is the exception to the archive's MIT licence.
 
-`gurux-c-lib-qhls.patch` and `gurux-c-simple-server.patch` are diffs against
+`c/gurux-c-lib-qhls.patch` and `c/gurux-c-simple-server.patch` are diffs against
 [GuruxDLMS.c](https://github.com/gurux/GuruxDLMS.c) at commit `8e239a4`, which is
 distributed under **GNU General Public License version 2 only**, or under a separate
 commercial licence from Gurux Ltd. A diff carries context from the work it patches, and
-`qhls_glue.c` / `qhls_glue.h` are written against that library's internal interfaces.
+`c/qhls_glue.c` / `c/qhls_glue.h` are written against that library's internal interfaces.
 Both are therefore licensed GPL-2.0-only, to match.
 
 **What this means for you:**

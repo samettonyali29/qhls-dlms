@@ -10,10 +10,27 @@ usage: python3 -I e5_sweep.py OUTDIR [--lanes 3] [--reps 30] [--reps0 5] [--quic
 import argparse, os, shutil, subprocess, sys, threading, time, queue, zlib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SRV_DIR = os.path.join(ROOT, "_work/gurux-c-base/GuruxDLMSSimpleServerExample")
+# Test keys and the patched Gurux server are not in this archive: the keys are generated
+# (impl/tools/provision_test_keys.py) and the server is third-party. Point the environment
+# variables below at your own copies; the defaults are the layout this archive was cut from.
+def _need(env, default, what):
+    p = os.environ.get(env, default)
+    if not os.path.exists(p):
+        sys.exit(f"{what} not found: {p}\n"
+                 f"Set ${env} to its path. Test keys are made with "
+                 f"impl/tools/provision_test_keys.py; see docs/REPRODUCE.md.")
+    return p
+
+SRV_DIR = os.environ.get("QHLS_GURUX_SERVER",
+                         os.path.join(ROOT, "_work/gurux-c-base/GuruxDLMSSimpleServerExample"))
 SRV = os.path.join(SRV_DIR, "bin/gurux.dlms.simple.server.qhls.bin")
-KEYS = os.path.join(ROOT, "_work/interop/gurux_keys.txt")
-GMAC = open(os.path.join(ROOT, "_work/interop/gmac_keys.txt")).read().strip()
+if not os.path.exists(SRV):
+    sys.exit(f"Patched Gurux server not found: {SRV}\n"
+             "Set $QHLS_GURUX_SERVER to your GuruxDLMSSimpleServerExample directory, built\n"
+             "with impl/gurux/c/ applied (see impl/README.md).")
+KEYS = _need("QHLS_KEYS", os.path.join(ROOT, "_work/interop/gurux_keys.txt"), "Q-HLS key file")
+GMAC = open(_need("QHLS_GMAC", os.path.join(ROOT, "_work/interop/gmac_keys.txt"),
+                  "HLS-GMAC key file")).read().strip()
 JAVA_OUT = os.path.join(ROOT, "impl/java/out")
 LINE = os.path.join(ROOT, "impl/tools/hdlc_line.py")
 INFOS = (128, 256, 512)

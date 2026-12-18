@@ -1,7 +1,8 @@
 # qhls_m4: the Q-HLS meter module on the STM32F407 (Cortex-M4)
 
 On-target known-answer test and benchmark of the unchanged meter state machine (`impl/c/src/qhls.c`,
-`sha256.c`) on a Cortex-M4 crypto backend. Results: `results/report.md`; summary in spec §13.4.
+`sha256.c`) on a Cortex-M4 crypto backend. Results: `results/reports/meter_cycles.md` (raw logs in
+`results/raw/m4/`); summary in spec §13.4.
 
 | File | Role |
 |---|---|
@@ -10,18 +11,23 @@ On-target known-answer test and benchmark of the unchanged meter state machine (
 | `main.c` | self-tests, vector replay (timed, stack-sprayed, split by primitive), primitive timings |
 | `vectors.S` | embeds `impl/c/build/vectors.txt` (make it with `make -C impl/c build/vectors.txt`) |
 | `capture.py` | flashes through the ST-LINK (OpenOCD) and reads the report from USART2 through the Pico probe |
-| `report.py` | logs + linker map → `results/report.md` |
+| `report.py` | logs + linker map → a cycles report; this archive's copy is `results/reports/meter_cycles.md` |
 
 Third-party code (built in place, not copied):
 
-| Library | Source | Version | Licence | Used for |
+| Library | Make variable (default) | Version | Licence | Used for |
 |---|---|---|---|---|
-| pqm4 | `pqm4/` | 1e8dc49 | Apache-2.0 / CC0 (per scheme) | ML-KEM-512/768 `m4fstack` (or `m4fspeed`), Keccak, fixsliced AES-256, HAL, libopencm3 |
-| P256-Cortex-M4 (E. Lenngren) | `_downloads/p256m4/src` | ecd3ec2 (2021-03-04) | MIT | P-256 key generation, ECDH, point decoding (V1) |
-| BearSSL | `_downloads/bearssl/src` | 7bea48e | MIT | `br_ghash_ctmul` (constant-time GHASH) |
+| [pqm4](https://github.com/mupq/pqm4) | `PQM4` (`pqm4/`) | 1e8dc49 | Apache-2.0 / CC0 (per scheme) | ML-KEM-512/768 `m4fstack` (or `m4fspeed`), Keccak, fixsliced AES-256, HAL, libopencm3 |
+| [P256-Cortex-M4](https://github.com/Emill/P256-Cortex-M4) (E. Lenngren) | `P256` | ecd3ec2 (2021-03-04) | MIT | P-256 key generation, ECDH, point decoding (V1) |
+| [BearSSL](https://bearssl.org/) | `BEARSSL` | 7bea48e | MIT | `br_ghash_ctmul` (constant-time GHASH) |
 
 pqm4's `kem.c` is `#include`d by `mlkem_wrap.c` (its derandomised functions are `static`). Each parameter set is
 `ld -r` linked and `objcopy --keep-global-symbol` leaves only the three wrappers global, so both sets coexist.
+
+None of the three is in this archive. Fetch each at the pin above and point the Make variable at it,
+e.g. `make PQM4=/path/to/pqm4 P256=/path/to/P256-Cortex-M4 BEARSSL=/path/to/BearSSL/src`.
+`capture.py` finds the Pico debug probe by its USB id (`$QHLS_PICO` overrides) and runs `openocd`
+from `PATH` (`$QHLS_OPENOCD` overrides).
 
 ```sh
 make -C ../../c build/vectors.txt

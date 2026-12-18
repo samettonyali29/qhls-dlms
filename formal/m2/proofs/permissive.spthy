@@ -1,0 +1,229 @@
+theory DLMS_M2_FALLBACK
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, hmac/2, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  */
+
+restriction once:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  */
+
+rule (modulo E) Setup_Pair:
+   [ Fr( ~psk ) ]
+  --[ PairUp( $C, $S, $STc, $STs ), Once( <'pair', $C, $S> ) ]->
+   [ !Pair( $C, $S, $STc, $STs, ~psk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup_Capable:
+   [ !Pair( $C, $S, $STc, $STs, psk ) ]
+  --[ Capable( $S, $STs ), Once( <'cap', $S> ) ]->
+   [ !QhlsCapable( $S, $STs ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Open_Qhls:
+   [ !Pair( $C, $S, $STc, $STs, psk ), Fr( ~n ) ]
+  --[ C_Open( $C, $STc, $STs, 'qhls' ) ]->
+   [ Out( <'AARQ', $STc, 'qhls', ~n> ), StC( $C, $S, $STc, $STs, psk, ~n ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Assoc_Qhls:
+   [ !Pair( $C, $S, STc, $STs, psk ), In( <'AARQ', STc, 'qhls', n> ) ]
+  --[ S_Assoc( $S, $STs, STc, 'qhls' ) ]->
+   [ Out( <'AARE', $STs, 'qhls', hmac(psk, <STc, $STs, 'qhls', n>)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Assoc_Qhls:
+   [ StC( $C, $S, $STc, STs, psk, n ), In( <'AARE', STs, 'qhls', MAC> ) ]
+  --[
+  Eq( MAC, hmac(psk, <$STc, STs, 'qhls', n>) ),
+  C_Assoc( $C, $STc, STs, 'qhls' )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Open_Classical:
+   [
+   !Pair( $C, $S, $STc, $STs, psk ), !QhlsCapable( $S, $STs ), In( m ),
+   Fr( ~n )
+   ]
+  --[ Neq( m, 'qhls' ), C_Open( $C, $STc, $STs, m ) ]->
+   [ Out( <'AARQ', $STc, m, ~n> ), StCc( $C, $S, $STc, $STs, m, ~n ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Assoc_Classical:
+   [ StCc( $C, $S, $STc, STs, m, n ), In( <'AARE', STs, m, 'classical-ok'> )
+   ]
+  --[ Neq( m, 'qhls' ), C_Assoc( $C, $STc, STs, m ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Assoc_Classical:
+   [ !Pair( $C, $S, STc, $STs, psk ), In( <'AARQ', STc, m, n> ) ]
+  --[ Neq( m, 'qhls' ), S_Assoc( $S, $STs, STc, m ) ]->
+   [ Out( <'AARE', $STs, m, 'classical-ok'> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_Classical_Assoc:
+   [ In( <$STs, m> ) ]
+  --[ Neq( m, 'qhls' ), AdvClassical( $STs, m ) ]->
+   [ Out( <'AARE', $STs, m, 'classical-ok'> ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma exec_qhls:
+  exists-trace "∃ C STc STs #i. C_Assoc( C, STc, STs, 'qhls' ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C STc STs #i. (C_Assoc( C, STc, STs, 'qhls' ) @ #i)"
+*/
+simplify
+solve( C_Assoc( C, STc, STs, 'qhls' ) @ #i )
+  case C_Assoc_Qhls
+  solve( StC( $C, $S, $STc, STs, psk, n ) ▶₀ #i )
+    case C_Open_Qhls
+    solve( !KU( hmac(~psk, <$STc, $STs, 'qhls', ~n>) ) @ #vk.6 )
+      case S_Assoc_Qhls
+      solve( !KU( ~n ) @ #vk.12 )
+        case C_Open_Qhls
+        SOLVED // trace found
+      qed
+    qed
+  qed
+qed
+
+lemma exec_classical:
+  exists-trace
+  "∃ C STc STs m #i. (C_Assoc( C, STc, STs, m ) @ #i) ∧ (¬(m = 'qhls'))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C STc STs m #i. (C_Assoc( C, STc, STs, m ) @ #i) ∧ ¬(m = 'qhls')"
+*/
+simplify
+solve( C_Assoc( C, STc, STs, m ) @ #i )
+  case C_Assoc_Classical
+  solve( StCc( $C, $S, $STc, STs, m, n ) ▶₀ #i )
+    case C_Open_Classical
+    SOLVED // trace found
+  qed
+qed
+
+lemma client_never_classical:
+  all-traces
+  "∀ C STc STs m #i.
+    ((C_Assoc( C, STc, STs, m ) @ #i) ∧ (∃ S #c. Capable( S, STs ) @ #c)) ⇒
+    (m = 'qhls')"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs m #i.
+  (C_Assoc( C, STc, STs, m ) @ #i)
+ ∧
+  (∃ S #c. (Capable( S, STs ) @ #c)) ∧ (¬(m = 'qhls'))"
+*/
+simplify
+solve( !Pair( $C, $S, $STc, $STs, psk ) ▶₀ #c )
+  case Setup_Pair
+  solve( C_Assoc( C.1, STc.1, $STs, m ) @ #i )
+    case C_Assoc_Classical
+    solve( StCc( $C.1, $S.1, $STc.1, $STs, m, n ) ▶₀ #i )
+      case C_Open_Classical
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma meter_never_classical:
+  all-traces
+  "∀ S STs STc m #i.
+    ((S_Assoc( S, STs, STc, m ) @ #i) ∧ (∃ S2 #c. Capable( S2, STs ) @ #c)) ⇒
+    (m = 'qhls')"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc m #i.
+  (S_Assoc( S, STs, STc, m ) @ #i)
+ ∧
+  (∃ S2 #c. (Capable( S2, STs ) @ #c)) ∧ (¬(m = 'qhls'))"
+*/
+simplify
+solve( !Pair( $C, $S, $STc, $STs, psk ) ▶₀ #c )
+  case Setup_Pair
+  solve( S_Assoc( S.1, $STs, STc.1, m ) @ #i )
+    case S_Assoc_Classical
+    solve( !Pair( $C.1, $S.1, STc.1, $STs, psk.1 ) ▶₀ #i )
+      case Setup_Pair
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma no_classical_session:
+  all-traces
+  "¬(∃ C S STc STs m #i #j.
+      ((C_Assoc( C, STc, STs, m ) @ #i) ∧ (S_Assoc( S, STs, STc, m ) @ #j)) ∧
+      (¬(m = 'qhls')))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C S STc STs m #i #j.
+  (C_Assoc( C, STc, STs, m ) @ #i) ∧ (S_Assoc( S, STs, STc, m ) @ #j)
+ ∧
+  ¬(m = 'qhls')"
+*/
+simplify
+solve( C_Assoc( C, STc, STs, m ) @ #i )
+  case C_Assoc_Classical
+  solve( StCc( $C, $S, $STc, STs, m, n ) ▶₀ #i )
+    case C_Open_Classical
+    solve( S_Assoc( S.1, $STs, $STc, m ) @ #j )
+      case S_Assoc_Classical
+      solve( !Pair( $C.1, $S.1, $STc, $STs, psk ) ▶₀ #j )
+        case Setup_Pair
+        SOLVED // trace found
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

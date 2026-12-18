@@ -18,7 +18,7 @@ Currents: STM32F405/407 datasheet DS8626 Rev 12 (_downloads/ds8626), typical, TA
 Scenarios:
   A (as built): the firmware polls; Run current for all of t_awake.
   B (sleep between bytes, WFI): Run current while computing (t_meter) and for per-byte UART handling (bytes x
-    BYTE_CYCLES, an assumption: interrupt entry/exit, ring buffer, TX by interrupt), Sleep current otherwise.
+    BYTE_CYCLES = 100, an assumption: interrupt entry/exit, ring buffer, TX by interrupt), Sleep current otherwise.
   Increment: the energy computing adds over sleeping, (I_run - I_sleep) x t_active: what the protocol itself costs a meter
     that is awake anyway (mains meter).
   The DRBG firmware (drbg1) also reseeds after the disconnect, outside the measured span: 129k cycles at 24 MHz, i.e.

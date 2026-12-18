@@ -3,7 +3,7 @@
 # Q-HLS meter on the STM32F407G-DISC1: on-target KAT + benchmark (see README.md).
 #   make                 -> qhls_m4_24.elf (24 MHz, 0 wait states, pqm4's benchmark clock) and qhls_m4_168.elf
 #   make VARIANT=m4fspeed  (pqm4 ML-KEM variant; default m4fstack)
-#   ./run.sh qhls_m4_24.elf results/m4fstack_24.log
+#   python3 -I capture.py qhls_m4_24.elf results/m4fstack_24.log
 ROOT    := ../../..
 PQM4    ?= $(ROOT)/pqm4
 P256    ?= $(ROOT)/_downloads/p256m4/src

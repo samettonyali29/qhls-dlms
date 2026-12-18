@@ -1,11 +1,15 @@
-# build output; everything tracked here is source, data or a report
+# Build output; everything tracked here is source, data or a report.
 *.o
 *.d
 *.elf
 *.bin
-*.map
 *.class
 build/
 out/
 __pycache__/
 .sizes.md
+
+# Linker maps are build output too, except the three kept as the raw source of the
+# footprint table in results/reports/meter_cycles*.md.
+*.map
+!results/raw/m4/maps/*.map

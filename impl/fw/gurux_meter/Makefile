@@ -36,7 +36,10 @@ LD      := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
 ARCH    := -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16
 CFLAGS  := $(ARCH) -std=gnu99 -g -Wall -Wextra -ffunction-sections -fdata-sections
-CPPFLAGS := -DSTM32F4 -DSTM32F407VG -I$(OPENCM3)/include -I$(PQM4)/common -I$(PQM4)/mupq/common
+# $(GURUX) reaches the sources here, not only the library build: meter.c includes
+# <server.h> and <qhls_glue.h> by name so the checkout can live anywhere.
+GXINC   := -I$(GURUX)/development/include -I$(GURUX)/GuruxDLMSSimpleServerExample/src
+CPPFLAGS := -DSTM32F4 -DSTM32F407VG -I$(OPENCM3)/include -I$(PQM4)/common -I$(PQM4)/mupq/common $(GXINC)
 # Gurux: the vendor's microcontroller set (gxignore.h, ESP32/Arduino; DLMS_IGNORE_NOTIFY left out: server.c calls notify_handlePushConfirmation unguarded) + the Q-HLS, ARQ and secure-RNG options
 GXDEF   := -DDLMS_QHLS -DDLMS_HDLC_ARQ -DDLMS_SECURE_RANDOM_GENERATOR -DGX_DLMS_MICROCONTROLLER -DDLMS_USE_EPOCH_TIME \
            -DDLMS_IGNORE_IP6_SETUP -DDLMS_IGNORE_HIGH_SHA256 -DDLMS_IGNORE_HIGH_SHA1 -DDLMS_IGNORE_HIGH_MD5 \

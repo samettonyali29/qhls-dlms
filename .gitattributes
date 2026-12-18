@@ -1,0 +1,6 @@
+# Keep the generated CSVs byte-identical across platforms, so that regenerating
+# them never shows as a diff.
+results/csv/*.csv text eol=lf
+
+# Captured device output: preserve exactly as recorded.
+results/raw/** -text

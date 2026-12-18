@@ -1,0 +1,128 @@
+# qhls_m4 clock=168MHz mlkem=m4fstack reps=3
+size qhls_meter 480 qhls_bundle 1386 qhls_meter_cfg 68
+self sha256 ok
+self hkdf ok
+self gcm ok
+bundle S 3 ok 1263867 6428 kem_keygen=834217:1 p256_valid=1934:1 p256_public=339518:1
+bundle C_768 3 ok 1279185 6428 kem_keygen=849586:1 p256_valid=3873:2 p256_public=339518:1
+bundle C_512 2 ok 918258 5140 kem_keygen=514156:1 p256_valid=3873:2 p256_public=339518:1
+case 0 qhls_v0_01_a - ok
+case 0 qhls_v0_01_b - ok
+case 0 qhls_v0_02_a - ok
+case 0 qhls_v0_02_b - ok
+case 0 qhls_v0_03_a - ok
+case 0 qhls_v0_03_b - ok
+case 0 qhls_v0_04_a - ok
+case 0 qhls_v0_04_b - ok
+case 0 qhls_v0_retry_b - ok
+case 0 flip_bit_in_ct_S_(msg3) - ok
+case 0 flip_bit_in_epk_e_rho_(msg3) - ok
+case 0 epk_e_coefficient_>=_q_(msg3) V2 ok
+case 0 flip_bit_in_ct_C_(msg4) - ok
+case 0 flip_bit_in_ct_e_(msg4) - ok
+case 0 flip_bit_in_MAC_S_(msg4) - ok
+case 0 flip_bit_in_MAC_C_(msg5) MAC_C ok
+case 0 flip_bit_in_Q_C_(msg1) V1 ok
+case 0 flip_bit_in_Q_S_(msg2) - ok
+case 0 flip_bit_in_N_C_(msg1) - ok
+case 0 L_C_first_code_01_->_00_(msg1) - ok
+case 0 L_C_duplicate_code_(msg1) V5 ok
+case 0 sel_01_->_00_(msg2) - ok
+case 0 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+case 0 wrong_kid_S_(msg1) V7 ok
+case 0 truncated_msg1 V5 ok
+case 0 truncated_msg3 V5 ok
+case 0 truncated_msg4 - ok
+case 0 ST_C_=_ST_S_in_the_AARQ V6 ok
+case 0 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+case 0 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+case 0 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+case 0 forged_retry_hint_sel=04_(carriage_b) - ok
+case 0 replayed_ded-get-request_(same_IC) I1 ok
+case 0 msg5_sent_twice UNEXPECTED ok
+replay 0 34 cases
+case 1 qhls_v0_01_a - ok
+case 1 qhls_v0_01_b - ok
+case 1 qhls_v0_02_a - ok
+case 1 qhls_v0_02_b - ok
+case 1 qhls_v0_03_a - ok
+case 1 qhls_v0_03_b - ok
+case 1 qhls_v0_04_a - ok
+case 1 qhls_v0_04_b - ok
+case 1 qhls_v0_retry_b - ok
+case 1 flip_bit_in_ct_S_(msg3) - ok
+case 1 flip_bit_in_epk_e_rho_(msg3) - ok
+case 1 epk_e_coefficient_>=_q_(msg3) V2 ok
+case 1 flip_bit_in_ct_C_(msg4) - ok
+case 1 flip_bit_in_ct_e_(msg4) - ok
+case 1 flip_bit_in_MAC_S_(msg4) - ok
+case 1 flip_bit_in_MAC_C_(msg5) MAC_C ok
+case 1 flip_bit_in_Q_C_(msg1) V1 ok
+case 1 flip_bit_in_Q_S_(msg2) - ok
+case 1 flip_bit_in_N_C_(msg1) - ok
+case 1 L_C_first_code_01_->_00_(msg1) - ok
+case 1 L_C_duplicate_code_(msg1) V5 ok
+case 1 sel_01_->_00_(msg2) - ok
+case 1 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+case 1 wrong_kid_S_(msg1) V7 ok
+case 1 truncated_msg1 V5 ok
+case 1 truncated_msg3 V5 ok
+case 1 truncated_msg4 - ok
+case 1 ST_C_=_ST_S_in_the_AARQ V6 ok
+case 1 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+case 1 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+case 1 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+case 1 forged_retry_hint_sel=04_(carriage_b) - ok
+case 1 replayed_ded-get-request_(same_IC) I1 ok
+case 1 msg5_sent_twice UNEXPECTED ok
+replay 1 34 cases
+case 2 qhls_v0_01_a - ok
+case 2 qhls_v0_01_b - ok
+case 2 qhls_v0_02_a - ok
+case 2 qhls_v0_02_b - ok
+case 2 qhls_v0_03_a - ok
+case 2 qhls_v0_03_b - ok
+case 2 qhls_v0_04_a - ok
+case 2 qhls_v0_04_b - ok
+case 2 qhls_v0_retry_b - ok
+case 2 flip_bit_in_ct_S_(msg3) - ok
+case 2 flip_bit_in_epk_e_rho_(msg3) - ok
+case 2 epk_e_coefficient_>=_q_(msg3) V2 ok
+case 2 flip_bit_in_ct_C_(msg4) - ok
+case 2 flip_bit_in_ct_e_(msg4) - ok
+case 2 flip_bit_in_MAC_S_(msg4) - ok
+case 2 flip_bit_in_MAC_C_(msg5) MAC_C ok
+case 2 flip_bit_in_Q_C_(msg1) V1 ok
+case 2 flip_bit_in_Q_S_(msg2) - ok
+case 2 flip_bit_in_N_C_(msg1) - ok
+case 2 L_C_first_code_01_->_00_(msg1) - ok
+case 2 L_C_duplicate_code_(msg1) V5 ok
+case 2 sel_01_->_00_(msg2) - ok
+case 2 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+case 2 wrong_kid_S_(msg1) V7 ok
+case 2 truncated_msg1 V5 ok
+case 2 truncated_msg3 V5 ok
+case 2 truncated_msg4 - ok
+case 2 ST_C_=_ST_S_in_the_AARQ V6 ok
+case 2 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+case 2 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+case 2 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+case 2 forged_retry_hint_sel=04_(carriage_b) - ok
+case 2 replayed_ded-get-request_(same_IC) I1 ok
+case 2 msg5_sent_twice UNEXPECTED ok
+replay 2 34 cases
+prim mlkem768_keygen 10 834137 850291 837589 5156 ok
+prim mlkem768_encaps 10 837257 837300 837262 2948 ok
+prim mlkem768_decaps_seed 10 1723736 1723782 1723741 6508 ok
+prim mlkem512_keygen 10 513757 514648 514079 3868 ok
+prim mlkem512_encaps 10 496684 496727 496688 2324 ok
+prim mlkem512_decaps_seed 10 1049948 1049955 1049948 4804 ok
+prim p256_valid 10 1952 1953 1952 340 ok
+prim p256_public 10 339555 339560 339559 1692 ok
+prim p256_ecdh 10 972241 972247 972246 1684 ok
+prim gcm_enc_16B 10 25390 25395 25390 1032 ok
+prim gcm_enc_64B 10 33090 33095 33090 1032 ok
+prim gcm_enc_1024B 10 231330 231335 231330 1032 ok
+prim sha256_1024B 10 66833 66871 66836 544 ok
+prim hkdf_extract_expand 10 44922 44956 44925 976 ok
+done checks=1131 fails=0 ALL PASSED

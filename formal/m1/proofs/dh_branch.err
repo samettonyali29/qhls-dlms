@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory QHLS_M1_DhBranch] Theory loaded
+[Theory QHLS_M1_DhBranch] Theory translated
+[Theory QHLS_M1_DhBranch] Derivation checks started
+[Theory QHLS_M1_DhBranch] Derivation checks ended
+[Theory QHLS_M1_DhBranch] Theory closed
+Command exited with non-zero status 124
+PEAK_RSS_KB 183740

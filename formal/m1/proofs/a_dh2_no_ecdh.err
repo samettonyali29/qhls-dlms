@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory QHLS_M1_A_dh2_no_ecdh] Theory loaded
+[Theory QHLS_M1_A_dh2_no_ecdh] Theory translated
+[Theory QHLS_M1_A_dh2_no_ecdh] Derivation checks started
+[Theory QHLS_M1_A_dh2_no_ecdh] Derivation checks ended
+[Theory QHLS_M1_A_dh2_no_ecdh] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

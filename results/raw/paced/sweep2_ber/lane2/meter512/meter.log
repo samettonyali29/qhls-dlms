@@ -1,0 +1,499 @@
+Meter started.
+qhls: client SAP 48, LDA 1, 2 meter bundle(s), conformance (bit string) 001E1D, max PDU 2560
+TCP/IP server started in port: 4142
+----------------------------------------------------------
+Authentication levels:
+None: Client address 16 (0x10)
+Low: Client address 17 (0x11)
+High: Client address 18 (0x12)
+HighGMac: Client address 1 (1)
+----------------------------------------------------------
+System Title: 4D 54 52 30 30 30 30 31
+Authentication key: EE 2A B9 08 E5 B7 8C F1 57 66 07 E0 62 4F 6D 6A
+Block cipher key: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+Master key (KEK): 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31
+----------------------------------------------------------
+Press Enter to close application.
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #1 profile 01 carriage a; meter time AARQ 1.75 ms, msg3 2.88 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #2 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.66 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #3 profile 01 carriage a; meter time AARQ 0.34 ms, msg3 2.61 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #4 profile 01 carriage a; meter time AARQ 0.30 ms, msg3 2.57 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #5 profile 01 carriage a; meter time AARQ 0.32 ms, msg3 2.59 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #6 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.61 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #7 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.56 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #8 profile 01 carriage a; meter time AARQ 0.32 ms, msg3 2.59 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #9 profile 01 carriage a; meter time AARQ 0.30 ms, msg3 2.60 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #10 profile 01 carriage a; meter time AARQ 0.15 ms, msg3 2.58 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #11 profile 01 carriage a; meter time AARQ 0.10 ms, msg3 2.57 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #12 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.59 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #13 profile 01 carriage a; meter time AARQ 0.32 ms, msg3 2.58 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #14 profile 01 carriage a; meter time AARQ 0.28 ms, msg3 2.60 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #15 profile 01 carriage a; meter time AARQ 0.36 ms, msg3 1.09 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #16 profile 01 carriage a; meter time AARQ 0.34 ms, msg3 2.59 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #17 profile 01 carriage a; meter time AARQ 0.32 ms, msg3 2.60 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #18 profile 01 carriage a; meter time AARQ 0.33 ms, msg3 2.30 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #19 profile 01 carriage a; meter time AARQ 0.28 ms, msg3 2.55 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #20 profile 01 carriage a; meter time AARQ 0.33 ms, msg3 2.59 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #21 profile 01 carriage a; meter time AARQ 0.30 ms, msg3 1.37 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #22 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.58 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #23 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.59 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #24 profile 01 carriage a; meter time AARQ 0.37 ms, msg3 2.63 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #25 profile 01 carriage a; meter time AARQ 0.20 ms, msg3 2.39 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #26 profile 01 carriage a; meter time AARQ 0.17 ms, msg3 2.57 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #27 profile 01 carriage a; meter time AARQ 0.32 ms, msg3 1.28 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #28 profile 01 carriage a; meter time AARQ 0.31 ms, msg3 2.65 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #29 profile 01 carriage a; meter time AARQ 0.27 ms, msg3 2.55 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #30 profile 01 carriage a; meter time AARQ 0.26 ms, msg3 2.54 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #31 profile 02 carriage a; meter time AARQ 0.12 ms, msg3 1.24 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #32 profile 02 carriage a; meter time AARQ 0.24 ms, msg3 2.35 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #33 profile 02 carriage a; meter time AARQ 0.19 ms, msg3 2.49 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #34 profile 02 carriage a; meter time AARQ 0.14 ms, msg3 2.45 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #35 profile 02 carriage a; meter time AARQ 0.09 ms, msg3 2.45 ms, msg5 0.001 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #36 profile 02 carriage a; meter time AARQ 0.13 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #37 profile 02 carriage a; meter time AARQ 0.18 ms, msg3 2.22 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #38 profile 02 carriage a; meter time AARQ 0.10 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #39 profile 02 carriage a; meter time AARQ 0.24 ms, msg3 1.25 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #40 profile 02 carriage a; meter time AARQ 0.23 ms, msg3 2.48 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #41 profile 02 carriage a; meter time AARQ 0.10 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #42 profile 02 carriage a; meter time AARQ 0.31 ms, msg3 2.23 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #43 profile 02 carriage a; meter time AARQ 0.10 ms, msg3 1.27 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #44 profile 02 carriage a; meter time AARQ 0.37 ms, msg3 2.49 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #45 profile 02 carriage a; meter time AARQ 0.27 ms, msg3 2.51 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #46 profile 02 carriage a; meter time AARQ 0.16 ms, msg3 2.49 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #47 profile 02 carriage a; meter time AARQ 0.10 ms, msg3 2.51 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #48 profile 02 carriage a; meter time AARQ 0.18 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #49 profile 02 carriage a; meter time AARQ 0.31 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #50 profile 02 carriage a; meter time AARQ 0.31 ms, msg3 2.50 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #51 profile 02 carriage a; meter time AARQ 0.35 ms, msg3 2.50 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #52 profile 02 carriage a; meter time AARQ 0.19 ms, msg3 2.51 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #53 profile 02 carriage a; meter time AARQ 0.29 ms, msg3 2.50 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #54 profile 02 carriage a; meter time AARQ 0.33 ms, msg3 1.06 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #55 profile 02 carriage a; meter time AARQ 0.25 ms, msg3 2.54 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #56 profile 02 carriage a; meter time AARQ 0.32 ms, msg3 2.53 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #57 profile 02 carriage a; meter time AARQ 0.31 ms, msg3 2.54 ms, msg5 0.002 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #58 profile 02 carriage a; meter time AARQ 0.32 ms, msg3 2.49 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #59 profile 02 carriage a; meter time AARQ 0.22 ms, msg3 2.48 ms, msg5 0.003 ms
+svr_getAttributeAccess
+svr_preRead:  8 0.0.1.0.0.255
+svr_disconnected
+svr_isTarget.
+Connecting using High authentication.
+svr_connected to HDLC level.
+svr_connected DLMS level.
+qhls: ASSOCIATED #60 profile 02 carriage a; meter time AARQ 0.23 ms, msg3 2.50 ms, msg5 0.003 ms

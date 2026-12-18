@@ -41,7 +41,27 @@ git clone https://github.com/gurux/GuruxDLMS.c && git -C GuruxDLMS.c checkout 8e
 ## 1. Deterministic checks — no hardware, a few minutes
 
 These must give identical bytes on any machine. If any of them fails, stop: nothing later
-is meaningful.
+is meaningful. [`spec/vectors/README.md`](../spec/vectors/README.md) says what each vector
+file holds and which spec version produced it. Run against this archive on the machine that produced it, they give:
+
+```
+35 cases, 618 checks, ALL PASSED        (seed key storage)
+35 cases, 653 checks, ALL PASSED        (--dk ram)
+35 cases, 618 checks, ALL PASSED        (--dk flash)
+35 cases, 618 checks, ALL PASSED        (--dk flashcheck)
+CAVP CTR_DRBG AES-256 df: 720/720 vectors match
+ALL PASSED: 735 checks, 0 failed
+```
+
+and `impl/java/build.sh` rewrites `spec/vectors/` byte-identically to the copies shipped here.
+
+The C Makefile looks for OpenSSL at `../../_install/openssl-3.5.10`, the layout of the tree
+this archive was cut from. **Point `OSSL` at your own OpenSSL 3.5 prefix**, or the build will
+not find `<openssl/evp.h>`:
+
+```sh
+export OSSL=/path/to/openssl-3.5      # must be 3.5 or later: ML-KEM in EVP
+```
 
 ```sh
 # Java reference: self-tests, then regenerate every vector in spec/vectors/
@@ -49,15 +69,17 @@ $A/impl/java/build.sh
 git diff --stat spec/vectors/          # must be empty
 
 # C meter: replay every vector, compare byte-for-byte against the Java meter
-make -C $A/impl/c test
+make -C $A/impl/c OSSL=$OSSL test
 
-# and under the sanitizers, with mutation fuzzing
+# `make test` also runs the DRBG against the 720 NIST CAVP vectors in
+# spec/vectors/ctr_drbg_aes256_df.txt; there is no separate target.
+
+# and under the sanitizers, with mutation fuzzing. CFLAGS is `?=` in the Makefile, so pass
+# the whole flag set -- there is no CFLAGS_EXTRA, and -Werror is dropped because the
+# sanitizers warn.
 make -C $A/impl/c clean
-make -C $A/impl/c CFLAGS_EXTRA=-fsanitize=address,undefined test
+make -C $A/impl/c OSSL=$OSSL CFLAGS="-std=c99 -O2 -g -Wall -Wextra -pedantic -fsanitize=address,undefined" test
 $A/impl/c/build/test_vectors $A/impl/c/build/vectors.txt --fuzz 2000
-
-# the DRBG against the 720 NIST CAVP vectors
-make -C $A/impl/c test_drbg
 
 # an independent check of the vectors, without any of our own code:
 #   ML-KEM from the OpenSSL CLI, P-256 in plain Python, hashes from the stdlib
@@ -94,6 +116,19 @@ python3 -I $A/formal/m1/run_m1.py --table $(python3 -I $A/formal/m1/run_m1.py --
 `+RTS -M6G -RTS`; several configurations do not finish inside 6 GB on a smaller machine.
 Raise the cap, or give the machine swap, before concluding that a lemma does not terminate.
 
+**Two configurations cannot be re-run.** `kem_branch` and `nodh` are reduced probe
+theories from the early feasibility work (theories `QHLS_M1_KemBranch` and
+`QHLS_M1_Spike_NoDH`). They were superseded by the branch variants in `variants/` and the
+theory files no longer exist; only their logs survive, in `proofs/`. They are 2 of the 51
+configurations. `run_m1.py` declares the other 24 M1 configurations, so a full re-run
+reproduces 49 of 51.
+
+Three further logs in `proofs/` record runs that produced no lemma output, and are kept
+because a failure is a result: `m1/dh_branch.log` and `m1/full.log` are empty because those
+spike runs hit the timeout — their `.err` files end `Command exited with non-zero status
+124`, which is why M1 was split into branch theories in the first place — and
+`m0/repair.log` holds only the command line of an interrupted run.
+
 **What to compare.** Verdicts and step counts, against `results/csv/formal_lemma_results.csv`.
 Verdicts are deterministic. Step counts are stable for a given Tamarin version and may shift
 on another. Times and memory will differ.
@@ -105,7 +140,25 @@ on another. Times and memory will differ.
 Connect the board by USB (ST-LINK). For the line experiments also wire the Pico bridge:
 Pico UART TX/RX to the board's PA3/PA2 (USART2), grounds common.
 
+Nothing here is pinned to one machine. The tools take these environment variables; each
+falls back to the layout this archive was cut from, and says what is missing if it is not
+there:
+
+| Variable | What it points at |
+|---|---|
+| `QHLS_PICO` | The Pico debug probe's serial device. Unset, the tools pick the one matching `usb-Raspberry_Pi_Debugprobe*-if01`, so any probe works |
+| `QHLS_OPENOCD` | The `openocd` binary. Unset, whatever is on `PATH` |
+| `QHLS_KEYS` | The Q-HLS key file, made by `impl/tools/provision_test_keys.py` |
+| `QHLS_GMAC` | The HLS-GMAC key file (`BK:AK:ST_C`, from the meter's start-up print) |
+| `QHLS_GURUX_SERVER` | Your `GuruxDLMSSimpleServerExample` directory, patched and built |
+| `TAMARIN_BIN` | The directory holding `tamarin-prover` (stage 2). Unset, the pinned build beside the archive, then `PATH` |
+
+The Makefiles take `PQM4`, `P256`, `BEARSSL`, `GURUX` and `OSSL` the same way.
+
 ### 3a. Cycles, stack and footprint
+
+*Reproduces* [`results/reports/meter_cycles.md`](../results/reports/meter_cycles.md) and, with
+`VARIANT=m4fspeed`, [`meter_cycles_m4fspeed.md`](../results/reports/meter_cycles_m4fspeed.md).
 
 The firmware Makefiles take the third-party trees as variables, defaulting to the layout of
 the original tree. Point them at wherever you cloned them:
@@ -118,12 +171,12 @@ export GURUX=/path/to/GuruxDLMS.c            # gurux_meter only
 ```sh
 cd $A/impl/fw/qhls_m4
 make -C $A/impl/c build/vectors.txt          # the vectors the firmware replays
-make MHZ=24                                  # m4fstack, the default ML-KEM variant
+make                                         # both ELFs: qhls_m4_24.elf and qhls_m4_168.elf
 python3 -I capture.py qhls_m4_24.elf results/m4fstack_24.log
-make MHZ=168 && python3 -I capture.py qhls_m4_168.elf results/m4fstack_168.log
+python3 -I capture.py qhls_m4_168.elf results/m4fstack_168.log
 python3 -I report.py                         # -> results/report.md
 
-make VARIANT=m4fspeed MHZ=24                 # the speed-optimised ML-KEM variant
+make VARIANT=m4fspeed                        # the speed-optimised ML-KEM variant
 ```
 
 The firmware prints `done checks=<n> fails=0 ALL PASSED` when every vector replayed
@@ -132,8 +185,10 @@ describe a meter that computed the wrong answer.
 
 ### 3b. Key-storage variants
 
+*Reproduces* [`results/reports/key_storage.md`](../results/reports/key_storage.md).
+
 ```sh
-make -C $A/impl/c build/dk_export
+make -C $A/impl/c OSSL=$OSSL build/dk_export
 $A/impl/c/build/dk_export <keyfile> dk512.bin dk768.bin
 python3 -I dk_report.py                      # -> results/keystore.md
 ```
@@ -162,7 +217,19 @@ python3 -I $A/impl/tools/e5_board.py OUT --rounds 10 --configs 24:9600:128,168:1
 python3 -I $A/impl/tools/e5_board_report.py OUT      # -> report.md
 ```
 
+*Reproduces* [`results/reports/line_board_drbg.md`](../results/reports/line_board_drbg.md).
+
+**Not** [`line_board_sweep.md`](../results/reports/line_board_sweep.md), despite the same
+commands. That baseline was measured before the meter had a DRBG, when it drew random bytes
+straight from the STM32 RNG. The DRBG is not a build option — `rng.c` routes all meter
+randomness through it unconditionally — so a run today gives the DRBG figures. The two differ
+by about 3.6 ms of meter compute per association (spec §14); the baseline cannot be
+reproduced from this archive.
+
 ### 3d. Frame-loss sweeps
+
+*Reproduces* [`results/reports/line_board_loss.md`](../results/reports/line_board_loss.md) and,
+from the second command, [`line_board_loss_vs_paced.md`](../results/reports/line_board_loss_vs_paced.md).
 
 ```sh
 python3 -I $A/impl/tools/e5_board_loss.py OUT        # resumable; seeds are recorded per cell
@@ -170,6 +237,8 @@ python3 -I $A/impl/tools/e5_loss_compare.py OUT <paced-sweep-dir>
 ```
 
 ### 3e. Energy estimate
+
+*Reproduces* [`results/reports/energy_estimate.md`](../results/reports/energy_estimate.md).
 
 ```sh
 python3 -I $A/impl/tools/e5_energy.py OUT            # datasheet currents x measured times
@@ -187,9 +256,18 @@ reproduces a given baud rate, and can inject frame errors. No hardware is needed
 timings are then host-dependent and are not comparable with the board figures.
 
 ```sh
-make -C $A/impl/c build/meter_server
-python3 -I $A/impl/tools/e5_sweep.py OUT --rounds 5
+make -C $A/impl/c OSSL=$OSSL build/meter_server
+python3 -I $A/impl/tools/e5_sweep.py OUT --lanes 3 --reps 30 --reps0 5   # whole-frame loss
 python3 -I $A/impl/tools/e5_report.py OUT
+```
+
+*Reproduces* [`results/reports/line_paced_sweep.md`](../results/reports/line_paced_sweep.md).
+For a fixed bit error rate instead of whole-frame loss, which gives
+[`line_paced_ber.md`](../results/reports/line_paced_ber.md):
+
+```sh
+python3 -I $A/impl/tools/e5_sweep.py OUT_BER --lanes 3 --reps 30 --ber 4.6e-5
+python3 -I $A/impl/tools/e5_report.py OUT_BER
 ```
 
 ---
@@ -213,7 +291,14 @@ a report's table has gained or lost a column, so a stale CSV cannot be produced 
 cd GuruxDLMS.c && git checkout 8e239a4
 git apply $A/impl/gurux/c/gurux-c-lib-qhls.patch
 git apply $A/impl/gurux/c/gurux-c-simple-server.patch
-make -f $A/impl/gurux/c/makefile.qhls
+
+# the patched main.c includes qhls_glue.h; neither patch adds it
+cp $A/impl/gurux/c/qhls_glue.c $A/impl/gurux/c/qhls_glue.h GuruxDLMSSimpleServerExample/src/
+
+# the library, then the example (run from inside it, so src/*.c resolve)
+make -C development OBJDIR=obj_qhls BINDIR=lib_qhls \
+     CFLAGS='-g -std=c90 -pedantic-errors -Wall -Wextra -fPIC -DDLMS_SECURE_RANDOM_GENERATOR -DDLMS_QHLS'
+make -C GuruxDLMSSimpleServerExample -f $A/impl/gurux/c/makefile.qhls OSSL=$OSSL
 ```
 
 The patches apply at that commit and nowhere else. The library patch is confined to

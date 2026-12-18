@@ -1,0 +1,10 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory QHLS_M1_Ctrl_NoBundleHash] Theory loaded
+[Theory QHLS_M1_Ctrl_NoBundleHash] Theory translated
+[Theory QHLS_M1_Ctrl_NoBundleHash] Derivation checks started
+[Theory QHLS_M1_Ctrl_NoBundleHash] Derivation checks ended
+[Theory QHLS_M1_Ctrl_NoBundleHash] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done

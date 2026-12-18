@@ -1,0 +1,11 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory QHLS_M1_KemBranch] Theory loaded
+[Theory QHLS_M1_KemBranch] Theory translated
+[Theory QHLS_M1_KemBranch] Derivation checks started
+[Theory QHLS_M1_KemBranch] Derivation checks ended
+[Theory QHLS_M1_KemBranch] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+PEAK_RSS_KB 193432

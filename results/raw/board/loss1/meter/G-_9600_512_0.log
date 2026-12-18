@@ -1,0 +1,30 @@
+frame: reply 121 B after 199419 cycles (8309 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 395510 cycles (16479 us)
+frame: reply 69 B after 231355 cycles (9639 us)
+mem: disconnect #21 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 34 B after 70233 cycles (2926 us)
+frame: reply 121 B after 199635 cycles (8318 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 395377 cycles (16474 us)
+frame: reply 69 B after 231784 cycles (9657 us)
+mem: disconnect #22 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 34 B after 70235 cycles (2926 us)
+frame: reply 121 B after 199742 cycles (8322 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 395515 cycles (16479 us)
+frame: reply 69 B after 231022 cycles (9625 us)
+mem: disconnect #23 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 34 B after 70235 cycles (2926 us)
+frame: reply 121 B after 200057 cycles (8335 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 394427 cycles (16434 us)
+frame: reply 69 B after 230553 cycles (9606 us)
+mem: disconnect #24 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 34 B after 70233 cycles (2926 us)
+frame: reply 121 B after 199665 cycles (8319 us)
+dlms: associated (client 1, mechanism 5)
+frame: reply 58 B after 394892 cycles (16453 us)
+frame: reply 69 B after 231150 cycles (9631 us)
+mem: disconnect #25 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 34 B after 70232 cycles (2926 us)

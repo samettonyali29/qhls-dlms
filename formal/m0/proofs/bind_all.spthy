@@ -1,0 +1,932 @@
+theory DLMS_M0_HLS_GMAC_BindAll
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: aenc/4, fst/1, gmac/3, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  */
+
+restriction once:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction h3_stoc_neq_ctos:
+  "∀ s c #i. (C_Chal( s, c ) @ #i) ⇒ (¬(s = c))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ s c #i. (C_Chal( s, c ) @ #i) ⇒ (¬(s = c))"
+  */
+
+restriction client_checks_title:
+  "∀ ks STs #i.
+    (C_Peer( ks, STs ) @ #i) ⇒ (∃ S #j. MeterUp( S, STs, ks ) @ #j)"
+
+  /*
+  expanded formula:
+  "∀ ks STs #i.
+    (C_Peer( ks, STs ) @ #i) ⇒ (∃ S #j. MeterUp( S, STs, ks ) @ #j)"
+  */
+
+restriction unique_titles:
+  "∀ a b t #i #j. ((Title( a, t ) @ #i) ∧ (Title( b, t ) @ #j)) ⇒ (a = b)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ a b t #i #j. ((Title( a, t ) @ #i) ∧ (Title( b, t ) @ #j)) ⇒ (a = b)"
+  */
+
+rule (modulo E) Setup_KeySet:
+   [ Fr( ~ek ), Fr( ~ak ) ]
+  --[ KeySetUp( $ks ), KeyVals( $ks, ~ek, ~ak ), Once( <'ks', $ks> ) ]->
+   [ !KeySet( $ks, ~ek, ~ak ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup_Meter:
+   [ !KeySet( $ks, ek, ak ) ]
+  --[ MeterUp( $S, $STs, $ks ), Once( <'dev', $S> ), Title( $S, $STs ) ]->
+   [ !Meter( $S, $STs, $ks ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup_Client:
+   [ !KeySet( $ks, ek, ak ) ]
+  --[ ClientUp( $C, $STc, $ks ), Once( <'dev', $C> ), Title( $C, $STc ) ]->
+   [ !Client( $C, $STc, $ks ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_KeySet:
+   [ !KeySet( $ks, ek, ak ) ] --[ RevealKS( $ks ) ]-> [ Out( <ek, ak> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_EK:
+   [ !KeySet( $ks, ek, ak ) ]
+  --[ RevealEK( $ks ), RevealKS( $ks ) ]->
+   [ Out( ek ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_AK:
+   [ !KeySet( $ks, ek, ak ) ]
+  --[ RevealAK( $ks ), RevealKS( $ks ) ]->
+   [ Out( ak ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C1_AARQ:
+   [ !Client( $C, $STc, $ks ), Fr( ~ctos ) ]
+  --[ C_AARQ( $C, $ks, $STc, ~ctos ) ]->
+   [ Out( <'AARQ', $STc, ~ctos> ), StC1( $C, $ks, $STc, ~ctos ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S2_AARE:
+   [ !Meter( $S, $STs, $ks ), In( <'AARQ', STc, ctos> ), Fr( ~stoc ) ]
+  --[ S_AARE( $S, $ks, $STs, STc, ctos, ~stoc ), S_Caller( $STs, STc ) ]->
+   [ Out( <'AARE', $STs, ~stoc> ), StS1( $S, $ks, $STs, STc, ctos, ~stoc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C3_Action:
+   [
+   StC1( $C, $ks, $STc, ctos ), !KeySet( $ks, ek, ak ),
+   In( <'AARE', STs, stoc> ), In( icc )
+   ]
+  --[
+  C_Pass3( $C, $ks, $STc, STs, ctos, stoc ), C_Chal( stoc, ctos ),
+  C_Peer( $ks, STs )
+  ]->
+   [
+   Out( <'ACTION_REQ', 'SC10', icc, 
+         gmac(ek, <$STc, icc>, <'SC10', ak, $STc, STs, stoc, ctos>)>
+   ),
+   StC2( $C, $ks, $STc, STs, ctos, stoc )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S4_Associate:
+   [
+   StS1( $S, $ks, $STs, STc, ctos, stoc ), !KeySet( $ks, ek, ak ),
+   In( <'ACTION_REQ', 'SC10', icc, 
+        gmac(ek, <STc, icc>, <'SC10', ak, STc, $STs, stoc, ctos>)>
+   ),
+   In( ics )
+   ]
+  --[ S_Assoc( $S, $ks, $STs, STc, ctos, stoc ) ]->
+   [
+   Out( <'ACTION_RSP', 'SC10', ics, 
+         gmac(ek, <$STs, ics>, <'SC10', ak, $STs, STc, ctos, stoc>)>
+   ),
+   !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C5_Accept:
+   [
+   StC2( $C, $ks, $STc, STs, ctos, stoc ), !KeySet( $ks, ek, ak ),
+   In( <'ACTION_RSP', 'SC10', ics, 
+        gmac(ek, <STs, ics>, <'SC10', ak, STs, $STc, ctos, stoc>)>
+   )
+   ]
+  --[ C_Accept( $C, $ks, $STc, STs, ctos, stoc ) ]->
+   [ !CliAssoc( $C, $ks, $STc, STs, ctos, stoc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Get_Prot:
+   [
+   !CliAssoc( $C, $ks, $STc, STs, ctos, stoc ), !KeySet( $ks, ek, ak ),
+   Fr( ~iid ), In( ic )
+   ]
+  --[ C_Req( $C, $ks, $STc, STs, ~iid ) ]->
+   [
+   Out( <'SC30', ic, 
+         aenc(ek, <$STc, ic>, <'SC30', ak>, <'GETREQ', ~iid, 'clock'>)>
+   ),
+   StCReq( $C, $ks, $STc, STs, ~iid )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Get_Prot:
+   [
+   !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc ), !KeySet( $ks, ek, ak ),
+   In( <'SC30', ic, 
+        aenc(ek, <STc, ic>, <'SC30', ak>, <'GETREQ', iid, 'clock'>)>
+   ),
+   Fr( ~val ), In( ics )
+   ]
+  --[
+  S_Exec( $S, $ks, $STs, STc, iid, 'prot' ), S_Val( $S, $ks, iid, ~val )
+  ]->
+   [
+   Out( <'SC30', ics, 
+         aenc(ek, <$STs, ics>, <'SC30', ak>, <'GETRSP', iid, ~val>)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Rsp_Prot:
+   [
+   StCReq( $C, $ks, $STc, STs, ~iid ), !KeySet( $ks, ek, ak ),
+   In( <'SC30', ics, 
+        aenc(ek, <STs, ics>, <'SC30', ak>, <'GETRSP', ~iid, val>)>
+   )
+   ]
+  --[ C_Rsp( $C, $ks, STs, ~iid, val, 'prot' ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma keys_secret [reuse]:
+  all-traces
+  "∀ ks ek ak #i.
+    ((KeyVals( ks, ek, ak ) @ #i) ∧ (¬(∃ #r. RevealKS( ks ) @ #r))) ⇒
+    ((¬(∃ #j. !KU( ek ) @ #j)) ∧ (¬(∃ #j. !KU( ak ) @ #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ ks ek ak #i.
+  (KeyVals( ks, ek, ak ) @ #i)
+ ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥) ∧
+  (((∃ #j. (!KU( ek ) @ #j)) ∨ (∃ #j. (!KU( ak ) @ #j))))"
+*/
+simplify
+solve( (∃ #j. (!KU( ~ek ) @ #j))  ∥ (∃ #j. (!KU( ~ak ) @ #j)) )
+  case case_1
+  solve( !KU( ~ek ) @ #j )
+    case Reveal_EK
+    by contradiction /* from formulas */
+  next
+    case Reveal_KeySet
+    by contradiction /* from formulas */
+  qed
+next
+  case case_2
+  solve( !KU( ~ak ) @ #j )
+    case Reveal_AK
+    by contradiction /* from formulas */
+  next
+    case Reveal_KeySet
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma exec_association:
+  exists-trace
+  "∃ C S ks STc STs ctos stoc #i #j #k #l.
+    (((((((C_AARQ( C, ks, STc, ctos ) @ #i) ∧
+          (S_AARE( S, ks, STs, STc, ctos, stoc ) @ #j)) ∧
+         (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #k)) ∧
+        (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #l)) ∧
+       (#i < #j)) ∧
+      (#j < #k)) ∧
+     (#k < #l)) ∧
+    (¬(∃ ks2 #r. RevealKS( ks2 ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C S ks STc STs ctos stoc #i #j #k #l.
+  (C_AARQ( C, ks, STc, ctos ) @ #i) ∧
+  (S_AARE( S, ks, STs, STc, ctos, stoc ) @ #j) ∧
+  (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #k) ∧
+  (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #l)
+ ∧
+  (#i < #j) ∧
+  (#j < #k) ∧
+  (#k < #l) ∧
+  (∀ ks2 #r. (RevealKS( ks2 ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !Client( $C, $STc, $ks ) ▶₀ #i )
+  case Setup_Client
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+    case case_2
+    solve( !Meter( $S, $STs, $ks ) ▶₀ #j )
+      case Setup_Meter
+      solve( StS1( $S, $ks, $STs, $STc, ~ctos, ~stoc ) ▶₀ #k )
+        case S2_AARE
+        solve( !KeySet( $ks, ek, ak ) ▶₁ #k )
+          case Setup_KeySet
+          solve( StC2( $C, $ks, $STc, $STs, ~ctos, ~stoc ) ▶₀ #l )
+            case C3_Action
+            solve( !KeySet( $ks, ek.1, ak.1 ) ▶₁ #l )
+              case Setup_KeySet
+              solve( !KU( ~ctos ) @ #vk.4 )
+                case C1_AARQ
+                solve( !KU( ~stoc ) @ #vk.23 )
+                  case S2_AARE
+                  solve( !KU( gmac(~ek, <$STc, icc>,
+                                   <'SC10', ~ak, $STc, $STs, ~stoc, ~ctos>)
+                         ) @ #vk.14 )
+                    case C3_Action
+                    solve( !KU( gmac(~ek, <$STs, ics.1>,
+                                     <'SC10', ~ak, $STs, $STc, ~ctos, ~stoc>)
+                           ) @ #vk.21 )
+                      case S4_Associate
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma exec_protected_get:
+  exists-trace
+  "∃ C S ks STc STs iid val #i #j.
+    (((S_Exec( S, ks, STs, STc, iid, 'prot' ) @ #i) ∧
+      (C_Rsp( C, ks, STs, iid, val, 'prot' ) @ #j)) ∧
+     (#i < #j)) ∧
+    (¬(∃ ks2 #r. RevealKS( ks2 ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C S ks STc STs iid val #i #j.
+  (S_Exec( S, ks, STs, STc, iid, 'prot' ) @ #i) ∧
+  (C_Rsp( C, ks, STs, iid, val, 'prot' ) @ #j)
+ ∧
+  (#i < #j) ∧ (∀ ks2 #r. (RevealKS( ks2 ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S4_Associate
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( StCReq( $C, $ks, $STc.1, $STs, ~iid ) ▶₀ #j )
+        case C_Get_Prot
+        solve( !KeySet( $ks, ek.1, ak.1 ) ▶₁ #j )
+          case Setup_KeySet
+          solve( !KU( aenc(~ek, <STc, ic>, <'SC30', ~ak>,
+                           <'GETREQ', ~iid, 'clock'>)
+                 ) @ #vk.5 )
+            case C_Get_Prot
+            solve( !KU( aenc(~ek, <$STs, ics.1>, <'SC30', ~ak>,
+                             <'GETRSP', ~iid, val.1>)
+                   ) @ #vk.9 )
+              case S_Get_Prot
+              solve( !KU( gmac(~ek, <$STc, icc>,
+                               <'SC10', ~ak, $STc, $STs, ~stoc, ctos>)
+                     ) @ #vk.21 )
+                case C3_Action
+                solve( !KU( ~stoc ) @ #vk.51 )
+                  case S2_AARE
+                  solve( !KU( ~ctos ) @ #vk.29 )
+                    case C1_AARQ
+                    solve( !KU( gmac(~ek, <$STs, ics.3>,
+                                     <'SC10', ~ak, $STs, $STc, ~ctos.1, stoc.1>)
+                           ) @ #vk.35 )
+                      case S4_Associate
+                      solve( !KU( ~ctos.1 ) @ #vk.59 )
+                        case C1_AARQ
+                        solve( !KU( ~stoc.1 ) @ #vk.45 )
+                          case S2_AARE
+                          solve( !KU( aenc(~ek, <STc.1, ic.1>, <'SC30', ~ak>,
+                                           <'GETREQ', ~iid, 'clock'>)
+                                 ) @ #vk.49 )
+                            case C_Get_Prot
+                            solve( !KU( gmac(~ek, <$STc, icc.2>,
+                                             <'SC10', ~ak, $STc, $STs, ~stoc.2, ctos.2>)
+                                   ) @ #vk.49 )
+                              case C3_Action
+                              solve( !KU( ~stoc.2 ) @ #vk.57 )
+                                case S2_AARE
+                                solve( !KU( ~ctos.2 ) @ #vk.54 )
+                                  case C1_AARQ
+                                  solve( !KU( gmac(~ek, <$STc, icc.3>,
+                                                   <'SC10', ~ak, $STc, $STs, ~stoc.1, ~ctos.1>)
+                                         ) @ #vk.57 )
+                                    case C3_Action
+                                    SOLVED // trace found
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_client_noninj:
+  all-traces
+  "∀ C ks STc STs ctos stoc #i.
+    (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #i) ⇒
+    ((∃ S #j. (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C ks STc STs ctos stoc #i.
+  (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #i)
+ ∧
+  (∀ S #j. (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StC2( $C, $ks, $STc, STs, ctos, stoc ) ▶₀ #i )
+  case C3_Action
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KeySet( $ks, ek.1, ak.1 ) ▶₀ #j )
+        case Setup_KeySet
+        solve( !KU( gmac(~ek, <$STs, ics>,
+                         <'SC10', ~ak, $STs, $STc, ~ctos, stoc>)
+               ) @ #vk.6 )
+          case S4_Associate
+          by contradiction /* from formulas */
+        next
+          case c_gmac
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_client_injective:
+  all-traces
+  "∀ C ks STc STs ctos stoc #i.
+    (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #i) ⇒
+    (((∃ S #j. (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #j) ∧ (#j < #i)) ∧
+      (¬(∃ C2 #i2.
+          (C_Accept( C2, ks, STc, STs, ctos, stoc ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C ks STc STs ctos stoc #i.
+  (C_Accept( C, ks, STc, STs, ctos, stoc ) @ #i)
+ ∧
+  (((∀ S #j. (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ C2 #i2.
+      (C_Accept( C2, ks, STc, STs, ctos, stoc ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ S #j.
+         (S_Assoc( S, $ks, STs, $STc, ctos, stoc ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ C2 #i2.
+         (C_Accept( C2, $ks, $STc, STs, ctos, stoc ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( StC2( $C, $ks, $STc, STs, ctos, stoc ) ▶₀ #i )
+    case C3_Action
+    solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+           ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+      case case_1
+      by contradiction /* from formulas */
+    next
+      case case_2
+      solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+        case Setup_KeySet
+        solve( !KeySet( $ks, ek.1, ak.1 ) ▶₀ #j )
+          case Setup_KeySet
+          solve( !KU( gmac(~ek, <$STs, ics>,
+                           <'SC10', ~ak, $STs, $STc, ~ctos, stoc>)
+                 ) @ #vk.6 )
+            case S4_Associate
+            by contradiction /* from formulas */
+          next
+            case c_gmac
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( StC2( $C, $ks, $STc, STs, ctos, stoc ) ▶₀ #i )
+      case C3_Action
+      solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+             ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+        case case_1
+        by contradiction /* from formulas */
+      next
+        case case_2
+        solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+          case Setup_KeySet
+          solve( StC2( $C.1, $ks, $STc, $STs, ~ctos, stoc ) ▶₀ #i2 )
+            case C3_Action
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( StC2( $C, $ks, $STc, STs, ctos, stoc ) ▶₀ #i )
+      case C3_Action
+      solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+             ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+        case case_1
+        by contradiction /* from formulas */
+      next
+        case case_2
+        solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+          case Setup_KeySet
+          solve( StC2( $C.1, $ks, $STc, $STs, ~ctos, stoc ) ▶₀ #i2 )
+            case C3_Action
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_meter_noninj:
+  all-traces
+  "∀ S ks STs STc ctos stoc #i.
+    (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i) ⇒
+    ((∃ C #j. (C_Pass3( C, ks, STc, STs, ctos, stoc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S ks STs STc ctos stoc #i.
+  (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i)
+ ∧
+  (∀ C #j. (C_Pass3( C, ks, STc, STs, ctos, stoc ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S2_AARE
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KU( gmac(~ek, <STc, icc>, <'SC10', ~ak, STc, $STs, ~stoc, ctos>)
+             ) @ #vk.6 )
+        case C3_Action
+        by contradiction /* from formulas */
+      next
+        case S4_Associate
+        by contradiction /* cyclic */
+      next
+        case c_gmac
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_meter_injective:
+  all-traces
+  "∀ S ks STs STc ctos stoc #i.
+    (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i) ⇒
+    (((∃ C #j. (C_Pass3( C, ks, STc, STs, ctos, stoc ) @ #j) ∧ (#j < #i)) ∧
+      (¬(∃ S2 #i2.
+          (S_Assoc( S2, ks, STs, STc, ctos, stoc ) @ #i2) ∧ (¬(#i2 = #i))))) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S ks STs STc ctos stoc #i.
+  (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i)
+ ∧
+  (((∀ C #j. (C_Pass3( C, ks, STc, STs, ctos, stoc ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ S2 #i2.
+      (S_Assoc( S2, ks, STs, STc, ctos, stoc ) @ #i2) ∧ ¬(#i2 = #i)))) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( (∀ C #j.
+         (C_Pass3( C, $ks, STc, $STs, ctos, stoc ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ S2 #i2.
+         (S_Assoc( S2, $ks, $STs, STc, ctos, stoc ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+    case S2_AARE
+    solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+           ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+      case case_1
+      by contradiction /* from formulas */
+    next
+      case case_2
+      solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+        case Setup_KeySet
+        solve( !KU( gmac(~ek, <STc, icc>, <'SC10', ~ak, STc, $STs, ~stoc, ctos>)
+               ) @ #vk.6 )
+          case C3_Action
+          by contradiction /* from formulas */
+        next
+          case S4_Associate
+          by contradiction /* cyclic */
+        next
+          case c_gmac
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+      case S2_AARE
+      solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+             ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+        case case_1
+        by contradiction /* from formulas */
+      next
+        case case_2
+        solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+          case Setup_KeySet
+          solve( StS1( $S.1, $ks, $STs, STc, ctos, ~stoc ) ▶₀ #i2 )
+            case S2_AARE
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+      case S2_AARE
+      solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+             ((∀ #j. (!KU( ~ek.2 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.2 ) @ #j) ⇒ ⊥)) )
+        case case_1
+        by contradiction /* from formulas */
+      next
+        case case_2
+        solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+          case Setup_KeySet
+          solve( StS1( $S.1, $ks, $STs, STc, ctos, ~stoc ) ▶₀ #i2 )
+            case S2_AARE
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_meter_weak:
+  all-traces
+  "∀ S ks STs STc ctos stoc #i.
+    (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i) ⇒
+    ((∃ C ctos2 #j.
+       (C_Pass3( C, ks, STc, STs, ctos2, stoc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S ks STs STc ctos stoc #i.
+  (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i)
+ ∧
+  (∀ C ctos2 #j.
+    (C_Pass3( C, ks, STc, STs, ctos2, stoc ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S2_AARE
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KU( gmac(~ek, <STc, icc>, <'SC10', ~ak, STc, $STs, ~stoc, ctos>)
+             ) @ #vk.6 )
+        case C3_Action
+        by contradiction /* from formulas */
+      next
+        case S4_Associate
+        by contradiction /* cyclic */
+      next
+        case c_gmac
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma request_authenticity:
+  all-traces
+  "∀ S ks STs STc iid mode #i.
+    (S_Exec( S, ks, STs, STc, iid, mode ) @ #i) ⇒
+    ((∃ C STs2 #j. (C_Req( C, ks, STc, STs2, iid ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S ks STs STc iid mode #i.
+  (S_Exec( S, ks, STs, STc, iid, mode ) @ #i)
+ ∧
+  (∀ C STs2 #j. (C_Req( C, ks, STc, STs2, iid ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S4_Associate
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KU( aenc(~ek, <STc, ic>, <'SC30', ~ak>, <'GETREQ', iid, 'clock'>)
+             ) @ #vk.4 )
+        case C_Get_Prot
+        by contradiction /* from formulas */
+      next
+        case c_aenc
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma response_binding:
+  all-traces
+  "∀ C ks STs iid val mode #i.
+    (C_Rsp( C, ks, STs, iid, val, mode ) @ #i) ⇒
+    ((∃ S #j. (S_Val( S, ks, iid, val ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. RevealKS( ks ) @ #r))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C ks STs iid val mode #i.
+  (C_Rsp( C, ks, STs, iid, val, mode ) @ #i)
+ ∧
+  (∀ S #j. (S_Val( S, ks, iid, val ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StCReq( $C, $ks, $STc, STs, ~iid ) ▶₀ #i )
+  case C_Get_Prot
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KeySet( $ks, ek.1, ak.1 ) ▶₀ #j )
+        case Setup_KeySet
+        solve( !KU( aenc(~ek, <$STs, ics>, <'SC30', ~ak>, <'GETRSP', ~iid, val>)
+               ) @ #vk.4 )
+          case S_Get_Prot
+          by contradiction /* from formulas */
+        next
+          case c_aenc
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma value_secrecy:
+  all-traces
+  "∀ S ks iid val #i.
+    ((S_Val( S, ks, iid, val ) @ #i) ∧ (¬(∃ #r. RevealKS( ks ) @ #r))) ⇒
+    (¬(∃ #k. !KU( val ) @ #k))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S ks iid val #i.
+  (S_Val( S, ks, iid, val ) @ #i)
+ ∧
+  (∀ #r. (RevealKS( ks ) @ #r) ⇒ ⊥) ∧ (∃ #k. (!KU( val ) @ #k))"
+*/
+simplify
+solve( !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S4_Associate
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      by solve( !KU( ~val ) @ #k )
+    qed
+  qed
+qed
+
+lemma attack_reflection:
+  exists-trace
+  "∃ C ks STc STs c #i.
+    ((C_Accept( C, ks, STc, STs, c, c ) @ #i) ∧
+     (¬(∃ ks2 #r. RevealKS( ks2 ) @ #r))) ∧
+    (¬(∃ S ks3 STs3 STc3 a b #j. S_Assoc( S, ks3, STs3, STc3, a, b ) @ #j))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C ks STc STs c #i.
+  (C_Accept( C, ks, STc, STs, c, c ) @ #i)
+ ∧
+  (∀ ks2 #r. (RevealKS( ks2 ) @ #r) ⇒ ⊥) ∧
+  (∀ S ks3 STs3 STc3 a b #j.
+    (S_Assoc( S, ks3, STs3, STc3, a, b ) @ #j) ⇒ ⊥)"
+*/
+simplify
+solve( StC2( $C, $ks, $STc, STs, c, c ) ▶₀ #i )
+  case C3_Action
+  by contradiction /* from formulas */
+qed
+
+lemma attack_parallel_session:
+  exists-trace
+  "∃ S ks STs STc ctos stoc #i.
+    ((S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i) ∧
+     (¬(∃ C STs2 stoc2 #j. C_Pass3( C, ks, STc, STs2, ctos, stoc2 ) @ #j))) ∧
+    (¬(∃ ks2 #r. RevealKS( ks2 ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S ks STs STc ctos stoc #i.
+  (S_Assoc( S, ks, STs, STc, ctos, stoc ) @ #i)
+ ∧
+  (∀ C STs2 stoc2 #j.
+    (C_Pass3( C, ks, STc, STs2, ctos, stoc2 ) @ #j) ⇒ ⊥) ∧
+  (∀ ks2 #r. (RevealKS( ks2 ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StS1( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S2_AARE
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KU( gmac(~ek, <STc, icc>, <'SC10', ~ak, STc, $STs, ~stoc, ctos>)
+             ) @ #vk.6 )
+        case C3_Action
+        by contradiction /* from formulas */
+      next
+        case S4_Associate
+        by contradiction /* cyclic */
+      next
+        case c_gmac
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma attack_unauthenticated_request:
+  exists-trace
+  "∃ S ks STs STc iid mode #i.
+    ((S_Exec( S, ks, STs, STc, iid, mode ) @ #i) ∧
+     (¬(∃ C STs2 #j. C_Req( C, ks, STc, STs2, iid ) @ #j))) ∧
+    (¬(∃ ks2 #r. RevealKS( ks2 ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S ks STs STc iid mode #i.
+  (S_Exec( S, ks, STs, STc, iid, mode ) @ #i)
+ ∧
+  (∀ C STs2 #j. (C_Req( C, ks, STc, STs2, iid ) @ #j) ⇒ ⊥) ∧
+  (∀ ks2 #r. (RevealKS( ks2 ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !SrvAssoc( $S, $ks, $STs, STc, ctos, stoc ) ▶₀ #i )
+  case S4_Associate
+  solve( (∃ #r. (RevealKS( $ks ) @ #r))  ∥
+         ((∀ #j. (!KU( ~ek.1 ) @ #j) ⇒ ⊥) ∧ (∀ #j. (!KU( ~ak.1 ) @ #j) ⇒ ⊥)) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    solve( !KeySet( $ks, ek, ak ) ▶₁ #i )
+      case Setup_KeySet
+      solve( !KU( aenc(~ek, <STc, ic>, <'SC30', ~ak>, <'GETREQ', iid, 'clock'>)
+             ) @ #vk.4 )
+        case C_Get_Prot
+        by contradiction /* from formulas */
+      next
+        case c_aenc
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+/*
+WARNING: the following wellformedness checks failed!
+
+Message Derivation Checks
+=========================
+
+  The variables of the following rule(s) are not derivable from their premises, you may be performing unintended pattern matching.
+
+Rule S_Get_Prot: 
+Failed to derive Variable(s): iid
+
+Rule C_Rsp_Prot: 
+Failed to derive Variable(s): val
+*/
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

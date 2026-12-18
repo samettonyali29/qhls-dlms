@@ -18,6 +18,7 @@ Reference code for `spec/QHLS_spec_v0.md` (v0.2).
 | `java/src/qhls/Hdlc.java`, `HdlcRun.java` | HDLC client (window 1): SNRM with the information-field proposal, segmentation, RR polling, DISC; a response deadline per frame (own wire time + longest reply + slack), frames with a bad HCS/FCS dropped, up to 3 resends. The E5 run driver adds association restarts and the HLS-GMAC design `G`, and records time to accept and to the first protected GET, frames, bytes, retransmissions. |
 | `java/src/qhls/Gmac.java` | Classical baseline head-end: HLS-GMAC (mechanism 5, suite 0) with glo-ciphered initiate, reply_to_HLS_authentication and GET; the meter's f(CtoS) is verified. |
 | `tools/hdlc_line.py` | HDLC line between head-end and meter: `direct`, `paced` (virtual serial line at a given baud, with frame errors: `--fer`, `--ber`, or `--hit C:k,S:k`; a hit frame keeps its wire time and fails the FCS check) or `uart` (Pico UART → STM32 relay → RTT). Logs every frame. |
+| `tools/e5_*.py` | **E5** is the serial-line experiment: a full Q-HLS association, and then the first protected GET, carried over a 9,600 or 19,200 Bd HDLC link — on a paced virtual line with a PC meter, and on a real line with the STM32 meter. The tools below run it, inject frame loss or bit errors, and reduce the captures. |
 | `tools/e5_sweep.py`, `tools/e5_report.py` | E5 sweep in parallel lanes (each with Gurux meters at 128/256/512 B) and its report: times, success within 5 s / 30 s with Clopper–Pearson intervals, retransmissions, peak buffer, window-7 model. |
 | `tools/e5_analyze.py` | Matches frames to the relay's UART bursts and splits each association into wire time, head-end turnaround and meter turnaround, timed at the meter's UART. |
 | `c/src/qhls_drbg.c`, `c/test/test_drbg.c`, `c/test/drbg_kat.c`, `tools/drbg_vectors.py` | The meter DRBG: CTR_DRBG AES-256 with the derivation function (SP 800-90A), no heap, over `qc_aes256_*`. Tested against the 720 NIST CAVP vectors extracted from OpenSSL 3.5.10's `evprand.txt` into `spec/vectors/ctr_drbg_aes256_df.txt` (x86: `make test`; STM32: `fw/qhls_m4`). |
@@ -25,11 +26,12 @@ Reference code for `spec/QHLS_spec_v0.md` (v0.2).
 | `tools/e5_board.py`, `tools/e5_board_report.py` | E5 sweep against the board meter (per MHz:baud:info: build, flash, run every design, split times at the meter UART) and its report. `--dk seed|ram|flash|flashcheck` selects the key-storage build. `--nomalloc` builds Gurux without malloc (spec §14). `hdlc_line.py board` is the line tool for this setup; it also injects frame errors (`--fer/--ber/--hit`). |
 | `tools/e5_energy.py` | Energy estimate per association from the board runs: datasheet currents (DS8626 Rev 12, cited per table) × times from the UART burst records; scenarios polling / sleep between bytes / compute increment. |
 | `tools/e5_board_loss.py`, `tools/e5_loss_compare.py` | Frame-loss sweep on the real line with the board meter (the paced sweep's cells, seeds and head-end options; resumable) and the paired comparison with the paced sweep. |
-| `fw/qhls_m4/` | STM32F407 build of the meter module: Cortex-M4 crypto backend (pqm4 ML-KEM, P256-Cortex-M4, pqm4 AES + BearSSL GHASH), on-target replay of all vectors, cycles/stack/footprint (spec §13.4). The replay also runs in the three expanded key-storage forms; `dk_report.py` summarises them (`results/keystore.md`, spec §13.8). |
+| `fw/qhls_m4/` | STM32F407 build of the meter module: Cortex-M4 crypto backend (pqm4 ML-KEM, P256-Cortex-M4, pqm4 AES + BearSSL GHASH), on-target replay of all vectors, cycles/stack/footprint (spec §13.4). The replay also runs in the three expanded key-storage forms; `dk_report.py` summarises them (`results/reports/key_storage.md`, spec §13.8). |
 | `c/test/dk_export.c` | Writes the meter's static ML-KEM keys from a TEST key file in expanded form (`dk512.bin`, `dk768.bin`) for the flash key-storage variant, and checks that the seed, RAM-cache and expanded parses agree (spec §4.3, §13.8). |
 | `fw/uart_rtt_relay/` | STM32F407 firmware: USART2 ↔ RTT channel 0 byte relay, UART burst timestamps (cycle counter) on RTT channel 1. |
 | `tools/vec2flat.py` | Flattens the JSON vectors for the C test. |
 | `tools/provision_test_keys.py` | Random **test** keys for the interop run. |
+| `tools/CheckHlsGmac.java` | Standalone check of the HLS-GMAC pass-3/pass-4 values against a capture, independent of both Gurux stacks (`java impl/tools/CheckHlsGmac.java`). Evidence for rule H5 in `spec/rule_sources.md`. |
 | `tools/check_vectors.py` | Independent check of the vector files without the Java code: ML-KEM with the OpenSSL 3.5.10 CLI, P-256 in plain Python, SHA-256/HMAC/HKDF from the Python standard library. |
 
 ```sh
@@ -38,9 +40,9 @@ python3 -I impl/tools/check_vectors.py "$PWD/_install/openssl-3.5.10" spec/vecto
 make -C impl/c test                        # C meter against all vectors
 impl/c/build/test_vectors impl/c/build/vectors.txt --fuzz 2000   # build with -fsanitize=address,undefined for the fuzz run
 # live interop (test keys):
-python3 -I impl/tools/provision_test_keys.py _work/interop/test_keys.txt
-impl/c/build/meter_server _work/interop/test_keys.txt 4063 40 &
-java -cp impl/java/out qhls.Interop _work/interop/test_keys.txt 4063 5
+python3 -I impl/tools/provision_test_keys.py work/test_keys.txt
+impl/c/build/meter_server work/test_keys.txt 4063 40 &
+java -cp impl/java/out qhls.Interop work/test_keys.txt 4063 5
 ```
 
 **Results, 16 Dec 2026.**
@@ -56,11 +58,12 @@ java -cp impl/java/out qhls.Interop _work/interop/test_keys.txt 4063 5
 - Not yet implemented: release (RLRQ/RLRE), Mode K, comparison designs (Appendix A), HDLC framing, the Gurux hooks (spec §14), the STM32 crypto backend.
 - The C meter supports one client record and one pending exchange per instance; the test server serves one connection at a time.
 
-**Gurux C integration (16 Dec 2026).** Build and run (from `_work/gurux-c-base`, patches applied):
+**Gurux C integration (16 Dec 2026).** Build and run from your GuruxDLMS.c checkout (`impl/gurux/c/` patches applied; see `impl/gurux/LICENSE-NOTE.md`):
 ```sh
+cp <archive>/impl/gurux/c/qhls_glue.c <archive>/impl/gurux/c/qhls_glue.h GuruxDLMSSimpleServerExample/src/
 make -C development OBJDIR=obj_qhls BINDIR=lib_qhls CFLAGS='-g -std=c90 -pedantic-errors -Wall -Wextra -fPIC -DDLMS_SECURE_RANDOM_GENERATOR -DDLMS_QHLS'
-make -C GuruxDLMSSimpleServerExample -f makefile.qhls
-python3 -I impl/tools/provision_test_keys.py _work/interop/gurux_keys.txt 48     # client SAP 0x30
+make -C GuruxDLMSSimpleServerExample -f <archive>/impl/gurux/c/makefile.qhls OSSL=/path/to/openssl-3.5
+python3 -I impl/tools/provision_test_keys.py work/gurux_keys.txt 48     # client SAP 0x30
 GuruxDLMSSimpleServerExample/bin/gurux.dlms.simple.server.qhls.bin -w -p 4064 -K <keys> &
 java -cp impl/java/out qhls.Interop <keys> 4064 5
 java -cp impl/java/out qhls.HostChecks <keys> 4064
@@ -83,9 +86,11 @@ python3 -I impl/tools/e5_analyze.py frames.csv bursts.csv 9600
 ```
 Results: 8/8 at 9600 Bd and 8/8 at 19,200 Bd; numbers in spec §13.2.
 
-**E5 sweep on the paced line.** Needs the meter built with `makefile.qhls` (`-DDLMS_HDLC_ARQ`), `_work/interop/gmac_keys.txt` (`BK:AK:ST_C` for the HLS-GMAC client, from the meter's start-up print), and about 70 min on 3 lanes:
+**E5 sweep on the paced line.** Needs the meter built with `makefile.qhls` (`-DDLMS_HDLC_ARQ`), a GMAC key file (`BK:AK:ST_C` for the HLS-GMAC client, from the meter's start-up print), and about 70 min on 3 lanes:
 ```sh
-python3 -I impl/tools/e5_sweep.py _work/e5/sweep1 --lanes 3 --reps 30 --reps0 5      # FER grid
-python3 -I impl/tools/e5_sweep.py _work/e5/sweep2_ber --lanes 3 --reps 30 --ber 4.6e-5  # fixed BER
-python3 -I impl/tools/e5_report.py _work/e5/sweep1                                    # -> report.md
+export QHLS_KEYS=work/gurux_keys.txt QHLS_GMAC=work/gmac_keys.txt
+export QHLS_GURUX_SERVER=/path/to/GuruxDLMS.c/GuruxDLMSSimpleServerExample
+python3 -I impl/tools/e5_sweep.py work/e5/sweep1 --lanes 3 --reps 30 --reps0 5      # FER grid
+python3 -I impl/tools/e5_sweep.py work/e5/sweep2_ber --lanes 3 --reps 30 --ber 4.6e-5  # fixed BER
+python3 -I impl/tools/e5_report.py work/e5/sweep1                                    # -> report.md
 ```

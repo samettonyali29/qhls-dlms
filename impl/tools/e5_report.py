@@ -5,7 +5,7 @@ the time to accept and to the first protected GET response, success within 5 s /
 a failed association counts as a miss) with Clopper-Pearson 95 % intervals, retransmissions, association
 attempts; per design the peak reassembly buffer (loss-free frame logs); and a window-7 model calibrated on
 the measured window-1 turnaround (labelled as a model: the Gurux C meter sends one frame per poll).
-The real-UART turnaround per direction change (e5_analyze.py on _work/e5/uart*): 18.7 ms at 9600 Bd and
+The real-UART turnaround per direction change (e5_analyze.py on the UART captures): 18.7 ms at 9600 Bd and
 13.7 ms at 19,200 Bd (Standard (a): head-end + meter turnaround / direction changes).
 usage: python3 -I e5_report.py SWEEPDIR [LINE_LABEL]   (label default "paced line")"""
 import csv, math, os, statistics, sys

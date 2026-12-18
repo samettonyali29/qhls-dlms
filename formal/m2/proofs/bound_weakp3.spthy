@@ -1,0 +1,645 @@
+theory DLMS_M2_NEGO
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, hmac/2, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+macros: TRANS( STc, STs, Nc, Ns, L, sel ) =  <STc, STs, Nc, Ns, L, sel>
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  */
+
+restriction once:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  */
+
+restriction policy_consistent:
+  "∀ S p #i #j. ((PolAllow( S, p ) @ #i) ∧ (PolDeny( S, p ) @ #j)) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ S p #i #j. ((PolAllow( S, p ) @ #i) ∧ (PolDeny( S, p ) @ #j)) ⇒ (⊥)"
+  */
+
+rule (modulo E) Setup_Pair:
+   [ Fr( ~psk ) ]
+  --[ PairUp( $C, $S, $STc, $STs ), Once( <'pair', $C, $S> ) ]->
+   [ !Pair( $C, $S, $STc, $STs, ~psk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Policy_Allow:
+   [ ]
+  --[ PolAllow( $S, $p ), Once( <'pol', $S, $p> ) ]->
+   [ !Allowed( $S, $p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Policy_Deny:
+   [ ]
+  --[ PolDeny( $S, $p ), Once( <'pol', $S, $p> ) ]->
+   [ !Denied( $S, $p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Weak_Session_C:
+   [ !CliAssoc( $C, $STc, STs, L, sel, k ) ]
+  --[ Eq( sel, 'p3' ), RevWeak( 'p3' ) ]->
+   [ Out( k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Weak_Session_S:
+   [ !SrvAssoc( $S, $STs, STc, L, sel, k ) ]
+  --[ Eq( sel, 'p3' ), RevWeak( 'p3' ) ]->
+   [ Out( k ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C1_AARQ:
+   [ !Pair( $C, $S, $STc, $STs, psk ), Fr( ~Nc ) ]
+  --[ C_Offer( $C, $STc, $STs, <$l1, $l2, $l3>, ~Nc ) ]->
+   [
+   Out( <'AARQ', $STc, ~Nc, $l1, $l2, $l3> ),
+   StC1( $C, $S, $STc, $STs, psk, <$l1, $l2, $l3>, ~Nc )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S2_Sel1:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Allowed( $S, l1 ),
+   In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+   ]
+  --[
+  S_Nego( $S, $STs, STc, <l1, l2, l3>, l1 ),
+  Pos( $S, <l1, l2, l3>, l1, 'first' )
+  ]->
+   [
+   Out( <'AARE', $STs, ~Ns, l1, 
+         hmac(h(<psk, TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1), 'sfin'>),
+              TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1))
+        >
+   ),
+   StS1( $S, $STs, STc, psk, <l1, l2, l3>, l1,
+         TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1)
+   )
+   ]
+
+  /*
+  rule (modulo AC) S2_Sel1:
+     [
+     !Pair( $C, $S, STc, $STs, psk ), !Allowed( $S, l1 ),
+     In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+     ]
+    --[
+    S_Nego( $S, $STs, STc, <l1, l2, l3>, l1 ),
+    Pos( $S, <l1, l2, l3>, l1, 'first' )
+    ]->
+     [
+     Out( <'AARE', $STs, ~Ns, l1, 
+           hmac(h(<psk, <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1>, 'sfin'>),
+                <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1>)
+          >
+     ),
+     StS1( $S, $STs, STc, psk, <l1, l2, l3>, l1,
+           <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l1>
+     )
+     ]
+  */
+
+rule (modulo E) S2_Sel2:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Allowed( $S, l2 ),
+   In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+   ]
+  --[
+  S_Nego( $S, $STs, STc, <l1, l2, l3>, l2 ),
+  Pos( $S, <l1, l2, l3>, l2, 'second' )
+  ]->
+   [
+   Out( <'AARE', $STs, ~Ns, l2, 
+         hmac(h(<psk, TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2), 'sfin'>),
+              TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2))
+        >
+   ),
+   StS1( $S, $STs, STc, psk, <l1, l2, l3>, l2,
+         TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2)
+   )
+   ]
+
+  /*
+  rule (modulo AC) S2_Sel2:
+     [
+     !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Allowed( $S, l2 ),
+     In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+     ]
+    --[
+    S_Nego( $S, $STs, STc, <l1, l2, l3>, l2 ),
+    Pos( $S, <l1, l2, l3>, l2, 'second' )
+    ]->
+     [
+     Out( <'AARE', $STs, ~Ns, l2, 
+           hmac(h(<psk, <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2>, 'sfin'>),
+                <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2>)
+          >
+     ),
+     StS1( $S, $STs, STc, psk, <l1, l2, l3>, l2,
+           <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l2>
+     )
+     ]
+  */
+
+rule (modulo E) S2_Sel3:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Denied( $S, l2 ),
+   !Allowed( $S, l3 ), In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+   ]
+  --[
+  S_Nego( $S, $STs, STc, <l1, l2, l3>, l3 ),
+  Pos( $S, <l1, l2, l3>, l3, 'third' )
+  ]->
+   [
+   Out( <'AARE', $STs, ~Ns, l3, 
+         hmac(h(<psk, TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3), 'sfin'>),
+              TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3))
+        >
+   ),
+   StS1( $S, $STs, STc, psk, <l1, l2, l3>, l3,
+         TRANS(STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3)
+   )
+   ]
+
+  /*
+  rule (modulo AC) S2_Sel3:
+     [
+     !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Denied( $S, l2 ),
+     !Allowed( $S, l3 ), In( <'AARQ', STc, Nc, l1, l2, l3> ), Fr( ~Ns )
+     ]
+    --[
+    S_Nego( $S, $STs, STc, <l1, l2, l3>, l3 ),
+    Pos( $S, <l1, l2, l3>, l3, 'third' )
+    ]->
+     [
+     Out( <'AARE', $STs, ~Ns, l3, 
+           hmac(h(<psk, <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3>, 'sfin'>),
+                <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3>)
+          >
+     ),
+     StS1( $S, $STs, STc, psk, <l1, l2, l3>, l3,
+           <STc, $STs, Nc, ~Ns, <l1, l2, l3>, l3>
+     )
+     ]
+  */
+
+rule (modulo E) S2_Reject:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Denied( $S, l2 ),
+   !Denied( $S, l3 ), In( <'AARQ', STc, Nc, l1, l2, l3> )
+   ]
+  --[ S_Reject( $S, $STs, STc, <l1, l2, l3> ) ]->
+   [ Out( <'AARE-reject', $STs, 'diag11'> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C3_Accept:
+   [
+   StC1( $C, $S, $STc, STs, psk, L, Nc ), In( <'AARE', STs, Ns, sel, MACS> )
+   ]
+  --[
+  Eq( MACS,
+      hmac(h(<psk, TRANS($STc, STs, Nc, Ns, L, sel), 'sfin'>),
+           TRANS($STc, STs, Nc, Ns, L, sel))
+  ),
+  C_Accept( $C, $STc, STs, L, sel ),
+  C_Key( $C, $STc, STs, L, sel,
+         h(<psk, TRANS($STc, STs, Nc, Ns, L, sel), 'ded'>)
+  )
+  ]->
+   [
+   Out( <'ACTION', 
+         hmac(h(<psk, TRANS($STc, STs, Nc, Ns, L, sel), 'cfin'>),
+              TRANS($STc, STs, Nc, Ns, L, sel))
+        >
+   ),
+   !CliAssoc( $C, $STc, STs, L, sel,
+              h(<psk, TRANS($STc, STs, Nc, Ns, L, sel), 'ded'>)
+   )
+   ]
+
+  /*
+  rule (modulo AC) C3_Accept:
+     [
+     StC1( $C, $S, $STc, STs, psk, L, Nc ), In( <'AARE', STs, Ns, sel, MACS> )
+     ]
+    --[
+    Eq( MACS,
+        hmac(h(<psk, <$STc, STs, Nc, Ns, L, sel>, 'sfin'>),
+             <$STc, STs, Nc, Ns, L, sel>)
+    ),
+    C_Accept( $C, $STc, STs, L, sel ),
+    C_Key( $C, $STc, STs, L, sel,
+           h(<psk, <$STc, STs, Nc, Ns, L, sel>, 'ded'>)
+    )
+    ]->
+     [
+     Out( <'ACTION', 
+           hmac(h(<psk, <$STc, STs, Nc, Ns, L, sel>, 'cfin'>),
+                <$STc, STs, Nc, Ns, L, sel>)
+          >
+     ),
+     !CliAssoc( $C, $STc, STs, L, sel,
+                h(<psk, <$STc, STs, Nc, Ns, L, sel>, 'ded'>)
+     )
+     ]
+  */
+
+rule (modulo E) S4_Accept:
+   [ StS1( $S, $STs, STc, psk, L, sel, TH ), In( <'ACTION', MACC> ) ]
+  --[
+  Eq( MACC, hmac(h(<psk, TH, 'cfin'>), TH) ),
+  S_Accept( $S, $STs, STc, L, sel ),
+  S_Key( $S, $STs, STc, L, sel, h(<psk, TH, 'ded'>) )
+  ]->
+   [ !SrvAssoc( $S, $STs, STc, L, sel, h(<psk, TH, 'ded'>) ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma exec_nego:
+  exists-trace
+  "∃ C S STc STs L sel #i #j.
+    ((C_Accept( C, STc, STs, L, sel ) @ #i) ∧
+     (S_Accept( S, STs, STc, L, sel ) @ #j)) ∧
+    (¬(∃ p #r. RevWeak( p ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C S STc STs L sel #i #j.
+  (C_Accept( C, STc, STs, L, sel ) @ #i) ∧
+  (S_Accept( S, STs, STc, L, sel ) @ #j)
+ ∧
+  ∀ p #r. (RevWeak( p ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( StC1( $C, $S, $STc, $STs, psk, L, Nc ) ▶₀ #i )
+  case C1_AARQ
+  solve( StS1( $S.1, $STs, $STc, psk.1, <$l1, $l2, $l3>, sel, TH ) ▶₀ #j )
+    case S2_Sel1
+    solve( !KU( hmac(h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, $l1>, 
+                        'sfin'>),
+                     <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, $l1>)
+           ) @ #vk.9 )
+      case S2_Sel1
+      solve( !KU( hmac(h(<~psk.1, 
+                          <$STc, $STs, Nc.1, ~Ns.1, <$l1, $l2, $l3>, $l1>, 'cfin'>),
+                       <$STc, $STs, Nc.1, ~Ns.1, <$l1, $l2, $l3>, $l1>)
+             ) @ #vk.14 )
+        case C3_Accept
+        solve( !KU( ~Nc ) @ #vk.28 )
+          case C1_AARQ
+          solve( !KU( ~Ns ) @ #vk.12 )
+            case S2_Sel1
+            solve( !KU( ~Ns.1 ) @ #vk.30 )
+              case S2_Sel1
+              solve( !KU( ~Nc.1 ) @ #vk.27 )
+                case C1_AARQ
+                solve( !KU( hmac(h(<~psk.1, 
+                                    <$STc, $STs, ~Nc.1, ~Ns.1, <$l1, $l2, $l3>, $l1>, 'sfin'>),
+                                 <$STc, $STs, ~Nc.1, ~Ns.1, <$l1, $l2, $l3>, $l1>)
+                       ) @ #vk.31 )
+                  case S2_Sel1
+                  SOLVED // trace found
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma exec_third_choice:
+  exists-trace "∃ S L sel #i. Pos( S, L, sel, 'third' ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ S L sel #i. (Pos( S, L, sel, 'third' ) @ #i)"
+*/
+simplify
+solve( Pos( S, L, sel, 'third' ) @ #i )
+  case S2_Sel3
+  solve( !Pair( $C, $S, STc, $STs, psk ) ▶₀ #i )
+    case Setup_Pair
+    solve( !Denied( $S, l1 ) ▶₁ #i )
+      case Policy_Deny
+      solve( !Denied( $S, l2 ) ▶₂ #i )
+        case Policy_Deny
+        solve( !Allowed( $S, sel ) ▶₃ #i )
+          case Policy_Allow
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma g5_no_downgrade:
+  all-traces
+  "∀ C STc STs L sel #i.
+    ((C_Accept( C, STc, STs, L, sel ) @ #i) ∧
+     (¬(∃ p #r. RevWeak( p ) @ #r))) ⇒
+    (∃ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs L sel #i.
+  (C_Accept( C, STc, STs, L, sel ) @ #i)
+ ∧
+  (∀ p #r. (RevWeak( p ) @ #r) ⇒ ⊥) ∧
+  (∀ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( StC1( $C, $S, $STc, STs, psk, L, Nc ) ▶₀ #i )
+  case C1_AARQ
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 
+                      'sfin'>),
+                   <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>)
+         ) @ #vk.8 )
+    case S2_Sel1
+    by contradiction /* from formulas */
+  next
+    case S2_Sel2
+    by contradiction /* from formulas */
+  next
+    case S2_Sel3
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 'sfin'
+                  >)
+           ) @ #vk.12 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+qed
+
+lemma g5_first_match:
+  all-traces
+  "∀ C STc STs l1 l2 l3 sel #i.
+    ((C_Accept( C, STc, STs, <l1, l2, l3>, sel ) @ #i) ∧
+     (¬(∃ p #r. RevWeak( p ) @ #r))) ⇒
+    ((sel = l1) ∨ (∃ S #j. PolDeny( S, l1 ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs l1 l2 l3 sel #i.
+  (C_Accept( C, STc, STs, <l1, l2, l3>, sel ) @ #i)
+ ∧
+  (∀ p #r. (RevWeak( p ) @ #r) ⇒ ⊥) ∧
+  (¬(sel = l1)) ∧
+  (∀ S #j. (PolDeny( S, l1 ) @ #j) ⇒ ⊥)"
+*/
+simplify
+solve( StC1( $C, $S, $STc, STs, psk, <l1, l2, l3>, Nc ) ▶₀ #i )
+  case C1_AARQ
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 
+                      'sfin'>),
+                   <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>)
+         ) @ #vk.8 )
+    case S2_Sel1
+    by contradiction /* from formulas */
+  next
+    case S2_Sel2
+    by contradiction /* from formulas */
+  next
+    case S2_Sel3
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 'sfin'
+                  >)
+           ) @ #vk.12 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+qed
+
+lemma nego_agreement:
+  all-traces
+  "∀ S STs STc L sel #i.
+    ((S_Accept( S, STs, STc, L, sel ) @ #i) ∧
+     (¬(∃ p #r. RevWeak( p ) @ #r))) ⇒
+    (∃ C #j. (C_Accept( C, STc, STs, L, sel ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc L sel #i.
+  (S_Accept( S, STs, STc, L, sel ) @ #i)
+ ∧
+  (∀ p #r. (RevWeak( p ) @ #r) ⇒ ⊥) ∧
+  (∀ C #j. (C_Accept( C, STc, STs, L, sel ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( StS1( $S, $STs, STc, psk, L, sel, TH ) ▶₀ #i )
+  case S2_Sel1
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, l2, l3>, $p>, 'cfin'
+                     >),
+                   <$STc, $STs, Nc, ~Ns, <$p, l2, l3>, $p>)
+         ) @ #vk.2 )
+    case C3_Accept
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, l2, l3>, $p>, 'cfin'>)
+           ) @ #vk.17 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+next
+  case S2_Sel2
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, $p.1, l3>, $p.1>, 
+                      'cfin'>),
+                   <$STc, $STs, Nc, ~Ns, <$p, $p.1, l3>, $p.1>)
+         ) @ #vk.2 )
+    case C3_Accept
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, $p.1, l3>, $p.1>, 'cfin'
+                  >)
+           ) @ #vk.17 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+next
+  case S2_Sel3
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, $p.1, $p.2>, $p.2>, 
+                      'cfin'>),
+                   <$STc, $STs, Nc, ~Ns, <$p, $p.1, $p.2>, $p.2>)
+         ) @ #vk.2 )
+    case C3_Accept
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, Nc, ~Ns, <$p, $p.1, $p.2>, $p.2>, 
+                   'cfin'>)
+           ) @ #vk.17 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+qed
+
+lemma key_secrecy:
+  all-traces
+  "∀ C STc STs L sel k #i.
+    ((C_Key( C, STc, STs, L, sel, k ) @ #i) ∧
+     (¬(∃ p #r. RevWeak( p ) @ #r))) ⇒
+    (¬(∃ #j. K( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs L sel k #i.
+  (C_Key( C, STc, STs, L, sel, k ) @ #i)
+ ∧
+  (∀ p #r. (RevWeak( p ) @ #r) ⇒ ⊥) ∧ (∃ #j. (K( k ) @ #j))"
+*/
+simplify
+solve( StC1( $C, $S, $STc, STs, psk, L, Nc ) ▶₀ #i )
+  case C1_AARQ
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 
+                      'sfin'>),
+                   <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>)
+         ) @ #vk.8 )
+    case S2_Sel1
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, ~Ns, <$l1, $l2, $l3>, $l1>, 'ded'
+                  >)
+           ) @ #vk.10 )
+      case Reveal_Weak_Session_C
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S
+      by contradiction /* from formulas */
+    next
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.26 )
+    qed
+  next
+    case S2_Sel2
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, ~Ns, <$l1, $l2, $l3>, $l2>, 'ded'
+                  >)
+           ) @ #vk.10 )
+      case Reveal_Weak_Session_C
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S
+      by contradiction /* from formulas */
+    next
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.26 )
+    qed
+  next
+    case S2_Sel3
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, ~Ns, <$l1, $l2, $l3>, $l3>, 'ded'
+                  >)
+           ) @ #vk.10 )
+      case Reveal_Weak_Session_C
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S
+      by contradiction /* from formulas */
+    next
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.26 )
+    qed
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, Ns, <$l1, $l2, $l3>, sel>, 'ded'>)
+           ) @ #vk.12 )
+      case Reveal_Weak_Session_C
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S_case_1
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S_case_2
+      by contradiction /* from formulas */
+    next
+      case Reveal_Weak_Session_S_case_3
+      by contradiction /* from formulas */
+    next
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.25 )
+    qed
+  qed
+qed
+
+lemma no_forced_weak_profile:
+  all-traces
+  "∀ C STc STs l2 l3 #i.
+    (C_Accept( C, STc, STs, <'p1', l2, l3>, 'p3' ) @ #i) ⇒
+    (∃ S #j. PolDeny( S, 'p1' ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs l2 l3 #i.
+  (C_Accept( C, STc, STs, <'p1', l2, l3>, 'p3' ) @ #i)
+ ∧
+  ∀ S #j. (PolDeny( S, 'p1' ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( StC1( $C, $S, $STc, STs, psk, <'p1', l2, l3>, Nc ) ▶₀ #i )
+  case C1_AARQ
+  solve( !KU( hmac(h(<~psk, <$STc, $STs, ~Nc, Ns, <'p1', $l2, $l3>, 'p3'>, 
+                      'sfin'>),
+                   <$STc, $STs, ~Nc, Ns, <'p1', $l2, $l3>, 'p3'>)
+         ) @ #vk.8 )
+    case S2_Sel2
+    by contradiction /* from formulas */
+  next
+    case S2_Sel3
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( h(<~psk, <$STc, $STs, ~Nc, Ns, <'p1', $l2, $l3>, 'p3'>, 
+                   'sfin'>)
+           ) @ #vk.12 )
+      case c_h
+      by solve( !KU( ~psk ) @ #vk.24 )
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

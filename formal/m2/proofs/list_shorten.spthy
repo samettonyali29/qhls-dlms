@@ -1,0 +1,623 @@
+theory DLMS_M2_RETRY
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, hmac/2, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction inequality:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Neq( x, y ) @ #i) ⇒ (¬(x = y))"
+  */
+
+restriction once:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i. (Once( x ) @ #i) ⇒ (∀ #j. (Once( x ) @ #j) ⇒ (#i = #j))"
+  */
+
+restriction policy_consistent:
+  "∀ S p #i #j. ((PolAllow( S, p ) @ #i) ∧ (PolDeny( S, p ) @ #j)) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ S p #i #j. ((PolAllow( S, p ) @ #i) ∧ (PolDeny( S, p ) @ #j)) ⇒ (⊥)"
+  */
+
+restriction hint_in_list:
+  "∀ h l1 l2 l3 #i.
+    (HintAccept( h, <l1, l2, l3> ) @ #i) ⇒
+    (((h = l1) ∨ (h = l2)) ∨ (h = l3))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ h l1 l2 l3 #i.
+    (HintAccept( h, <l1, l2, l3> ) @ #i) ⇒
+    (((h = l1) ∨ (h = l2)) ∨ (h = l3))"
+  */
+
+rule (modulo E) Setup_Pair:
+   [ Fr( ~psk ) ]
+  --[ PairUp( $C, $S, $STc, $STs ), Once( <'pair', $C, $S> ) ]->
+   [ !Pair( $C, $S, $STc, $STs, ~psk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Policy_Allow:
+   [ ]
+  --[ PolAllow( $S, $p ), Once( <'pol', $S, $p> ) ]->
+   [ !Allowed( $S, $p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Policy_Deny:
+   [ ]
+  --[ PolDeny( $S, $p ), Once( <'pol', $S, $p> ) ]->
+   [ !Denied( $S, $p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup_List:
+   [ ]
+  --[ ListCfg( $C, <$l1, $l2, $l3> ), Once( <'list', $C> ) ]->
+   [ !List( $C, <$l1, $l2, $l3> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C1_AARQ_b:
+   [
+   !Pair( $C, $S, $STc, $STs, psk ), !List( $C, <l1, l2, l3> ), Fr( ~Nc ),
+   Fr( ~a )
+   ]
+  --[ C_Send( $C, $STc, <l1, l2, l3>, l1, ~a ), C_Attempt( $C, ~a ) ]->
+   [
+   Out( <'AARQ11', $STc, ~Nc, <l1, l2, l3>, l1> ),
+   StC( $C, $S, $STc, $STs, psk, <l1, l2, l3>, l1, ~Nc, ~a, 'fresh' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Sel1:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Allowed( $S, l1 ),
+   In( <'AARQ11', STc, Nc, <l1, l2, l3>, enc> )
+   ]
+  --[ S_Nego( $S, $STs, STc, <l1, l2, l3>, l1 ) ]->
+   [ StS( $S, $STs, STc, psk, <l1, l2, l3>, l1, Nc, enc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Sel2:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Allowed( $S, l2 ),
+   In( <'AARQ11', STc, Nc, <l1, l2, l3>, enc> )
+   ]
+  --[ S_Nego( $S, $STs, STc, <l1, l2, l3>, l2 ) ]->
+   [ StS( $S, $STs, STc, psk, <l1, l2, l3>, l2, Nc, enc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Sel3:
+   [
+   !Pair( $C, $S, STc, $STs, psk ), !Denied( $S, l1 ), !Denied( $S, l2 ),
+   !Allowed( $S, l3 ), In( <'AARQ11', STc, Nc, <l1, l2, l3>, enc> )
+   ]
+  --[ S_Nego( $S, $STs, STc, <l1, l2, l3>, l3 ) ]->
+   [ StS( $S, $STs, STc, psk, <l1, l2, l3>, l3, Nc, enc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Proceed:
+   [ StS( $S, $STs, STc, psk, L, sel, Nc, enc ) ]
+  --[ Eq( enc, sel ), S_Accept( $S, $STs, STc, L, sel ) ]->
+   [ Out( <'AARE12', $STs, sel, hmac(psk, <STc, $STs, Nc, L, sel, enc>)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Hint:
+   [ StS( $S, $STs, STc, psk, L, sel, Nc, enc ) ]
+  --[ Neq( enc, sel ), S_Hint( $S, $STs, STc, L, sel ) ]->
+   [ Out( <'AARE-retry', $STs, 'diag1', sel> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Follow_Hint:
+   [
+   StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ),
+   In( <'AARE-retry', STs, 'diag1', hint> ), Fr( ~Nc2 )
+   ]
+  --[
+  HintAccept( hint, L ), C_Follow( $C, a ), C_Send( $C, $STc, L, hint, a )
+  ]->
+   [
+   Out( <'AARQ11', $STc, ~Nc2, L, hint> ),
+   StC( $C, $S, $STc, STs, psk, L, hint, ~Nc2, a, 'retried' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Follow_Hint_Shorten:
+   [
+   StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ),
+   In( <'AARE-retry', STs, 'diag1', hint> ), Fr( ~Nc2 )
+   ]
+  --[
+  HintAccept( hint, L ), C_Follow( $C, a ),
+  C_Send( $C, $STc, <hint, hint, hint>, hint, a )
+  ]->
+   [
+   Out( <'AARQ11', $STc, ~Nc2, <hint, hint, hint>, hint> ),
+   StC( $C, $S, $STc, STs, psk, <hint, hint, hint>, hint, ~Nc2, a, 'retried'
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Accept:
+   [
+   StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, st ),
+   In( <'AARE12', STs, sel, MAC> )
+   ]
+  --[
+  Eq( MAC, hmac(psk, <$STc, STs, Nc, L, sel, enc>) ),
+  C_Accept( $C, $STc, STs, L, sel, a )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma exec_direct:
+  exists-trace
+  "∃ C STc STs L sel a #i.
+    (C_Accept( C, STc, STs, L, sel, a ) @ #i) ∧
+    (¬(∃ C2 a2 #h. C_Follow( C2, a2 ) @ #h))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C STc STs L sel a #i.
+  (C_Accept( C, STc, STs, L, sel, a ) @ #i)
+ ∧
+  ∀ C2 a2 #h. (C_Follow( C2, a2 ) @ #h) ⇒ ⊥"
+*/
+simplify
+solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, st ) ▶₀ #i )
+  case C1_AARQ_b
+  solve( !KU( hmac(~psk, <$STc, $STs, ~Nc, <$l1, $l2, $l3>, sel, $l1>)
+         ) @ #vk.6 )
+    case S_Proceed
+    solve( !KU( ~Nc ) @ #vk.14 )
+      case C1_AARQ_b
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma exec_retry:
+  exists-trace
+  "∃ C STc STs L sel a #h #i.
+    ((C_Follow( C, a ) @ #h) ∧ (C_Accept( C, STc, STs, L, sel, a ) @ #i)) ∧
+    (#h < #i)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C STc STs L sel a #h #i.
+  (C_Follow( C, a ) @ #h) ∧ (C_Accept( C, STc, STs, L, sel, a ) @ #i)
+ ∧
+  #h < #i"
+*/
+simplify
+solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, st ) ▶₀ #i )
+  case C_Follow_Hint
+  solve( (enc = $l1)  ∥ (enc = $l2)  ∥ (enc = $l3) )
+    case case_1
+    solve( C_Follow( $C, ~a ) @ #h )
+      case C_Follow_Hint
+      solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, ~a, 'fresh' ) ▶₀ #h )
+        case C1_AARQ_b
+        solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l2, $l3>, sel, $l1>)
+               ) @ #vk.8 )
+          case S_Proceed
+          solve( !KU( ~Nc2 ) @ #vk.19 )
+            case C_Follow_Hint
+            SOLVED // trace found
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma hint_cannot_downgrade:
+  all-traces
+  "∀ C STc STs L sel a #i.
+    (C_Accept( C, STc, STs, L, sel, a ) @ #i) ⇒
+    (∃ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs L sel a #i.
+  (C_Accept( C, STc, STs, L, sel, a ) @ #i)
+ ∧
+  ∀ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, st ) ▶₀ #i )
+  case C1_AARQ_b
+  solve( !KU( hmac(~psk, <$STc, $STs, ~Nc, <$l1, $l2, $l3>, sel, $l1>)
+         ) @ #vk.6 )
+    case S_Proceed
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    by solve( !KU( ~psk ) @ #vk.9 )
+  qed
+next
+  case C_Follow_Hint
+  solve( (enc = $l1)  ∥ (enc = $l2)  ∥ (enc = $l3) )
+    case case_1
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l2, $l3>, sel, $l1>)
+           ) @ #vk.8 )
+      case S_Proceed
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.16 )
+    qed
+  next
+    case case_2
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l2, $l3>, sel, $l2>)
+           ) @ #vk.8 )
+      case S_Proceed_case_1
+      by contradiction /* from formulas */
+    next
+      case S_Proceed_case_2
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.16 )
+    qed
+  next
+    case case_3
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l2, $l3>, sel, $l3>)
+           ) @ #vk.8 )
+      case S_Proceed_case_1
+      by contradiction /* from formulas */
+    next
+      case S_Proceed_case_2
+      by contradiction /* from formulas */
+    next
+      case S_Proceed_case_3
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.16 )
+    qed
+  qed
+next
+  case C_Follow_Hint_Shorten
+  solve( (enc = $l1)  ∥ (enc = $l2)  ∥ (enc = $l3) )
+    case case_1
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l1, $l1>, sel, $l1>)
+           ) @ #vk.8 )
+      case S_Proceed
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.17 )
+    qed
+  next
+    case case_2
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l2, $l2, $l2>, sel, $l2>)
+           ) @ #vk.8 )
+      case S_Proceed
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.17 )
+    qed
+  next
+    case case_3
+    solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l3, $l3, $l3>, sel, $l3>)
+           ) @ #vk.8 )
+      case S_Proceed
+      by contradiction /* from formulas */
+    next
+      case c_hmac
+      by solve( !KU( ~psk ) @ #vk.17 )
+    qed
+  qed
+qed
+
+lemma list_never_shortened:
+  all-traces
+  "∀ C STc L enc a #i.
+    (C_Send( C, STc, L, enc, a ) @ #i) ⇒ (∃ #j. ListCfg( C, L ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc L enc a #i.
+  (C_Send( C, STc, L, enc, a ) @ #i) ∧ ∀ #j. (ListCfg( C, L ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( C_Send( C, STc, L, enc, a ) @ #i )
+  case C_Follow_Hint_Shorten
+  solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ) ▶₀ #i )
+    case C1_AARQ_b
+    solve( (enc = $l1)  ∥ (enc = $l2)  ∥ (enc = $l3) )
+      case case_1
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma at_most_one_hint:
+  all-traces
+  "∀ C a #i #j.
+    ((C_Follow( C, a ) @ #i) ∧ (C_Follow( C, a ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C a #i #j.
+  (C_Follow( C, a ) @ #i) ∧ (C_Follow( C, a ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( C_Follow( C, a ) @ #i )
+    case C_Follow_Hint
+    solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ) ▶₀ #i )
+      case C1_AARQ_b
+      solve( (hint = $l1)  ∥ (hint = $l2)  ∥ (hint = $l3) )
+        case case_1
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      next
+        case case_2
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      next
+        case case_3
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      qed
+    qed
+  next
+    case C_Follow_Hint_Shorten
+    solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ) ▶₀ #i )
+      case C1_AARQ_b
+      solve( (hint = $l1)  ∥ (hint = $l2)  ∥ (hint = $l3) )
+        case case_1
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      next
+        case case_2
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      next
+        case case_3
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( C_Follow( C, a ) @ #i )
+    case C_Follow_Hint
+    solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ) ▶₀ #i )
+      case C1_AARQ_b
+      solve( (hint = $l1)  ∥ (hint = $l2)  ∥ (hint = $l3) )
+        case case_1
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      next
+        case case_2
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      next
+        case case_3
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        next
+          case C_Follow_Hint_Shorten
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        qed
+      qed
+    qed
+  next
+    case C_Follow_Hint_Shorten
+    solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, 'fresh' ) ▶₀ #i )
+      case C1_AARQ_b
+      solve( (hint = $l1)  ∥ (hint = $l2)  ∥ (hint = $l3) )
+        case case_1
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      next
+        case case_2
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      next
+        case case_3
+        solve( C_Follow( $C, ~a ) @ #j )
+          case C_Follow_Hint
+          by solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                    ) ▶₀ #j )
+        next
+          case C_Follow_Hint_Shorten
+          solve( StC( $C, $S.1, $STc.1, STs.1, psk.1, L, enc, Nc.1, ~a, 'fresh'
+                 ) ▶₀ #j )
+            case C1_AARQ_b
+            by contradiction /* cyclic */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma forged_hint_only_dos:
+  all-traces
+  "∀ C STc STs L sel a #i.
+    (C_Accept( C, STc, STs, L, sel, a ) @ #i) ⇒
+    ((∃ #j. ListCfg( C, L ) @ #j) ∧
+     (∃ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ∧ (#j < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs L sel a #i.
+  (C_Accept( C, STc, STs, L, sel, a ) @ #i)
+ ∧
+  ((∀ #j. (ListCfg( C, L ) @ #j) ⇒ ⊥) ∨
+   (∀ S #j. (S_Nego( S, STs, STc, L, sel ) @ #j) ⇒ ¬(#j < #i)))"
+*/
+simplify
+solve( (∀ #j. (ListCfg( $C, L ) @ #j) ⇒ ⊥)  ∥
+       (∀ S #j. (S_Nego( S, STs, $STc, L, sel ) @ #j) ⇒ ¬(#j < #i)) )
+  case case_1
+  solve( StC( $C, $S, $STc, STs, psk, L, enc, Nc, a, st ) ▶₀ #i )
+    case C_Follow_Hint_Shorten
+    solve( (enc = $l1)  ∥ (enc = $l2)  ∥ (enc = $l3) )
+      case case_1
+      solve( !KU( hmac(~psk, <$STc, $STs, ~Nc2, <$l1, $l1, $l1>, sel, $l1>)
+             ) @ #vk.8 )
+        case S_Proceed
+        solve( !KU( ~Nc2 ) @ #vk.20 )
+          case C_Follow_Hint_Shorten
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

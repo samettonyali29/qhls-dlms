@@ -1,0 +1,11 @@
+profile   car round accept_s    get_s  frTx  frRx  bytTx  bytRx retx tout  bad att  result
+STANDARD  a       0    3.242    3.318    14    14   2691   2606    0    0    0   1  ok 
+STANDARD  b       0    3.111    3.186    13    13   2664   2585    0    0    0   1  ok 
+COMPACT   a       0    2.704    2.779    12    12   2287   2266    0    0    0   1  ok 
+COMPACT   b       0    2.696    2.771    12    12   2271   2254    0    0    0   1  ok 
+LIGHT     a       0    2.329    2.405    12    12   1967   1946    0    0    0   1  ok 
+LIGHT     b       0    2.288    2.363    11    11   1940   1925    0    0    0   1  ok 
+STATIC    a       0    1.807    1.882    10    10   1467   1478    0    0    0   1  ok 
+STATIC    b       0    1.767    1.842     9     9   1440   1457    0    0    0   1  ok 
+HLS-GMAC  -       0    0.281    0.356     5     5    263    298    0    0    0   1  ok 
+9/9 associations completed with a protected read

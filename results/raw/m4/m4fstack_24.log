@@ -1,0 +1,359 @@
+# qhls_m4 clock=24MHz mlkem=m4fstack reps=3
+size qhls_meter 480 qhls_bundle 1386 qhls_meter_cfg 68
+self sha256 ok
+self hkdf ok
+self gcm ok
+bundle S 3 ok 1021768 6428 kem_keygen=626741:1 p256_valid=1680:1 p256_public=307627:1
+bundle C_768 3 ok 1032555 6428 kem_keygen=637549:1 p256_valid=3360:2 p256_public=307627:1
+bundle C_512 2 ok 754242 5140 kem_keygen=384119:1 p256_valid=3360:2 p256_public=307627:1
+apdu 0 qhls_v0_01_a 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 qhls_v0_01_a 2 2291 2204 5671293 7388 kem_encaps=1278613:2 kem_decaps=1301148:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_01_a 4 33 5 1246 192 match
+apdu 0 qhls_v0_01_a 6 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_01_a - ok
+apdu 0 qhls_v0_01_b 0 2434 2353 5999850 7860 kem_encaps=1267405:2 kem_decaps=1301073:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_01_b 2 33 5 1246 192 match
+apdu 0 qhls_v0_01_b 4 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_01_b - ok
+apdu 0 qhls_v0_02_a 0 156 156 339313 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 qhls_v0_02_a 2 1907 1884 5374020 7388 kem_encaps=1001827:2 kem_decaps=1323142:1 p256_ecdh=2627662:3 match
+apdu 0 qhls_v0_02_a 4 33 5 1246 192 match
+apdu 0 qhls_v0_02_a 6 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_02_a - ok
+apdu 0 qhls_v0_02_b 0 2050 2033 5691746 7860 kem_encaps=1001923:2 kem_decaps=1301065:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_02_b 2 33 5 1246 192 match
+apdu 0 qhls_v0_02_b 4 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_02_b - ok
+apdu 0 qhls_v0_03_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 qhls_v0_03_a 2 1587 1564 4547818 5716 kem_encaps=746224:2 kem_decaps=791455:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_03_a 4 33 5 1246 192 match
+apdu 0 qhls_v0_03_a 6 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_03_a - ok
+apdu 0 qhls_v0_03_b 0 1730 1713 4887909 6188 kem_encaps=746279:2 kem_decaps=791861:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_03_b 2 33 5 1246 192 match
+apdu 0 qhls_v0_03_b 4 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_03_b - ok
+apdu 0 qhls_v0_04_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 qhls_v0_04_a 2 1107 1116 4882744 7388 kem_encaps=629643:1 kem_decaps=1302778:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_04_a 4 33 5 1246 192 match
+apdu 0 qhls_v0_04_a 6 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_04_a - ok
+apdu 0 qhls_v0_04_b 0 1250 1265 5220615 7860 kem_encaps=628993:1 kem_decaps=1301264:1 p256_valid=1648:1 p256_public=307659:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_04_b 2 33 5 1246 192 match
+apdu 0 qhls_v0_04_b 4 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_04_b - ok
+apdu 0 qhls_v0_retry_b 0 2434 32 8570 972 p256_valid=1648:1 match
+apdu 0 qhls_v0_retry_b 2 2050 2033 5693625 7860 kem_encaps=1002234:2 kem_decaps=1302018:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 0 qhls_v0_retry_b 4 33 5 1246 192 match
+apdu 0 qhls_v0_retry_b 6 32 37 48069 1192 gcm=47541:2 match
+case 0 qhls_v0_retry_b - ok
+apdu 0 flip_bit_in_ct_S_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 flip_bit_in_ct_S_(msg3) 2 2291 2204 5650801 7388 kem_encaps=1257158:2 kem_decaps=1302111:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_ct_S_(msg3) - ok
+apdu 0 flip_bit_in_epk_e_rho_(msg3) 0 156 156 339341 2324 p256_valid=1664:1 p256_public=307660:1 match
+apdu 0 flip_bit_in_epk_e_rho_(msg3) 2 2291 2204 5650997 7388 kem_encaps=1257229:2 kem_decaps=1302236:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_epk_e_rho_(msg3) - ok
+apdu 0 epk_e_coefficient_>=_q_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 epk_e_coefficient_>=_q_(msg3) 2 2291 5 2903 904 match
+case 0 epk_e_coefficient_>=_q_(msg3) V2 ok
+apdu 0 flip_bit_in_ct_C_(msg4) 0 156 156 339338 2324 p256_valid=1664:1 p256_public=307657:1 match
+apdu 0 flip_bit_in_ct_C_(msg4) 2 2291 2204 5661771 7388 kem_encaps=1267914:2 kem_decaps=1302325:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_ct_C_(msg4) - ok
+apdu 0 flip_bit_in_ct_e_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 flip_bit_in_ct_e_(msg4) 2 2291 2204 5650728 7388 kem_encaps=1257286:2 kem_decaps=1301877:1 p256_ecdh=2627661:3 match
+case 0 flip_bit_in_ct_e_(msg4) - ok
+apdu 0 flip_bit_in_MAC_S_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 flip_bit_in_MAC_S_(msg4) 2 2291 2204 5662269 7388 kem_encaps=1268329:2 kem_decaps=1302408:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_MAC_S_(msg4) - ok
+apdu 0 flip_bit_in_MAC_C_(msg5) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 flip_bit_in_MAC_C_(msg5) 2 2291 2204 5651781 7388 kem_encaps=1258097:2 kem_decaps=1302152:1 p256_ecdh=2627628:3 match
+apdu 0 flip_bit_in_MAC_C_(msg5) 4 33 5 2644 192 match
+case 0 flip_bit_in_MAC_C_(msg5) MAC_C ok
+apdu 0 flip_bit_in_Q_C_(msg1) 0 156 25 7641 972 p256_valid=1664:1 match
+case 0 flip_bit_in_Q_C_(msg1) V1 ok
+apdu 0 flip_bit_in_Q_S_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 0 flip_bit_in_Q_S_(msg2) - ok
+apdu 0 flip_bit_in_N_C_(msg1) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 flip_bit_in_N_C_(msg1) 2 2291 2204 5651362 7388 kem_encaps=1257778:2 kem_decaps=1302052:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_N_C_(msg1) - ok
+apdu 0 L_C_first_code_01_->_00_(msg1) 0 156 156 339337 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 L_C_first_code_01_->_00_(msg1) 2 1907 1884 5373970 7388 kem_encaps=1023281:2 kem_decaps=1301672:1 p256_ecdh=2627628:3 match
+case 0 L_C_first_code_01_->_00_(msg1) - ok
+apdu 0 L_C_duplicate_code_(msg1) 0 156 25 5675 656 match
+case 0 L_C_duplicate_code_(msg1) V5 ok
+apdu 0 sel_01_->_00_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 0 sel_01_->_00_(msg2) - ok
+apdu 0 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 0 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+apdu 0 wrong_kid_S_(msg1) 0 156 25 7794 972 p256_valid=1664:1 match
+case 0 wrong_kid_S_(msg1) V7 ok
+apdu 0 truncated_msg1 0 155 25 5775 656 match
+case 0 truncated_msg1 V5 ok
+apdu 0 truncated_msg3 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 truncated_msg3 2 2290 5 2656 192 match
+case 0 truncated_msg3 V5 ok
+apdu 0 truncated_msg4 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 truncated_msg4 2 2291 2204 5651769 7388 kem_encaps=1258087:2 kem_decaps=1302150:1 p256_ecdh=2627628:3 match
+case 0 truncated_msg4 - ok
+apdu 0 ST_C_=_ST_S_in_the_AARQ 0 156 25 5950 656 match
+case 0 ST_C_=_ST_S_in_the_AARQ V6 ok
+apdu 0 extra_AARQ_field_(calling-AE-qualifier) 0 161 25 5176 656 match
+case 0 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+apdu 0 flip_bit_in_ct_S_(0x11,_carriage_b) 0 2434 2353 5990522 7860 kem_encaps=1257446:2 kem_decaps=1301704:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+apdu 0 flip_bit_in_ct_C_(0x12,_carriage_b) 0 2434 2353 5990374 7860 kem_encaps=1257525:2 kem_decaps=1301477:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+case 0 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+apdu 0 forged_retry_hint_sel=04_(carriage_b) 0 2434 2353 5990382 7860 kem_encaps=1257335:2 kem_decaps=1301642:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627661:3 match
+apdu 0 forged_retry_hint_sel=04_(carriage_b) 2 1250 32 8514 972 p256_valid=1648:1 match
+case 0 forged_retry_hint_sel=04_(carriage_b) - ok
+apdu 0 replayed_ded-get-request_(same_IC) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 replayed_ded-get-request_(same_IC) 2 2291 2204 5661118 7388 kem_encaps=1267752:2 kem_decaps=1301834:1 p256_ecdh=2627628:3 match
+apdu 0 replayed_ded-get-request_(same_IC) 4 33 5 1246 192 match
+apdu 0 replayed_ded-get-request_(same_IC) 6 32 37 48069 1192 gcm=47541:2 match
+apdu 0 replayed_ded-get-request_(same_IC) 8 32 7 23545 1192 gcm=23224:1 match
+case 0 replayed_ded-get-request_(same_IC) I1 ok
+apdu 0 msg5_sent_twice 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 0 msg5_sent_twice 2 2291 2204 5651860 7388 kem_encaps=1258408:2 kem_decaps=1301920:1 p256_ecdh=2627628:3 match
+apdu 0 msg5_sent_twice 4 33 5 1246 192 match
+apdu 0 msg5_sent_twice 6 33 5 2386 164 match
+case 0 msg5_sent_twice UNEXPECTED ok
+replay 0 34 cases
+apdu 1 qhls_v0_01_a 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 qhls_v0_01_a 2 2291 2204 5671293 7388 kem_encaps=1278613:2 kem_decaps=1301148:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_01_a 4 33 5 1246 192 match
+apdu 1 qhls_v0_01_a 6 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_01_a - ok
+apdu 1 qhls_v0_01_b 0 2434 2353 5999883 7860 kem_encaps=1267405:2 kem_decaps=1301073:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627661:3 match
+apdu 1 qhls_v0_01_b 2 33 5 1246 192 match
+apdu 1 qhls_v0_01_b 4 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_01_b - ok
+apdu 1 qhls_v0_02_a 0 156 156 339313 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 qhls_v0_02_a 2 1907 1884 5373986 7388 kem_encaps=1001827:2 kem_decaps=1323142:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_02_a 4 33 5 1246 192 match
+apdu 1 qhls_v0_02_a 6 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_02_a - ok
+apdu 1 qhls_v0_02_b 0 2050 2033 5691746 7860 kem_encaps=1001923:2 kem_decaps=1301065:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_02_b 2 33 5 1246 192 match
+apdu 1 qhls_v0_02_b 4 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_02_b - ok
+apdu 1 qhls_v0_03_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 qhls_v0_03_a 2 1587 1564 4547851 5716 kem_encaps=746224:2 kem_decaps=791455:1 p256_ecdh=2627661:3 match
+apdu 1 qhls_v0_03_a 4 33 5 1246 192 match
+apdu 1 qhls_v0_03_a 6 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_03_a - ok
+apdu 1 qhls_v0_03_b 0 1730 1713 4887909 6188 kem_encaps=746279:2 kem_decaps=791861:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_03_b 2 33 5 1246 192 match
+apdu 1 qhls_v0_03_b 4 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_03_b - ok
+apdu 1 qhls_v0_04_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 qhls_v0_04_a 2 1107 1116 4882744 7388 kem_encaps=629643:1 kem_decaps=1302778:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_04_a 4 33 5 1246 192 match
+apdu 1 qhls_v0_04_a 6 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_04_a - ok
+apdu 1 qhls_v0_04_b 0 1250 1265 5220583 7860 kem_encaps=628993:1 kem_decaps=1301264:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_04_b 2 33 5 1246 192 match
+apdu 1 qhls_v0_04_b 4 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_04_b - ok
+apdu 1 qhls_v0_retry_b 0 2434 32 8570 972 p256_valid=1648:1 match
+apdu 1 qhls_v0_retry_b 2 2050 2033 5693625 7860 kem_encaps=1002234:2 kem_decaps=1302018:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 1 qhls_v0_retry_b 4 33 5 1246 192 match
+apdu 1 qhls_v0_retry_b 6 32 37 48069 1192 gcm=47541:2 match
+case 1 qhls_v0_retry_b - ok
+apdu 1 flip_bit_in_ct_S_(msg3) 0 156 156 339341 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_ct_S_(msg3) 2 2291 2204 5650801 7388 kem_encaps=1257158:2 kem_decaps=1302111:1 p256_ecdh=2627628:3 match
+case 1 flip_bit_in_ct_S_(msg3) - ok
+apdu 1 flip_bit_in_epk_e_rho_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_epk_e_rho_(msg3) 2 2291 2204 5651029 7388 kem_encaps=1257229:2 kem_decaps=1302236:1 p256_ecdh=2627660:3 match
+case 1 flip_bit_in_epk_e_rho_(msg3) - ok
+apdu 1 epk_e_coefficient_>=_q_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 epk_e_coefficient_>=_q_(msg3) 2 2291 5 2903 904 match
+case 1 epk_e_coefficient_>=_q_(msg3) V2 ok
+apdu 1 flip_bit_in_ct_C_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_ct_C_(msg4) 2 2291 2204 5661805 7388 kem_encaps=1267914:2 kem_decaps=1302325:1 p256_ecdh=2627662:3 match
+case 1 flip_bit_in_ct_C_(msg4) - ok
+apdu 1 flip_bit_in_ct_e_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_ct_e_(msg4) 2 2291 2204 5650695 7388 kem_encaps=1257286:2 kem_decaps=1301877:1 p256_ecdh=2627628:3 match
+case 1 flip_bit_in_ct_e_(msg4) - ok
+apdu 1 flip_bit_in_MAC_S_(msg4) 0 156 156 339341 2324 p256_valid=1664:1 p256_public=307660:1 match
+apdu 1 flip_bit_in_MAC_S_(msg4) 2 2291 2204 5662269 7388 kem_encaps=1268329:2 kem_decaps=1302408:1 p256_ecdh=2627628:3 match
+case 1 flip_bit_in_MAC_S_(msg4) - ok
+apdu 1 flip_bit_in_MAC_C_(msg5) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_MAC_C_(msg5) 2 2291 2204 5651814 7388 kem_encaps=1258097:2 kem_decaps=1302152:1 p256_ecdh=2627661:3 match
+apdu 1 flip_bit_in_MAC_C_(msg5) 4 33 5 2644 192 match
+case 1 flip_bit_in_MAC_C_(msg5) MAC_C ok
+apdu 1 flip_bit_in_Q_C_(msg1) 0 156 25 7641 972 p256_valid=1664:1 match
+case 1 flip_bit_in_Q_C_(msg1) V1 ok
+apdu 1 flip_bit_in_Q_S_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 1 flip_bit_in_Q_S_(msg2) - ok
+apdu 1 flip_bit_in_N_C_(msg1) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 flip_bit_in_N_C_(msg1) 2 2291 2204 5651396 7500 kem_encaps=1257778:2 kem_decaps=1302086:1 p256_ecdh=2627628:3 match
+case 1 flip_bit_in_N_C_(msg1) - ok
+apdu 1 L_C_first_code_01_->_00_(msg1) 0 156 156 339337 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 L_C_first_code_01_->_00_(msg1) 2 1907 1884 5373936 7388 kem_encaps=1023281:2 kem_decaps=1301638:1 p256_ecdh=2627628:3 match
+case 1 L_C_first_code_01_->_00_(msg1) - ok
+apdu 1 L_C_duplicate_code_(msg1) 0 156 25 5675 656 match
+case 1 L_C_duplicate_code_(msg1) V5 ok
+apdu 1 sel_01_->_00_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 1 sel_01_->_00_(msg2) - ok
+apdu 1 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 1 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+apdu 1 wrong_kid_S_(msg1) 0 156 25 7794 972 p256_valid=1664:1 match
+case 1 wrong_kid_S_(msg1) V7 ok
+apdu 1 truncated_msg1 0 155 25 5775 656 match
+case 1 truncated_msg1 V5 ok
+apdu 1 truncated_msg3 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 truncated_msg3 2 2290 5 2656 192 match
+case 1 truncated_msg3 V5 ok
+apdu 1 truncated_msg4 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 truncated_msg4 2 2291 2204 5651769 7388 kem_encaps=1258087:2 kem_decaps=1302150:1 p256_ecdh=2627628:3 match
+case 1 truncated_msg4 - ok
+apdu 1 ST_C_=_ST_S_in_the_AARQ 0 156 25 5950 656 match
+case 1 ST_C_=_ST_S_in_the_AARQ V6 ok
+apdu 1 extra_AARQ_field_(calling-AE-qualifier) 0 161 25 5176 656 match
+case 1 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+apdu 1 flip_bit_in_ct_S_(0x11,_carriage_b) 0 2434 2353 5990522 7860 kem_encaps=1257446:2 kem_decaps=1301704:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+case 1 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+apdu 1 flip_bit_in_ct_C_(0x12,_carriage_b) 0 2434 2353 5990407 7860 kem_encaps=1257525:2 kem_decaps=1301477:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627661:3 match
+case 1 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+apdu 1 forged_retry_hint_sel=04_(carriage_b) 0 2434 2353 5990349 7860 kem_encaps=1257335:2 kem_decaps=1301642:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 1 forged_retry_hint_sel=04_(carriage_b) 2 1250 32 8514 972 p256_valid=1648:1 match
+case 1 forged_retry_hint_sel=04_(carriage_b) - ok
+apdu 1 replayed_ded-get-request_(same_IC) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 replayed_ded-get-request_(same_IC) 2 2291 2204 5661118 7388 kem_encaps=1267752:2 kem_decaps=1301834:1 p256_ecdh=2627628:3 match
+apdu 1 replayed_ded-get-request_(same_IC) 4 33 5 1246 192 match
+apdu 1 replayed_ded-get-request_(same_IC) 6 32 37 48069 1192 gcm=47541:2 match
+apdu 1 replayed_ded-get-request_(same_IC) 8 32 7 23545 1192 gcm=23224:1 match
+case 1 replayed_ded-get-request_(same_IC) I1 ok
+apdu 1 msg5_sent_twice 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 1 msg5_sent_twice 2 2291 2204 5651893 7388 kem_encaps=1258408:2 kem_decaps=1301953:1 p256_ecdh=2627628:3 match
+apdu 1 msg5_sent_twice 4 33 5 1246 192 match
+apdu 1 msg5_sent_twice 6 33 5 2386 164 match
+case 1 msg5_sent_twice UNEXPECTED ok
+replay 1 34 cases
+apdu 2 qhls_v0_01_a 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 qhls_v0_01_a 2 2291 2204 5671326 7388 kem_encaps=1278613:2 kem_decaps=1301148:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_01_a 4 33 5 1246 192 match
+apdu 2 qhls_v0_01_a 6 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_01_a - ok
+apdu 2 qhls_v0_01_b 0 2434 2353 5999850 7860 kem_encaps=1267405:2 kem_decaps=1301073:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_01_b 2 33 5 1246 192 match
+apdu 2 qhls_v0_01_b 4 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_01_b - ok
+apdu 2 qhls_v0_02_a 0 156 156 339313 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 qhls_v0_02_a 2 1907 1884 5373986 7388 kem_encaps=1001827:2 kem_decaps=1323142:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_02_a 4 33 5 1246 192 match
+apdu 2 qhls_v0_02_a 6 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_02_a - ok
+apdu 2 qhls_v0_02_b 0 2050 2033 5691779 7860 kem_encaps=1001923:2 kem_decaps=1301065:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627661:3 match
+apdu 2 qhls_v0_02_b 2 33 5 1246 192 match
+apdu 2 qhls_v0_02_b 4 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_02_b - ok
+apdu 2 qhls_v0_03_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 qhls_v0_03_a 2 1587 1564 4547818 5716 kem_encaps=746224:2 kem_decaps=791455:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_03_a 4 33 5 1246 192 match
+apdu 2 qhls_v0_03_a 6 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_03_a - ok
+apdu 2 qhls_v0_03_b 0 1730 1713 4887909 6188 kem_encaps=746279:2 kem_decaps=791861:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_03_b 2 33 5 1246 192 match
+apdu 2 qhls_v0_03_b 4 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_03_b - ok
+apdu 2 qhls_v0_04_a 0 156 156 339316 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 qhls_v0_04_a 2 1107 1116 4882744 7388 kem_encaps=629643:1 kem_decaps=1302778:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_04_a 4 33 5 1246 192 match
+apdu 2 qhls_v0_04_a 6 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_04_a - ok
+apdu 2 qhls_v0_04_b 0 1250 1265 5220583 7860 kem_encaps=628993:1 kem_decaps=1301264:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_04_b 2 33 5 1246 192 match
+apdu 2 qhls_v0_04_b 4 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_04_b - ok
+apdu 2 qhls_v0_retry_b 0 2434 32 8570 972 p256_valid=1648:1 match
+apdu 2 qhls_v0_retry_b 2 2050 2033 5693658 7916 kem_encaps=1002234:2 kem_decaps=1302051:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 2 qhls_v0_retry_b 4 33 5 1246 192 match
+apdu 2 qhls_v0_retry_b 6 32 37 48069 1192 gcm=47541:2 match
+case 2 qhls_v0_retry_b - ok
+apdu 2 flip_bit_in_ct_S_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_ct_S_(msg3) 2 2291 2204 5650834 7388 kem_encaps=1257158:2 kem_decaps=1302111:1 p256_ecdh=2627661:3 match
+case 2 flip_bit_in_ct_S_(msg3) - ok
+apdu 2 flip_bit_in_epk_e_rho_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_epk_e_rho_(msg3) 2 2291 2204 5650997 7388 kem_encaps=1257229:2 kem_decaps=1302236:1 p256_ecdh=2627628:3 match
+case 2 flip_bit_in_epk_e_rho_(msg3) - ok
+apdu 2 epk_e_coefficient_>=_q_(msg3) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 epk_e_coefficient_>=_q_(msg3) 2 2291 5 2903 904 match
+case 2 epk_e_coefficient_>=_q_(msg3) V2 ok
+apdu 2 flip_bit_in_ct_C_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_ct_C_(msg4) 2 2291 2204 5661771 7388 kem_encaps=1267914:2 kem_decaps=1302325:1 p256_ecdh=2627628:3 match
+case 2 flip_bit_in_ct_C_(msg4) - ok
+apdu 2 flip_bit_in_ct_e_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_ct_e_(msg4) 2 2291 2204 5650695 7388 kem_encaps=1257286:2 kem_decaps=1301877:1 p256_ecdh=2627628:3 match
+case 2 flip_bit_in_ct_e_(msg4) - ok
+apdu 2 flip_bit_in_MAC_S_(msg4) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_MAC_S_(msg4) 2 2291 2204 5662301 7388 kem_encaps=1268329:2 kem_decaps=1302408:1 p256_ecdh=2627660:3 match
+case 2 flip_bit_in_MAC_S_(msg4) - ok
+apdu 2 flip_bit_in_MAC_C_(msg5) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_MAC_C_(msg5) 2 2291 2204 5651781 7388 kem_encaps=1258097:2 kem_decaps=1302152:1 p256_ecdh=2627628:3 match
+apdu 2 flip_bit_in_MAC_C_(msg5) 4 33 5 2644 192 match
+case 2 flip_bit_in_MAC_C_(msg5) MAC_C ok
+apdu 2 flip_bit_in_Q_C_(msg1) 0 156 25 7641 972 p256_valid=1664:1 match
+case 2 flip_bit_in_Q_C_(msg1) V1 ok
+apdu 2 flip_bit_in_Q_S_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 2 flip_bit_in_Q_S_(msg2) - ok
+apdu 2 flip_bit_in_N_C_(msg1) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 flip_bit_in_N_C_(msg1) 2 2291 2204 5651362 7388 kem_encaps=1257778:2 kem_decaps=1302052:1 p256_ecdh=2627628:3 match
+case 2 flip_bit_in_N_C_(msg1) - ok
+apdu 2 L_C_first_code_01_->_00_(msg1) 0 156 156 339337 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 L_C_first_code_01_->_00_(msg1) 2 1907 1884 5373936 7388 kem_encaps=1023281:2 kem_decaps=1301638:1 p256_ecdh=2627628:3 match
+case 2 L_C_first_code_01_->_00_(msg1) - ok
+apdu 2 L_C_duplicate_code_(msg1) 0 156 25 5675 656 match
+case 2 L_C_duplicate_code_(msg1) V5 ok
+apdu 2 sel_01_->_00_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 2 sel_01_->_00_(msg2) - ok
+apdu 2 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+case 2 sel_01_->_03,_in_L_C_but_wrong_static_type_(msg2) - ok
+apdu 2 wrong_kid_S_(msg1) 0 156 25 7794 972 p256_valid=1664:1 match
+case 2 wrong_kid_S_(msg1) V7 ok
+apdu 2 truncated_msg1 0 155 25 5775 656 match
+case 2 truncated_msg1 V5 ok
+apdu 2 truncated_msg3 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 truncated_msg3 2 2290 5 2656 192 match
+case 2 truncated_msg3 V5 ok
+apdu 2 truncated_msg4 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 truncated_msg4 2 2291 2204 5651769 7388 kem_encaps=1258087:2 kem_decaps=1302150:1 p256_ecdh=2627628:3 match
+case 2 truncated_msg4 - ok
+apdu 2 ST_C_=_ST_S_in_the_AARQ 0 156 25 5950 656 match
+case 2 ST_C_=_ST_S_in_the_AARQ V6 ok
+apdu 2 extra_AARQ_field_(calling-AE-qualifier) 0 161 25 5176 656 match
+case 2 extra_AARQ_field_(calling-AE-qualifier) V9 ok
+apdu 2 flip_bit_in_ct_S_(0x11,_carriage_b) 0 2434 2353 5990555 7860 kem_encaps=1257446:2 kem_decaps=1301704:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627661:3 match
+case 2 flip_bit_in_ct_S_(0x11,_carriage_b) - ok
+apdu 2 flip_bit_in_ct_C_(0x12,_carriage_b) 0 2434 2353 5990374 7860 kem_encaps=1257525:2 kem_decaps=1301477:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+case 2 flip_bit_in_ct_C_(0x12,_carriage_b) - ok
+apdu 2 forged_retry_hint_sel=04_(carriage_b) 0 2434 2353 5990349 7860 kem_encaps=1257335:2 kem_decaps=1301642:1 p256_valid=1648:1 p256_public=307627:1 p256_ecdh=2627628:3 match
+apdu 2 forged_retry_hint_sel=04_(carriage_b) 2 1250 32 8514 972 p256_valid=1648:1 match
+case 2 forged_retry_hint_sel=04_(carriage_b) - ok
+apdu 2 replayed_ded-get-request_(same_IC) 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 replayed_ded-get-request_(same_IC) 2 2291 2204 5661151 7388 kem_encaps=1267785:2 kem_decaps=1301834:1 p256_ecdh=2627628:3 match
+apdu 2 replayed_ded-get-request_(same_IC) 4 33 5 1246 192 match
+apdu 2 replayed_ded-get-request_(same_IC) 6 32 37 48069 1192 gcm=47541:2 match
+apdu 2 replayed_ded-get-request_(same_IC) 8 32 7 23545 1192 gcm=23224:1 match
+case 2 replayed_ded-get-request_(same_IC) I1 ok
+apdu 2 msg5_sent_twice 0 156 156 339308 2324 p256_valid=1664:1 p256_public=307627:1 match
+apdu 2 msg5_sent_twice 2 2291 2204 5651860 7388 kem_encaps=1258408:2 kem_decaps=1301920:1 p256_ecdh=2627628:3 match
+apdu 2 msg5_sent_twice 4 33 5 1246 192 match
+apdu 2 msg5_sent_twice 6 33 5 2386 164 match
+case 2 msg5_sent_twice UNEXPECTED ok
+replay 2 34 cases
+prim mlkem768_keygen 10 626530 638204 629089 5156 ok
+prim mlkem768_encaps 10 628245 628279 628248 2868 ok
+prim mlkem768_decaps_seed 10 1301463 1301496 1301466 6540 ok
+prim mlkem512_keygen 10 383612 384479 383932 3868 ok
+prim mlkem512_encaps 10 372881 372915 372884 2324 ok
+prim mlkem512_decaps_seed 10 792001 792001 792001 4804 ok
+prim p256_valid 10 1680 1680 1680 340 ok
+prim p256_public 10 307667 307667 307667 1692 ok
+prim p256_ecdh 10 875905 875906 875905 1684 ok
+prim gcm_enc_16B 10 22086 22086 22086 1032 ok
+prim gcm_enc_64B 10 29145 29145 29145 1032 ok
+prim gcm_enc_1024B 10 208110 208110 208110 1032 ok
+prim sha256_1024B 10 65204 65209 65204 544 ok
+prim hkdf_extract_expand 10 43591 43591 43591 976 ok
+done checks=1131 fails=0 ALL PASSED

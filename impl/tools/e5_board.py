@@ -6,13 +6,36 @@ start OpenOCD's RTT servers (meter log, UART bursts), run qhls.HdlcRun for ROUND
 (Q-HLS 01-04 x carriage a/b, HLS-GMAC), then split the times at the meter's UART (e5_analyze.py).
 usage: python3 -I e5_board.py OUTDIR --rounds N [--configs 24:9600:128,168:19200:512] [--port 4071] [--dk seed|ram|flash|flashcheck] [--nomalloc]
 Outputs per configuration: OUTDIR/<cfg>/{runs.csv, frames.csv, bursts.csv, meter.log, analyze.txt}."""
-import argparse, os, signal, subprocess, sys, time
+import argparse, glob, os, signal, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 FW = os.path.join(ROOT, "impl/fw/gurux_meter")
-KEYS = os.path.join(ROOT, "_work/interop/gurux_keys.txt")
-GMAC = open(os.path.join(ROOT, "_work/interop/gmac_keys.txt")).read().strip()
-PICO = "/dev/serial/by-id/usb-Raspberry_Pi_Debugprobe_on_Pico__CMSIS-DAP__E660D0511343952C-if01"
+# Test keys and the patched Gurux server are not in this archive: the keys are generated
+# (impl/tools/provision_test_keys.py) and the server is third-party. Point the environment
+# variables below at your own copies; the defaults are the layout this archive was cut from.
+def _need(env, default, what):
+    p = os.environ.get(env, default)
+    if not os.path.exists(p):
+        sys.exit(f"{what} not found: {p}\n"
+                 f"Set ${env} to its path. Test keys are made with "
+                 f"impl/tools/provision_test_keys.py; see docs/REPRODUCE.md.")
+    return p
+
+KEYS = _need("QHLS_KEYS", os.path.join(ROOT, "_work/interop/gurux_keys.txt"), "Q-HLS key file")
+GMAC = open(_need("QHLS_GMAC", os.path.join(ROOT, "_work/interop/gmac_keys.txt"),
+                  "HLS-GMAC key file")).read().strip()
+# The Pico debug probe is found by its USB id, so any probe works; $QHLS_PICO overrides.
+def _pico():
+    p = os.environ.get("QHLS_PICO")
+    if p:
+        return p
+    g = sorted(glob.glob("/dev/serial/by-id/usb-Raspberry_Pi_Debugprobe*-if01"))
+    if not g:
+        sys.exit("No Pico debug probe found under /dev/serial/by-id/.\n"
+                 "Plug it in, or set $QHLS_PICO to its serial device.")
+    return g[0]
+
+PICO = _pico()
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("--rounds", type=int, required=True)

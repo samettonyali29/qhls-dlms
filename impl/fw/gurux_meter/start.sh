@@ -5,7 +5,11 @@
 # usage: ./start.sh ELF OUTDIR      (OpenOCD's PID goes to OUTDIR/openocd.pid; stop it with kill $(cat ...))
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
-OCD=$here/../../../_install/openocd/bin/openocd
+OCD=${QHLS_OPENOCD:-openocd}
+command -v "$OCD" >/dev/null 2>&1 || {
+  echo "OpenOCD not found: $OCD. Install it, or set \$QHLS_OPENOCD to the binary." >&2
+  exit 1
+}
 mkdir -p "$2"
 "$OCD" -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program $1 verify reset exit" > "$2/flash.log" 2>&1
 grep -q "Verified OK" "$2/flash.log" || { echo "flash failed, see $2/flash.log"; exit 1; }

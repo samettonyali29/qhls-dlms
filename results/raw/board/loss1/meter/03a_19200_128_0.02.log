@@ -1,0 +1,240 @@
+frame: reply 136 B after 362057 cycles (15085 us)
+frame: reply 136 B after 4774576 cycles (198940 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #201 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.085 ms
+frame: reply 19 B after 33075 cycles (1378 us)
+frame: reply 69 B after 286001 cycles (11916 us)
+mem: disconnect #236 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70867 cycles (2952 us)
+frame: reply 136 B after 362053 cycles (15085 us)
+frame: reply 136 B after 4774737 cycles (198947 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #202 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 32906 cycles (1371 us)
+frame: reply 69 B after 285214 cycles (11883 us)
+mem: disconnect #237 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70865 cycles (2952 us)
+frame: reply 136 B after 362055 cycles (15085 us)
+frame: reply 136 B after 4775202 cycles (198966 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #203 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.86 ms, msg5 0.084 ms
+frame: reply 19 B after 33228 cycles (1384 us)
+frame: reply 69 B after 285864 cycles (11911 us)
+mem: disconnect #238 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70861 cycles (2952 us)
+frame: reply 136 B after 362070 cycles (15086 us)
+frame: reply 136 B after 4775110 cycles (198962 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #204 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33391 cycles (1391 us)
+frame: reply 69 B after 284259 cycles (11844 us)
+mem: disconnect #239 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362046 cycles (15085 us)
+frame: reply 136 B after 4775133 cycles (198963 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #205 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33371 cycles (1390 us)
+frame: reply 69 B after 284419 cycles (11850 us)
+mem: disconnect #240 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362053 cycles (15085 us)
+frame: reply 136 B after 4774758 cycles (198948 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #206 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33006 cycles (1375 us)
+frame: reply 69 B after 285896 cycles (11912 us)
+mem: disconnect #241 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70860 cycles (2952 us)
+frame: reply 136 B after 362070 cycles (15086 us)
+frame: reply 136 B after 4775135 cycles (198963 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #207 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33195 cycles (1383 us)
+frame: reply 69 B after 284006 cycles (11833 us)
+mem: disconnect #242 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362061 cycles (15085 us)
+frame: reply 136 B after 4774875 cycles (198953 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #208 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33016 cycles (1375 us)
+frame: reply 69 B after 284725 cycles (11863 us)
+mem: disconnect #243 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70865 cycles (2952 us)
+frame: reply 136 B after 362060 cycles (15085 us)
+frame: reply 136 B after 4774793 cycles (198949 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #209 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.085 ms
+frame: reply 19 B after 33243 cycles (1385 us)
+frame: reply 69 B after 285681 cycles (11903 us)
+mem: disconnect #244 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70863 cycles (2952 us)
+frame: reply 136 B after 362062 cycles (15085 us)
+frame: reply 136 B after 4774401 cycles (198933 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #210 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.82 ms, msg5 0.084 ms
+frame: reply 19 B after 33371 cycles (1390 us)
+frame: reply 69 B after 284352 cycles (11848 us)
+mem: disconnect #245 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70861 cycles (2952 us)
+frame: reply 136 B after 362056 cycles (15085 us)
+frame: reply 136 B after 4775062 cycles (198960 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #211 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33369 cycles (1390 us)
+frame: reply 69 B after 286165 cycles (11923 us)
+mem: disconnect #246 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70863 cycles (2952 us)
+frame: reply 136 B after 362056 cycles (15085 us)
+frame: reply 136 B after 4775023 cycles (198959 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #212 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33032 cycles (1376 us)
+frame: reply 69 B after 286277 cycles (11928 us)
+mem: disconnect #247 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70860 cycles (2952 us)
+frame: reply 136 B after 362060 cycles (15085 us)
+frame: reply 136 B after 4774751 cycles (198947 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #213 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33000 cycles (1375 us)
+frame: reply 69 B after 286163 cycles (11923 us)
+mem: disconnect #248 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70864 cycles (2952 us)
+frame: reply 136 B after 362059 cycles (15085 us)
+frame: reply 136 B after 4774733 cycles (198947 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #214 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33217 cycles (1384 us)
+frame: reply 69 B after 285940 cycles (11914 us)
+mem: disconnect #249 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362066 cycles (15086 us)
+frame: reply 136 B after 4774875 cycles (198953 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #215 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33192 cycles (1383 us)
+frame: reply 69 B after 285379 cycles (11890 us)
+mem: disconnect #250 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70866 cycles (2952 us)
+frame: reply 136 B after 362073 cycles (15086 us)
+frame: reply 136 B after 4774453 cycles (198935 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #216 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.084 ms
+frame: reply 19 B after 33222 cycles (1384 us)
+frame: reply 69 B after 285547 cycles (11897 us)
+mem: disconnect #251 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362053 cycles (15085 us)
+frame: reply 136 B after 4774675 cycles (198944 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #217 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.084 ms
+frame: reply 19 B after 33369 cycles (1390 us)
+frame: reply 69 B after 286308 cycles (11929 us)
+mem: disconnect #252 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70864 cycles (2952 us)
+frame: reply 136 B after 362059 cycles (15085 us)
+frame: reply 136 B after 4774572 cycles (198940 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #218 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.085 ms
+frame: reply 19 B after 33403 cycles (1391 us)
+frame: reply 69 B after 285536 cycles (11897 us)
+mem: disconnect #253 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70863 cycles (2952 us)
+frame: reply 136 B after 362066 cycles (15086 us)
+frame: reply 136 B after 4774576 cycles (198940 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #219 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.084 ms
+frame: reply 19 B after 33402 cycles (1391 us)
+frame: reply 69 B after 286119 cycles (11921 us)
+mem: disconnect #254 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70770 cycles (2948 us)
+frame: reply 136 B after 362069 cycles (15086 us)
+frame: reply 136 B after 4775065 cycles (198961 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #220 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33381 cycles (1390 us)
+frame: reply 69 B after 284066 cycles (11836 us)
+mem: disconnect #255 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70861 cycles (2952 us)
+frame: reply 136 B after 362058 cycles (15085 us)
+frame: reply 136 B after 4774716 cycles (198946 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #221 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.085 ms
+frame: reply 19 B after 33237 cycles (1384 us)
+frame: reply 69 B after 284410 cycles (11850 us)
+mem: disconnect #256 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70860 cycles (2952 us)
+frame: reply 136 B after 362063 cycles (15085 us)
+frame: reply 136 B after 4774898 cycles (198954 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #222 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33223 cycles (1384 us)
+frame: reply 69 B after 283795 cycles (11824 us)
+mem: disconnect #257 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70863 cycles (2952 us)
+frame: reply 136 B after 362065 cycles (15086 us)
+frame: reply 136 B after 4774918 cycles (198954 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #223 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33359 cycles (1389 us)
+frame: reply 69 B after 284585 cycles (11857 us)
+mem: disconnect #258 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70863 cycles (2952 us)
+frame: reply 136 B after 362061 cycles (15085 us)
+frame: reply 136 B after 4774944 cycles (198956 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #224 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33212 cycles (1383 us)
+frame: reply 69 B after 284980 cycles (11874 us)
+mem: disconnect #259 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70864 cycles (2952 us)
+frame: reply 136 B after 362058 cycles (15085 us)
+frame: reply 136 B after 4775290 cycles (198970 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #225 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.86 ms, msg5 0.084 ms
+frame: reply 19 B after 33192 cycles (1383 us)
+frame: reply 69 B after 286175 cycles (11923 us)
+mem: disconnect #260 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70867 cycles (2952 us)
+frame: reply 136 B after 362074 cycles (15086 us)
+frame: reply 136 B after 4774581 cycles (198940 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #226 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.084 ms
+frame: reply 19 B after 33410 cycles (1392 us)
+frame: reply 69 B after 284772 cycles (11865 us)
+mem: disconnect #261 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70864 cycles (2952 us)
+frame: reply 136 B after 362088 cycles (15087 us)
+frame: reply 136 B after 4774731 cycles (198947 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #227 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.84 ms, msg5 0.084 ms
+frame: reply 19 B after 33206 cycles (1383 us)
+frame: reply 69 B after 285998 cycles (11916 us)
+mem: disconnect #262 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70858 cycles (2952 us)
+frame: reply 136 B after 362052 cycles (15085 us)
+frame: reply 136 B after 4774678 cycles (198944 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #228 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.83 ms, msg5 0.084 ms
+frame: reply 19 B after 33367 cycles (1390 us)
+frame: reply 69 B after 285141 cycles (11880 us)
+mem: disconnect #263 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)
+frame: reply 136 B after 362060 cycles (15085 us)
+frame: reply 136 B after 4786063 cycles (199419 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #229 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 198.31 ms, msg5 0.084 ms
+frame: reply 19 B after 33101 cycles (1379 us)
+frame: reply 69 B after 284454 cycles (11852 us)
+mem: disconnect #264 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70858 cycles (2952 us)
+frame: reply 136 B after 362071 cycles (15086 us)
+frame: reply 136 B after 4774968 cycles (198957 us)
+dlms: associated (client 48, mechanism 127)
+qhls: ASSOCIATED #230 profile 03 carriage a; meter time AARQ 14.72 ms, msg3 197.85 ms, msg5 0.084 ms
+frame: reply 19 B after 33209 cycles (1383 us)
+frame: reply 69 B after 284736 cycles (11864 us)
+mem: disconnect #265 heap_peak 1804 stack_peak 7976 uart_err 0 rx_ovf 0 log_drop 0
+frame: reply 32 B after 70862 cycles (2952 us)

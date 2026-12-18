@@ -1,13 +1,25 @@
-component,flash_B,static_ram_B
-Q-HLS state machine (qhls.c),8671,0
-SHA-256 / HMAC / HKDF (sha256.c),3636,0
-backend glue + GCM (qhls_crypto_m4.c),1620,56
-ML-KEM-768 (pqm4),12668,0
-ML-KEM-512 (pqm4),12716,0
-Keccak / FIPS 202 (pqm4),9404,0
-AES-256 fixsliced (pqm4),5772,0
-GHASH ctmul (BearSSL),908,0
-P-256 (P256-Cortex-M4),5836,0
-libc / libgcc (memcpy etc.),1612,0
-"harness: main, vectors, HAL, libopencm3",553388,23263
-meter total (all but the harness),62843,56
+variant,component,flash_B,static_ram_B
+m4fstack,Q-HLS state machine (qhls.c),8671,0
+m4fstack,SHA-256 / HMAC / HKDF (sha256.c),3636,0
+m4fstack,backend glue + GCM (qhls_crypto_m4.c),1620,56
+m4fstack,ML-KEM-768 (pqm4),12668,0
+m4fstack,ML-KEM-512 (pqm4),12716,0
+m4fstack,Keccak / FIPS 202 (pqm4),9404,0
+m4fstack,AES-256 fixsliced (pqm4),5772,0
+m4fstack,GHASH ctmul (BearSSL),908,0
+m4fstack,P-256 (P256-Cortex-M4),5836,0
+m4fstack,libc / libgcc (memcpy etc.),1612,0
+m4fstack,"harness: main, vectors, HAL, libopencm3",553388,23263
+m4fstack,meter total (all but the harness),62843,56
+m4fspeed,Q-HLS state machine (qhls.c),8671,0
+m4fspeed,SHA-256 / HMAC / HKDF (sha256.c),3636,0
+m4fspeed,backend glue + GCM (qhls_crypto_m4.c),1620,56
+m4fspeed,ML-KEM-768 (pqm4),15364,0
+m4fspeed,ML-KEM-512 (pqm4),15208,0
+m4fspeed,Keccak / FIPS 202 (pqm4),9404,0
+m4fspeed,AES-256 fixsliced (pqm4),5772,0
+m4fspeed,GHASH ctmul (BearSSL),908,0
+m4fspeed,P-256 (P256-Cortex-M4),5836,0
+m4fspeed,libc / libgcc (memcpy etc.),1612,0
+m4fspeed,"harness: main, vectors, HAL, libopencm3",553388,23263
+m4fspeed,meter total (all but the harness),68031,56
