@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove <ARCHIVE>/formal/m1/variants/a_dh2_no_se.spthy
+status=done
+wall=187
+peak_rss_mb=3139

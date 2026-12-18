@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove <ARCHIVE>/formal/m1/variants/b_dh2_no_ecdh.spthy
+status=done
+wall=159
+peak_rss_mb=820

@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove -D=ClientFirst <ARCHIVE>/formal/m1/variants/b_kem_branch.spthy
+status=done
+wall=32
+peak_rss_mb=860

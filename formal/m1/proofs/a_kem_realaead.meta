@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove --auto-sources -D=RealAEAD <ARCHIVE>/formal/m1/variants/a_kem_branch.spthy
+status=done
+wall=403
+peak_rss_mb=4576

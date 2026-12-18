@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove <ARCHIVE>/formal/m1/variants/ctrl_no_bundle_hash.spthy
+status=done
+wall=27
+peak_rss_mb=768

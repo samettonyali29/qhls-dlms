@@ -1,0 +1,4 @@
+cmd=tamarin-prover +RTS -M6G -RTS --prove <ARCHIVE>/formal/m1/variants/ctrl_no_mac_check.spthy
+status=done
+wall=33
+peak_rss_mb=969

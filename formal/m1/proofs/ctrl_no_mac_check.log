@@ -1,0 +1,3105 @@
+theory QHLS_M1_Ctrl_NoMacCheck
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: H/1, HKDFExpand/3, HKDFExtract/2, HMAC/2, KEM_Decaps/2,
+           KEM_Encaps_ct/2, KEM_Encaps_ss/2, KEM_PK/1, aenc/4, fst/1, pair/2, snd/1
+equations:
+    KEM_Decaps(KEM_Encaps_ct(KEM_PK(sk), coins), sk)
+  = KEM_Encaps_ss(KEM_PK(sk), coins),
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction once:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((Once( x ) @ #i) ∧ (Once( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Setup_Meter:
+   [ Fr( ~dkS ), Fr( ~ps ) ]
+  --[ MeterUp( $S, $STs ), Once( <'dev', $S> ), Once( <'title', $STs> ) ]->
+   [
+   !MeterLtk( $S, $STs, ~dkS, ~ps ), Out( <KEM_PK(~dkS), H(<'pub', ~ps>)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup_Client:
+   [ Fr( ~dkC ), Fr( ~pc ) ]
+  --[ ClientUp( $C, $STc ), Once( <'dev', $C> ), Once( <'title', $STc> )
+  ]->
+   [
+   !ClientLtk( $C, $STc, ~dkC, ~pc ), Out( <KEM_PK(~dkC), H(<'pub', ~pc>)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Provision:
+   [ !MeterLtk( $S, $STs, dkS, ps ), !ClientLtk( $C, $STc, dkC, pc ) ]
+  --[ Provisioned( $C, $STc, $S, $STs ) ]->
+   [
+   !CKnows( $C, $STc, $S, $STs, <KEM_PK(dkS), H(<'pub', ps>)> ),
+   !SKnows( $S, $STs, $STc, <KEM_PK(dkC), H(<'pub', pc>)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Meter_Kem:
+   [ !MeterLtk( $S, $STs, dkS, ps ) ] --[ RevKem( $STs ) ]-> [ Out( dkS ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Meter_Ecdh:
+   [ !MeterLtk( $S, $STs, dkS, ps ) ] --[ RevEcdh( $STs ) ]-> [ Out( ps ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Client_Kem:
+   [ !ClientLtk( $C, $STc, dkC, pc ) ] --[ RevKem( $STc ) ]-> [ Out( dkC ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Client_Ecdh:
+   [ !ClientLtk( $C, $STc, dkC, pc ) ] --[ RevEcdh( $STc ) ]-> [ Out( pc ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C1_AARQ:
+   [ !CKnows( $C, $STc, $S, $STs, bS ), Fr( ~Nc ), Fr( ~qc ) ]
+  --[ C_Start( $C, $STc, $STs, ~Nc ) ]->
+   [
+   Out( <'AARQ', $STc, ~Nc, 'Lc', H(<'pub', ~qc>)> ),
+   StC1( $C, $STc, $S, $STs, bS, ~Nc, ~qc )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S2_AARE:
+   [
+   !MeterLtk( $S, $STs, dkS, ps ), !SKnows( $S, $STs, STc, bC ),
+   In( <'AARQ', STc, Nc, Lc, Qc> ), Fr( ~Ns ), Fr( ~qs )
+   ]
+  --[ S_Start( $S, $STs, STc, Nc, ~Ns ) ]->
+   [
+   Out( <'AARE', $STs, ~Ns, 'sel', H(<'pub', ~qs>)> ),
+   StS1( $S, $STs, STc, bC, Nc, Lc, Qc, ~Ns, ~qs )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C3_Msg3:
+   [
+   StC1( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc ),
+   In( <'AARE', STs, Ns, sel, Qs> ), Fr( ~coinsS ), Fr( ~eske )
+   ]
+  --[ Eq( STs, $STs ), C_Msg3( $C, $STc, STs, Nc, Ns ) ]->
+   [
+   Out( <'ACTION', KEM_Encaps_ct(ekS, ~coinsS), KEM_PK(~eske)> ),
+   StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STs, Ns, sel, Qs,
+         KEM_Encaps_ct(ekS, ~coinsS), KEM_Encaps_ss(ekS, ~coinsS), ~eske
+   )
+   ]
+
+  /*
+  rule (modulo AC) C3_Msg3:
+     [
+     StC1( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc ),
+     In( <'AARE', STs.1, Ns, sel, Qs> ), Fr( ~coinsS ), Fr( ~eske )
+     ]
+    --[ Eq( STs.1, $STs ), C_Msg3( $C, $STc, STs.1, Nc, Ns ) ]->
+     [
+     Out( <'ACTION', KEM_Encaps_ct(ekS, ~coinsS), KEM_PK(~eske)> ),
+     StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STs.1, Ns, sel, Qs,
+           KEM_Encaps_ct(ekS, ~coinsS), KEM_Encaps_ss(ekS, ~coinsS), ~eske
+     )
+     ]
+  */
+
+rule (modulo E) S4_Msg4:
+   [
+   StS1( $S, $STs, STc, <ekC, Pc>, Nc, Lc, Qc, ~Ns, ~qs ),
+   !MeterLtk( $S, $STs, dkS, ps ), In( <'ACTION', ctS, epke> ),
+   Fr( ~coinsC ), Fr( ~coinsE )
+   ]
+  --[
+  S_Msg4( $S, $STs, STc,
+          H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+             H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+             KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+  ),
+  S_Running( $S, $STs, STc,
+             H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+             HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                       H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                       epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                    <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                     KEM_Encaps_ss(epke, ~coinsE)>),
+                        'ded', '32')
+  )
+  ]->
+   [
+   Out( <'ACTIONRSP', KEM_Encaps_ct(ekC, ~coinsC), 
+         KEM_Encaps_ct(epke, ~coinsE), 
+         HMAC(HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                        H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                        epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                     <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                      KEM_Encaps_ss(epke, ~coinsE)>),
+                         'sfin', '32'),
+              H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                 H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                 KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+        >
+   ),
+   StS2( $S, $STs, STc,
+         H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+            H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+            KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+         H(<
+            H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+               H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+               KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+            HMAC(HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                           H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), 
+                                           ctS, epke, KEM_Encaps_ct(ekC, ~coinsC), 
+                                           KEM_Encaps_ct(epke, ~coinsE)>),
+                                        <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                         KEM_Encaps_ss(epke, ~coinsE)>),
+                            'sfin', '32'),
+                 H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                    H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                    KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+           >),
+         HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                   epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                 KEM_Encaps_ss(epke, ~coinsE)>),
+                    'cfin', '32'),
+         HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                   epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                 KEM_Encaps_ss(epke, ~coinsE)>),
+                    'ded', '32'),
+         HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                   epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                <'z1', 'z2', 'z3', KEM_Decaps(ctS, dkS), KEM_Encaps_ss(ekC, ~coinsC), 
+                                 KEM_Encaps_ss(epke, ~coinsE)>),
+                    'ak', '32')
+   )
+   ]
+
+  /*
+  rule (modulo AC) S4_Msg4:
+     [
+     StS1( $S, $STs, STc, <ekC, Pc>, Nc, Lc, Qc, ~Ns, ~qs ),
+     !MeterLtk( $S, $STs, dkS, ps ), In( <'ACTION', ctS, epke> ),
+     Fr( ~coinsC ), Fr( ~coinsE )
+     ]
+    --[
+    S_Msg4( $S, $STs, STc,
+            H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+               H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+               KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+    ),
+    S_Running( $S, $STs, STc,
+               H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                  H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                  KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+               HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                         H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), 
+                                         ctS, epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                        >),
+                                      <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                       KEM_Encaps_ss(epke, ~coinsE)>),
+                          'ded', '32')
+    )
+    ]->
+     [
+     Out( <'ACTIONRSP', KEM_Encaps_ct(ekC, ~coinsC), 
+           KEM_Encaps_ct(epke, ~coinsE), 
+           HMAC(HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                          H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), 
+                                          ctS, epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                         >),
+                                       <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                        KEM_Encaps_ss(epke, ~coinsE)>),
+                           'sfin', '32'),
+                H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                   H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                   KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+          >
+     ),
+     StS2( $S, $STs, STc,
+           H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+              H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+              KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+           H(<
+              H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                 H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                 KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+              HMAC(HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                             H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), 
+                                             ctS, epke, KEM_Encaps_ct(ekC, ~coinsC), 
+                                             KEM_Encaps_ct(epke, ~coinsE)>),
+                                          <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                           KEM_Encaps_ss(epke, ~coinsE)>),
+                              'sfin', '32'),
+                   H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                      H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, epke, 
+                      KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+             >),
+           HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                     epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                   KEM_Encaps_ss(epke, ~coinsE)>),
+                      'cfin', '32'),
+           HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                     epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                   KEM_Encaps_ss(epke, ~coinsE)>),
+                      'ded', '32'),
+           HKDFExpand(HKDFExtract(H(<'v0a', STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(dkS), H(<'pub', ps>)>), H(<ekC, Pc>), ctS, 
+                                     epke, KEM_Encaps_ct(ekC, ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', z, KEM_Encaps_ss(ekC, ~coinsC), 
+                                   KEM_Encaps_ss(epke, ~coinsE)>),
+                      'ak', '32')
+     )
+     ]
+    variants (modulo AC)
+    1. ctS   = ctS.28
+       dkS   = dkS.29
+       z     = KEM_Decaps(ctS.28, dkS.29)
+    
+    2. ctS   = KEM_Encaps_ct(KEM_PK(dkS.244), x.474)
+       dkS   = dkS.244
+       z     = KEM_Encaps_ss(KEM_PK(dkS.244), x.474)
+  */
+
+rule (modulo E) C5_Accept:
+   [
+   StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STs, Ns, sel, Qs, ctS, KS,
+         ~eske
+   ),
+   !ClientLtk( $C, $STc, dkC, pc ), In( <'ACTIONRSP', ctC, cte, MACS> )
+   ]
+  --[
+  C_Running( $C, $STc, $STs, STs,
+             H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                cte>),
+             HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                       H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                       ctS, KEM_PK(~eske), ctC, cte>),
+                                    <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), KEM_Decaps(cte, ~eske)>),
+                        'ded', '32')
+  ),
+  C_Accept( $C, $STc, $STs, STs,
+            H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+               H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+               cte>),
+            HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                      H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                      ctS, KEM_PK(~eske), ctC, cte>),
+                                   <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), KEM_Decaps(cte, ~eske)>),
+                       'ded', '32')
+  )
+  ]->
+   [
+   Out( <'ACTION', 
+         HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                        H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                        ctS, KEM_PK(~eske), ctC, cte>),
+                                     <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), KEM_Decaps(cte, ~eske)>),
+                         'cfin', '32'),
+              H(<
+                 H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                    H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                    cte>), 
+                 HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                                H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                                H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, cte
+                                               >),
+                                             <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), 
+                                              KEM_Decaps(cte, ~eske)>),
+                                 'sfin', '32'),
+                      H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                         H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                         cte>))
+                >))
+        >
+   ),
+   !CliAssoc( $C, $STc, $STs,
+              H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                 H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                 cte>),
+              HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                        H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                        ctS, KEM_PK(~eske), ctC, cte>),
+                                     <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), KEM_Decaps(cte, ~eske)>),
+                         'ded', '32'),
+              HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs, Nc, Ns, 'Lc', sel, 
+                                        H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                        ctS, KEM_PK(~eske), ctC, cte>),
+                                     <'z1', 'z2', 'z3', KS, KEM_Decaps(ctC, dkC), KEM_Decaps(cte, ~eske)>),
+                         'ak', '32')
+   )
+   ]
+
+  /*
+  rule (modulo AC) C5_Accept:
+     [
+     StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STs.1, Ns, sel, Qs, ctS,
+           KS, ~eske
+     ),
+     !ClientLtk( $C, $STc, dkC, pc ), In( <'ACTIONRSP', ctC, cte, MACS> )
+     ]
+    --[
+    C_Running( $C, $STc, $STs, STs.1,
+               H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                  H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                  cte>),
+               HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                         H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                         ctS, KEM_PK(~eske), ctC, cte>),
+                                      <'z1', 'z2', 'z3', KS, z, z.1>),
+                          'ded', '32')
+    ),
+    C_Accept( $C, $STc, $STs, STs.1,
+              H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                 H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                 cte>),
+              HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                        H(<'pub', ~qc>), Qs, H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), 
+                                        ctS, KEM_PK(~eske), ctC, cte>),
+                                     <'z1', 'z2', 'z3', KS, z, z.1>),
+                         'ded', '32')
+    )
+    ]->
+     [
+     Out( <'ACTION', 
+           HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                          H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                          H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, cte>),
+                                       <'z1', 'z2', 'z3', KS, z, z.1>),
+                           'cfin', '32'),
+                H(<
+                   H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                      H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                      cte>), 
+                   HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                                  H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                                  H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                                                  cte>),
+                                               <'z1', 'z2', 'z3', KS, z, z.1>),
+                                   'sfin', '32'),
+                        H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                           H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                           cte>))
+                  >))
+          >
+     ),
+     !CliAssoc( $C, $STc, $STs,
+                H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                   H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                   cte>),
+                HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                          H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                          H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, cte>),
+                                       <'z1', 'z2', 'z3', KS, z, z.1>),
+                           'ded', '32'),
+                HKDFExpand(HKDFExtract(H(<'v0a', $STc, STs.1, Nc, Ns, 'Lc', sel, 
+                                          H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                          H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, cte>),
+                                       <'z1', 'z2', 'z3', KS, z, z.1>),
+                           'ak', '32')
+     )
+     ]
+    variants (modulo AC)
+    1. ~eske = ~eske.44
+       ctC   = ctC.53
+       cte   = cte.55
+       dkC   = dkC.56
+       z     = KEM_Decaps(ctC.53, dkC.56)
+       z.1   = KEM_Decaps(cte.55, ~eske.44)
+    
+    2. ~eske = ~eske.405
+       ctC   = KEM_Encaps_ct(KEM_PK(dkC.417), x.804)
+       cte   = cte.416
+       dkC   = dkC.417
+       z     = KEM_Encaps_ss(KEM_PK(dkC.417), x.804)
+       z.1   = KEM_Decaps(cte.416, ~eske.405)
+    
+    3. ~eske = ~eske.415
+       ctC   = ctC.424
+       cte   = KEM_Encaps_ct(KEM_PK(~eske.415), x.824)
+       dkC   = dkC.427
+       z     = KEM_Decaps(ctC.424, dkC.427)
+       z.1   = KEM_Encaps_ss(KEM_PK(~eske.415), x.824)
+    
+    4. ~eske = ~eske.416
+       ctC   = KEM_Encaps_ct(KEM_PK(dkC.428), x.824)
+       cte   = KEM_Encaps_ct(KEM_PK(~eske.416), x.826)
+       dkC   = dkC.428
+       z     = KEM_Encaps_ss(KEM_PK(dkC.428), x.824)
+       z.1   = KEM_Encaps_ss(KEM_PK(~eske.416), x.826)
+  */
+
+rule (modulo E) S6_Accept:
+   [
+   StS2( $S, $STs, STc, TH2, TH3, KfinC, Kded, AKs ), In( <'ACTION', MACC> )
+   ]
+  --[ Eq( MACC, HMAC(KfinC, TH3) ), S_Accept( $S, $STs, STc, TH2, Kded )
+  ]->
+   [
+   Out( <'ACTIONRSP', 'success'> ),
+   !SrvAssoc( $S, $STs, STc, TH2, Kded, AKs )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Get_Prot:
+   [ !CliAssoc( $C, $STc, $STs, TH2, Kded, AKs ), Fr( ~iid ), In( ic ) ]
+  --[ C_Req( $C, $STc, $STs, TH2, ~iid ) ]->
+   [
+   Out( <'SC3F', ic, 
+         aenc(Kded, <$STc, ic>, <'SC3F', AKs>, <'GETREQ', ~iid, 'clock'>)>
+   ),
+   StCReq( $C, $STc, $STs, TH2, Kded, AKs, ~iid )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Get_Prot:
+   [
+   !SrvAssoc( $S, $STs, STc, TH2, Kded, AKs ),
+   In( <'SC3F', ic, 
+        aenc(Kded, <STc, ic>, <'SC3F', AKs>, <'GETREQ', iid, 'clock'>)>
+   ),
+   Fr( ~val ), In( ics )
+   ]
+  --[
+  S_Exec( $S, $STs, STc, TH2, iid ), S_Val( $S, $STs, STc, TH2, iid, ~val )
+  ]->
+   [
+   Out( <'SC3F', ics, 
+         aenc(Kded, <$STs, ics>, <'SC3F', AKs>, <'GETRSP', iid, ~val>)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Rsp_Prot:
+   [
+   StCReq( $C, $STc, $STs, TH2, Kded, AKs, ~iid ),
+   In( <'SC3F', ics, 
+        aenc(Kded, <$STs, ics>, <'SC3F', AKs>, <'GETRSP', ~iid, val>)>
+   )
+   ]
+  --[ C_Rsp( $C, $STc, $STs, TH2, ~iid, val ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma exec_handshake:
+  exists-trace
+  "∃ C S STc STs th k #i #j.
+    (((C_Accept( C, STc, STs, STs, th, k ) @ #i) ∧
+      (S_Accept( S, STs, STc, th, k ) @ #j)) ∧
+     (¬(∃ t #r. RevKem( t ) @ #r))) ∧
+    (¬(∃ t #r. RevEcdh( t ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C S STc STs th k #i #j.
+  (C_Accept( C, STc, STs, STs, th, k ) @ #i) ∧
+  (S_Accept( S, STs, STc, th, k ) @ #j)
+ ∧
+  (∀ t #r. (RevKem( t ) @ #r) ⇒ ⊥) ∧ (∀ t #r. (RevEcdh( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, $STs, Ns, sel, Qs,
+             ctS, KS, ~eske
+       ) ▶₀ #i )
+  case C3_Msg3
+  solve( !ClientLtk( $C, $STc, dkC, pc ) ▶₁ #i )
+    case Setup_Client
+    solve( StS2( $S.1, $STs, $STc,
+                 H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                    H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                    KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                 TH3, KfinC,
+                 HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, 
+                                           H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                           H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                           KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                                        <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>),
+                            'ded', '32'),
+                 AKs
+           ) ▶₀ #j )
+      case S4_Msg4
+      solve( !KU( ~Nc ) @ #vk.28 )
+        case C1_AARQ
+        solve( !KU( ~Ns ) @ #vk.17 )
+          case S2_AARE
+          solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 
+                                                     'Lc', 'sel', H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                     KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                  <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                   KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                      'cfin', '32'),
+                           H(<
+                              H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', H(<'pub', ~qc>), 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                 KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>), 
+                              HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                                                             H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                             KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), 
+                                                             KEM_PK(~eske), 
+                                                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                             KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                          <'z1', 'z2', 'z3', 
+                                                           KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                           KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                           KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                              'sfin', '32'),
+                                   H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', H(<'pub', ~qc>), 
+                                      H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                      H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                      KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                      KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                      KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>))
+                             >))
+                 ) @ #vk.15 )
+            case C5_Accept
+            solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS) ) @ #vk.25 )
+              case C3_Msg3
+              solve( !KU( KEM_PK(~eske) ) @ #vk.26 )
+                case C3_Msg3
+                solve( !KU( H(<'pub', ~qc>) ) @ #vk.31 )
+                  case C1_AARQ
+                  solve( !KU( KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC) ) @ #vk.18 )
+                    case S4_Msg4
+                    solve( !KU( KEM_Encaps_ct(KEM_PK(~eske), ~coinsE) ) @ #vk.21 )
+                      case S4_Msg4
+                      solve( !KU( H(<'pub', ~qs>) ) @ #vk.28 )
+                        case S2_AARE
+                        SOLVED // trace found
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma key_secrecy:
+  all-traces
+  "∀ C STc STs STsc th k #i.
+    (((((C_Accept( C, STc, STs, STsc, th, k ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (¬(∃ #j. K( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs STsc th k #i.
+  (C_Accept( C, STc, STs, STsc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (∃ #j. (K( k ) @ #j))"
+*/
+simplify
+solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STsc, Ns, sel, Qs,
+             ctS, KS, ~eske
+       ) ▶₀ #i )
+  case C3_Msg3
+  solve( !ClientLtk( $C, $STc, dkC, pc ) ▶₁ #i )
+    case Setup_Client
+    solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', 
+                                          sel, H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                          KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                                       <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>),
+                           'ded', '32')
+           ) @ #vk.7 )
+      case c_HKDFExpand
+      solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, 
+                                 H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>)
+             ) @ #vk.17 )
+        case c_HKDFExtract
+        solve( !KU( H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), 
+                       Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>)
+               ) @ #vk.20 )
+          case c_H
+          solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.33 )
+            case C3_Msg3
+            solve( !KU( ~dkS ) @ #vk.55 )
+              case Reveal_Meter_Kem
+              by contradiction /* from formulas */
+            qed
+          next
+            case c_KEM_Encaps_ss
+            by solve( !KU( ~coinsS ) @ #vk.56 )
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma peer_identity:
+  all-traces
+  "∀ C STc STs STsc th k #i.
+    (((((C_Accept( C, STc, STs, STsc, th, k ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (STsc = STs)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs STsc th k #i.
+  (C_Accept( C, STc, STs, STsc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (¬(STsc = STs))"
+*/
+simplify
+solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STsc, Ns, sel, Qs,
+             ctS, KS, ~eske
+       ) ▶₀ #i )
+  case C3_Msg3
+  by contradiction /* from formulas */
+qed
+
+lemma agreement_client_injective:
+  all-traces
+  "∀ C STc STs STsc th k #i.
+    (((((C_Accept( C, STc, STs, STsc, th, k ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    ((∃ S #j. (S_Running( S, STs, STc, th, k ) @ #j) ∧ (#j < #i)) ∧
+     (¬(∃ C2 STc2 STs2 STsc2 k2 #i2.
+         (C_Accept( C2, STc2, STs2, STsc2, th, k2 ) @ #i2) ∧ (¬(#i2 = #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs STsc th k #i.
+  (C_Accept( C, STc, STs, STsc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (((∀ S #j. (S_Running( S, STs, STc, th, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ C2 STc2 STs2 STsc2 k2 #i2.
+      (C_Accept( C2, STc2, STs2, STsc2, th, k2 ) @ #i2) ∧ ¬(#i2 = #i))))"
+*/
+simplify
+solve( (∀ S #j.
+         (S_Running( S, $STs, $STc,
+                     H(<'v0a', $STc, STsc, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                        H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                        cte>),
+                     HKDFExpand(HKDFExtract(H(<'v0a', $STc, STsc, Nc, Ns, 'Lc', sel, 
+                                               H(<'pub', ~qc>), Qs, H(<ekS, Ps>), 
+                                               H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, cte
+                                              >),
+                                            <'z1', 'z2', 'z3', KS, z, z.1>),
+                                'ded', '32')
+          ) @ #j)
+        ⇒
+         ¬(#j < #i))  ∥
+       (∃ C2 STc2 STs2 STsc2 k2 #i2.
+         (C_Accept( C2, STc2, STs2, STsc2,
+                    H(<'v0a', $STc, STsc, Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                       H(<ekS, Ps>), H(<KEM_PK(dkC), H(<'pub', pc>)>), ctS, KEM_PK(~eske), ctC, 
+                       cte>),
+                    k2
+          ) @ #i2)
+        ∧
+         ¬(#i2 = #i)) )
+  case case_1
+  solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STsc, Ns, sel, Qs,
+               ctS, KS, ~eske
+         ) ▶₀ #i )
+    case C3_Msg3
+    solve( !ClientLtk( $C, $STc, dkC, pc ) ▶₁ #i )
+      case Setup_Client
+      solve( splitEqs(0) )
+        case split_case_1
+        SOLVED // trace found
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_meter_injective:
+  all-traces
+  "∀ S STs STc th k #i.
+    (((((S_Accept( S, STs, STc, th, k ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    ((∃ C STsc #j. (C_Accept( C, STc, STs, STsc, th, k ) @ #j) ∧ (#j < #i)) ∧
+     (¬(∃ S2 STs2 STc2 k2 #i2.
+         (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ (¬(#i2 = #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th k #i.
+  (S_Accept( S, STs, STc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (((∀ C STsc #j.
+      (C_Accept( C, STc, STs, STsc, th, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ S2 STs2 STc2 k2 #i2.
+      (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ ¬(#i2 = #i))))"
+*/
+simplify
+solve( (∀ C STsc #j.
+         (C_Accept( C, STc, $STs, STsc, th, k ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ S2 STs2 STc2 k2 #i2.
+         (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+    case S4_Msg4
+    solve( splitEqs(1) )
+      case split_case_1
+      solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                 Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ct(epke, ~coinsE)>),
+                                              <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ss(epke, ~coinsE)>),
+                                  'cfin', '32'),
+                       H(<
+                          H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                             KEM_Encaps_ct(epke, ~coinsE)>), 
+                          HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                         Qc, H(<'pub', ~qs>), 
+                                                         H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ct(epke, ~coinsE)>),
+                                                      <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                       KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ss(epke, ~coinsE)>),
+                                          'sfin', '32'),
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                  KEM_Encaps_ct(epke, ~coinsE)>))
+                         >))
+             ) @ #vk.3 )
+        case c_HMAC
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'cfin', '32')
+               ) @ #vk.16 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.18 )
+            case c_HKDFExtract
+            solve( !KU( KEM_Decaps(ctS, ~dkS) ) @ #vk.29 )
+              case c_KEM_Decaps
+              solve( !KU( ~dkS ) @ #vk.33 )
+                case Reveal_Meter_Kem
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case split_case_2
+      solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                 Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                 KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ct(epke, ~coinsE)>),
+                                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ss(epke, ~coinsE)>),
+                                  'cfin', '32'),
+                       H(<
+                          H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                          HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                         Qc, H(<'pub', ~qs>), 
+                                                         H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                         KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ct(epke, ~coinsE)>),
+                                                      <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                       KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ss(epke, ~coinsE)>),
+                                          'sfin', '32'),
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                         >))
+             ) @ #vk.3 )
+        case C5_Accept
+        by contradiction /* from formulas */
+      next
+        case c_HMAC
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                              KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'cfin', '32')
+               ) @ #vk.16 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                     epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                    >),
+                                  <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.18 )
+            case c_HKDFExtract
+            solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), x) ) @ #vk.7 )
+              case C3_Msg3
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE)>),
+                                                         <'z1', 'z2', 'z3', 
+                                                          KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                            >)
+                     ) @ #vk.18 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                       ) @ #vk.21 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.36 )
+                    case C3_Msg3
+                    solve( !KU( ~dkS ) @ #vk.66 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsS ) @ #vk.67 )
+                  qed
+                qed
+              qed
+            next
+              case S4_Msg4
+              solve( splitEqs(3) )
+                case split_case_1
+                solve( !KU( H(<
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                               HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                              Qc, H(<'pub', ~qs>), 
+                                                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                              KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                           <'z1', 'z2', 'z3', 
+                                                            KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                               'sfin', '32'),
+                                    H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                              >)
+                       ) @ #vk.20 )
+                  case c_H
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                         ) @ #vk.23 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                      case S4_Msg4
+                      solve( !KU( ~dkS ) @ #vk.70 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsE ) @ #vk.70 )
+                    qed
+                  qed
+                qed
+              next
+                case split_case_2
+                solve( !KU( H(<
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                               HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                              Qc, H(<'pub', ~qs>), 
+                                                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                              KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                           <'z1', 'z2', 'z3', 
+                                                            KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                               'sfin', '32'),
+                                    H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                              >)
+                       ) @ #vk.20 )
+                  case c_H
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                         ) @ #vk.23 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                      case S4_Msg4
+                      solve( !KU( ~dkS ) @ #vk.70 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsE ) @ #vk.70 )
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_KEM_Encaps_ct
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE)>),
+                                                         <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                            >)
+                     ) @ #vk.18 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                               epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                              >)
+                       ) @ #vk.21 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), x) ) @ #vk.36 )
+                    case C3_Msg3
+                    solve( !KU( ~dkS ) @ #vk.68 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.64 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.43 )
+                      case S4_Msg4
+                      solve( !KU( ~dkC ) @ #vk.60 )
+                        case Reveal_Client_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsC ) @ #vk.61 )
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+      case S4_Msg4
+      solve( StS2( $S.1, $STs.1, STc2,
+                   H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                      H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                      ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                      KEM_Encaps_ct(epke, ~coinsE)>),
+                   TH3, KfinC, k2, AKs
+             ) ▶₀ #i2 )
+        case S4_Msg4
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+      case S4_Msg4
+      solve( StS2( $S.1, $STs.1, STc2,
+                   H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                      H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                      ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                      KEM_Encaps_ct(epke, ~coinsE)>),
+                   TH3, KfinC, k2, AKs
+             ) ▶₀ #i2 )
+        case S4_Msg4
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma agreement_meter_running:
+  all-traces
+  "∀ S STs STc th k #i.
+    (((((S_Accept( S, STs, STc, th, k ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    ((∃ C STsc #j.
+       (C_Running( C, STc, STs, STsc, th, k ) @ #j) ∧ (#j < #i)) ∧
+     (¬(∃ S2 STs2 STc2 k2 #i2.
+         (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ (¬(#i2 = #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th k #i.
+  (S_Accept( S, STs, STc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (((∀ C STsc #j.
+      (C_Running( C, STc, STs, STsc, th, k ) @ #j) ⇒ ¬(#j < #i)) ∨
+    (∃ S2 STs2 STc2 k2 #i2.
+      (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ ¬(#i2 = #i))))"
+*/
+simplify
+solve( (∀ C STsc #j.
+         (C_Running( C, STc, $STs, STsc, th, k ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∃ S2 STs2 STc2 k2 #i2.
+         (S_Accept( S2, STs2, STc2, th, k2 ) @ #i2) ∧ ¬(#i2 = #i)) )
+  case case_1
+  solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+    case S4_Msg4
+    solve( splitEqs(1) )
+      case split_case_1
+      solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                 Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ct(epke, ~coinsE)>),
+                                              <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ss(epke, ~coinsE)>),
+                                  'cfin', '32'),
+                       H(<
+                          H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                             KEM_Encaps_ct(epke, ~coinsE)>), 
+                          HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                         Qc, H(<'pub', ~qs>), 
+                                                         H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ct(epke, ~coinsE)>),
+                                                      <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                       KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ss(epke, ~coinsE)>),
+                                          'sfin', '32'),
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                  KEM_Encaps_ct(epke, ~coinsE)>))
+                         >))
+             ) @ #vk.3 )
+        case c_HMAC
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'cfin', '32')
+               ) @ #vk.16 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.18 )
+            case c_HKDFExtract
+            solve( !KU( KEM_Decaps(ctS, ~dkS) ) @ #vk.29 )
+              case c_KEM_Decaps
+              solve( !KU( ~dkS ) @ #vk.33 )
+                case Reveal_Meter_Kem
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case split_case_2
+      solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                 Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                 KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ct(epke, ~coinsE)>),
+                                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ss(epke, ~coinsE)>),
+                                  'cfin', '32'),
+                       H(<
+                          H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                          HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                         Qc, H(<'pub', ~qs>), 
+                                                         H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                         KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ct(epke, ~coinsE)>),
+                                                      <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                       KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ss(epke, ~coinsE)>),
+                                          'sfin', '32'),
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                         >))
+             ) @ #vk.3 )
+        case C5_Accept
+        by contradiction /* from formulas */
+      next
+        case c_HMAC
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                              KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'cfin', '32')
+               ) @ #vk.16 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                     epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                    >),
+                                  <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.18 )
+            case c_HKDFExtract
+            solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), x) ) @ #vk.7 )
+              case C3_Msg3
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE)>),
+                                                         <'z1', 'z2', 'z3', 
+                                                          KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                            >)
+                     ) @ #vk.18 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                       ) @ #vk.21 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.36 )
+                    case C3_Msg3
+                    solve( !KU( ~dkS ) @ #vk.66 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsS ) @ #vk.67 )
+                  qed
+                qed
+              qed
+            next
+              case S4_Msg4
+              solve( splitEqs(3) )
+                case split_case_1
+                solve( !KU( H(<
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                               HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                              Qc, H(<'pub', ~qs>), 
+                                                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                              KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                           <'z1', 'z2', 'z3', 
+                                                            KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                               'sfin', '32'),
+                                    H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                              >)
+                       ) @ #vk.20 )
+                  case c_H
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                         ) @ #vk.23 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                      case S4_Msg4
+                      solve( !KU( ~dkS ) @ #vk.70 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsE ) @ #vk.70 )
+                    qed
+                  qed
+                qed
+              next
+                case split_case_2
+                solve( !KU( H(<
+                               H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                  KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                               HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                              Qc, H(<'pub', ~qs>), 
+                                                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                              KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                           <'z1', 'z2', 'z3', 
+                                                            KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                               'sfin', '32'),
+                                    H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                              >)
+                       ) @ #vk.20 )
+                  case c_H
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                         ) @ #vk.23 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                      case S4_Msg4
+                      solve( !KU( ~dkS ) @ #vk.70 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsE ) @ #vk.70 )
+                    qed
+                  qed
+                qed
+              qed
+            next
+              case c_KEM_Encaps_ct
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE)>),
+                                                         <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                            >)
+                     ) @ #vk.18 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                               epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                              >)
+                       ) @ #vk.21 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), x) ) @ #vk.36 )
+                    case C3_Msg3
+                    solve( !KU( ~dkS ) @ #vk.68 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.64 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.43 )
+                      case S4_Msg4
+                      solve( !KU( ~dkC ) @ #vk.60 )
+                        case Reveal_Client_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsC ) @ #vk.61 )
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( (#i2 < #i)  ∥ (#i < #i2) )
+    case case_1
+    solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+      case S4_Msg4
+      solve( StS2( $S.1, $STs.1, STc2,
+                   H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                      H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                      ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                      KEM_Encaps_ct(epke, ~coinsE)>),
+                   TH3, KfinC, k2, AKs
+             ) ▶₀ #i2 )
+        case S4_Msg4
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case case_2
+    solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+      case S4_Msg4
+      solve( StS2( $S.1, $STs.1, STc2,
+                   H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                      H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                      ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                      KEM_Encaps_ct(epke, ~coinsE)>),
+                   TH3, KfinC, k2, AKs
+             ) ▶₀ #i2 )
+        case S4_Msg4
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma exec_protected_get:
+  exists-trace
+  "∃ C S STc STs th iid val #i #j #k.
+    ((((C_Req( C, STc, STs, th, iid ) @ #i) ∧
+       (S_Val( S, STs, STc, th, iid, val ) @ #j)) ∧
+      (C_Rsp( C, STc, STs, th, iid, val ) @ #k)) ∧
+     (¬(∃ t #r. RevKem( t ) @ #r))) ∧
+    (¬(∃ t #r. RevEcdh( t ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ C S STc STs th iid val #i #j #k.
+  (C_Req( C, STc, STs, th, iid ) @ #i) ∧
+  (S_Val( S, STs, STc, th, iid, val ) @ #j) ∧
+  (C_Rsp( C, STc, STs, th, iid, val ) @ #k)
+ ∧
+  (∀ t #r. (RevKem( t ) @ #r) ⇒ ⊥) ∧ (∀ t #r. (RevEcdh( t ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !CliAssoc( $C, $STc, $STs, th, Kded, AKs ) ▶₀ #i )
+  case C5_Accept
+  solve( !SrvAssoc( $S, $STs, $STc,
+                    H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), Qs, 
+                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                    Kded, AKs
+         ) ▶₀ #j )
+    case S6_Accept
+    solve( StCReq( $C, $STc, $STs,
+                   H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', H(<'pub', ~qc>), 
+                      H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                      H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                      KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                      KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                      KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                   Kded, AKs, ~iid
+           ) ▶₀ #k )
+      case C_Get_Prot
+      solve( !KU( aenc(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 
+                                                 'Lc', 'sel', H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                  'ded', '32'),
+                       <$STc, ic.1>,
+                       <'SC3F', 
+                        HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                                                  H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                  H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                  H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                  KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                  KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                  KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                               <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                   'ak', '32')
+                       >,
+                       <'GETREQ', ~iid, 'clock'>)
+             ) @ #vk.6 )
+        case C_Get_Prot
+        solve( !KU( aenc(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 
+                                                   'Lc', 'sel', H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                   KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                   KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                 KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                    'ded', '32'),
+                         <$STs, ics.1>,
+                         <'SC3F', 
+                          HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                                                    H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                    H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                    H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                    KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                    KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                    KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                 <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                  KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                  KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                     'ak', '32')
+                         >,
+                         <'GETRSP', ~iid, ~val>)
+               ) @ #vk.9 )
+          case S_Get_Prot
+          solve( !KU( ~Nc ) @ #vk.37 )
+            case C1_AARQ
+            solve( !KU( ~Ns ) @ #vk.22 )
+              case S2_AARE
+              solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 
+                                                         'Lc', 'sel', H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                         H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                         KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                      <'z1', 'z2', 'z3', 
+                                                       KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                       KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                          'cfin', '32'),
+                               H(<
+                                  H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', H(<'pub', ~qc>), 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                     KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>), 
+                                  HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                                                                 H(<'pub', ~qc>), H(<'pub', ~qs>), 
+                                                                 H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), 
+                                                                 KEM_PK(~eske), 
+                                                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                                 KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>),
+                                                              <'z1', 'z2', 'z3', 
+                                                               KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                               KEM_Encaps_ss(KEM_PK(~eske), ~coinsE)>),
+                                                  'sfin', '32'),
+                                       H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', H(<'pub', ~qc>), 
+                                          H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                          KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                                          KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                          KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>))
+                                 >))
+                     ) @ #vk.32 )
+                case C5_Accept
+                solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS) ) @ #vk.34 )
+                  case C3_Msg3
+                  solve( !KU( KEM_PK(~eske) ) @ #vk.35 )
+                    case C3_Msg3
+                    solve( !KU( H(<'pub', ~qc>) ) @ #vk.40 )
+                      case C1_AARQ
+                      solve( !KU( KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC) ) @ #vk.27 )
+                        case S4_Msg4
+                        solve( !KU( KEM_Encaps_ct(KEM_PK(~eske), ~coinsE) ) @ #vk.30 )
+                          case S4_Msg4
+                          solve( !KU( H(<'pub', ~qs>) ) @ #vk.36 )
+                            case S2_AARE
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma serve_only_when_associated:
+  all-traces
+  "∀ S STs STc th iid #i.
+    (S_Exec( S, STs, STc, th, iid ) @ #i) ⇒
+    (∃ k #j. (S_Accept( S, STs, STc, th, k ) @ #j) ∧ (¬(#i < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th iid #i.
+  (S_Exec( S, STs, STc, th, iid ) @ #i)
+ ∧
+  ∀ k #j. (S_Accept( S, STs, STc, th, k ) @ #j) ⇒ #i < #j"
+*/
+simplify
+solve( !SrvAssoc( $S, $STs, STc, th, Kded, AKs ) ▶₀ #i )
+  case S6_Accept
+  by contradiction /* cyclic */
+qed
+
+lemma request_authenticity:
+  all-traces
+  "∀ S STs STc th iid #i.
+    (((((S_Exec( S, STs, STc, th, iid ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (∃ C #j. (C_Req( C, STc, STs, th, iid ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th iid #i.
+  (S_Exec( S, STs, STc, th, iid ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ C #j. (C_Req( C, STc, STs, th, iid ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( !SrvAssoc( $S, $STs, STc, th, Kded, AKs ) ▶₀ #i )
+  case S6_Accept
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( aenc(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                               Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                            <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                'ded', '32'),
+                     <$STc, ic>,
+                     <'SC3F', 
+                      HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                                H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                KEM_Encaps_ct(epke, ~coinsE)>),
+                                             <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                              KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ss(epke, ~coinsE)>),
+                                 'ak', '32')
+                     >,
+                     <'GETREQ', iid, 'clock'>)
+           ) @ #vk.4 )
+      case c_aenc
+      solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                            'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                           >),
+                                         <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                         >),
+                             'ded', '32')
+             ) @ #vk.24 )
+        case c_HKDFExpand
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'ak', '32')
+               ) @ #vk.26 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                  <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.31 )
+            case c_HKDFExtract
+            solve( !KU( KEM_Decaps(ctS, ~dkS) ) @ #vk.43 )
+              case c_KEM_Decaps
+              solve( !KU( ~dkS ) @ #vk.47 )
+                case Reveal_Meter_Kem
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( aenc(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                               Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                               KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                            <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                'ded', '32'),
+                     <$STc, ic>,
+                     <'SC3F', 
+                      HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                                H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                KEM_Encaps_ct(epke, ~coinsE)>),
+                                             <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                              KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ss(epke, ~coinsE)>),
+                                 'ak', '32')
+                     >,
+                     <'GETREQ', iid, 'clock'>)
+           ) @ #vk.4 )
+      case C_Get_Prot
+      by contradiction /* from formulas */
+    next
+      case c_aenc
+      solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                            'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                            KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                           >),
+                                         <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                         >),
+                             'ded', '32')
+             ) @ #vk.24 )
+        case c_HKDFExpand
+        solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                              'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                              KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ct(epke, ~coinsE)>),
+                                           <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                            KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                           >),
+                               'ak', '32')
+               ) @ #vk.26 )
+          case c_HKDFExpand
+          solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                     H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                     H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                     epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                    >),
+                                  <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                   KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+                 ) @ #vk.31 )
+            case c_HKDFExtract
+            solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                       Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                       KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ct(epke, ~coinsE)>),
+                                                    <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                     KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                     KEM_Encaps_ss(epke, ~coinsE)>),
+                                        'cfin', '32'),
+                             H(<
+                                H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                                HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                               Qc, H(<'pub', ~qs>), 
+                                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                               KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                                            <'z1', 'z2', 'z3', 
+                                                             KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                                'sfin', '32'),
+                                     H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                        H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                        H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                        epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                        KEM_Encaps_ct(epke, ~coinsE)>))
+                               >))
+                   ) @ #vk.14 )
+              case C5_Accept
+              solve( !KU( H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                             H(<'pub', ~qc>), H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                             KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>)
+                     ) @ #vk.35 )
+                case c_H
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.49 )
+                  case C3_Msg3
+                  solve( !KU( ~dkS ) @ #vk.80 )
+                    case Reveal_Meter_Kem
+                    by contradiction /* from formulas */
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  by solve( !KU( ~coinsS ) @ #vk.81 )
+                qed
+              qed
+            next
+              case c_HMAC
+              solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                                    'sel', Qc, H(<'pub', ~qs>), 
+                                                    H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                    H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                    KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                    KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                    KEM_Encaps_ct(epke, ~coinsE)>),
+                                                 <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                  KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                  KEM_Encaps_ss(epke, ~coinsE)>),
+                                     'cfin', '32')
+                     ) @ #vk.47 )
+                case c_HKDFExpand
+                solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), x) ) @ #vk.17 )
+                  case C3_Msg3
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                         ) @ #vk.36 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.50 )
+                      case C3_Msg3
+                      solve( !KU( ~dkS ) @ #vk.81 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsS ) @ #vk.82 )
+                    qed
+                  qed
+                next
+                  case S4_Msg4
+                  solve( splitEqs(3) )
+                    case split_case_1
+                    solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                           ) @ #vk.38 )
+                      case c_H
+                      solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.52 )
+                        case S4_Msg4
+                        solve( !KU( ~dkS ) @ #vk.85 )
+                          case Reveal_Meter_Kem
+                          by contradiction /* from formulas */
+                        qed
+                      next
+                        case c_KEM_Encaps_ss
+                        by solve( !KU( ~coinsE ) @ #vk.85 )
+                      qed
+                    qed
+                  next
+                    case split_case_2
+                    solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                           ) @ #vk.38 )
+                      case c_H
+                      solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.52 )
+                        case S4_Msg4
+                        solve( !KU( ~dkS ) @ #vk.85 )
+                          case Reveal_Meter_Kem
+                          by contradiction /* from formulas */
+                        qed
+                      next
+                        case c_KEM_Encaps_ss
+                        by solve( !KU( ~coinsE ) @ #vk.85 )
+                      qed
+                    qed
+                  qed
+                next
+                  case c_KEM_Encaps_ct
+                  solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                 epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                >)
+                         ) @ #vk.36 )
+                    case c_H
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), x) ) @ #vk.50 )
+                      case C3_Msg3
+                      solve( !KU( ~dkS ) @ #vk.83 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case S4_Msg4
+                      solve( !KU( ~dkS ) @ #vk.79 )
+                        case Reveal_Meter_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.57 )
+                        case S4_Msg4
+                        solve( !KU( ~dkC ) @ #vk.75 )
+                          case Reveal_Client_Kem
+                          by contradiction /* from formulas */
+                        qed
+                      next
+                        case c_KEM_Encaps_ss
+                        by solve( !KU( ~coinsC ) @ #vk.76 )
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma response_binding:
+  all-traces
+  "∀ C STc STs th iid val #i.
+    (((((C_Rsp( C, STc, STs, th, iid, val ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (∃ S #j. (S_Val( S, STs, STc, th, iid, val ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs th iid val #i.
+  (C_Rsp( C, STc, STs, th, iid, val ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ S #j. (S_Val( S, STs, STc, th, iid, val ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( StCReq( $C, $STc, $STs, th, Kded, AKs, ~iid ) ▶₀ #i )
+  case C_Get_Prot
+  solve( !KU( aenc(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 
+                                             'Lc', sel, H(<'pub', ~qc>), Qs, 
+                                             H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                             KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                                          <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>),
+                              'ded', '32'),
+                   <$STs, ics>,
+                   <'SC3F', 
+                    HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, 
+                                              H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                              H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                                           <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>),
+                               'ak', '32')
+                   >,
+                   <'GETRSP', ~iid, val>)
+         ) @ #vk.4 )
+    case S_Get_Prot
+    by contradiction /* from formulas */
+  next
+    case c_aenc
+    by solve( !KU( ~iid ) @ #vk.29 )
+  qed
+qed
+
+lemma value_secrecy:
+  all-traces
+  "∀ S STs STc th iid val #i.
+    (((((S_Val( S, STs, STc, th, iid, val ) @ #i) ∧
+        (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+       (¬(∃ #r. RevEcdh( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (¬(∃ #j. K( val ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th iid val #i.
+  (S_Val( S, STs, STc, th, iid, val ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (∃ #j. (K( val ) @ #j))"
+*/
+simplify
+solve( !SrvAssoc( $S, $STs, STc, th, Kded, AKs ) ▶₀ #i )
+  case S6_Accept
+  by solve( !KU( ~val ) @ #vk.6 )
+qed
+
+lemma forward_secrecy:
+  all-traces
+  "∀ C STc STs STsc th k #i.
+    (((((C_Accept( C, STc, STs, STsc, th, k ) @ #i) ∧
+        (∀ #r. (RevKem( STs ) @ #r) ⇒ (#i < #r))) ∧
+       (∀ #r. (RevEcdh( STs ) @ #r) ⇒ (#i < #r))) ∧
+      (∀ #r. (RevKem( STc ) @ #r) ⇒ (#i < #r))) ∧
+     (∀ #r. (RevEcdh( STc ) @ #r) ⇒ (#i < #r))) ⇒
+    (¬(∃ #j. K( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs STsc th k #i.
+  (C_Accept( C, STc, STs, STsc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ #i < #r) ∧
+  (∃ #j. (K( k ) @ #j))"
+*/
+simplify
+solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STsc, Ns, sel, Qs,
+             ctS, KS, ~eske
+       ) ▶₀ #i )
+  case C3_Msg3
+  solve( !ClientLtk( $C, $STc, dkC, pc ) ▶₁ #i )
+    case Setup_Client
+    solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', 
+                                          sel, H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                          KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                                       <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>),
+                           'ded', '32')
+           ) @ #vk.7 )
+      case c_HKDFExpand
+      solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, 
+                                 H(<'pub', ~qc>), Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                 KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>),
+                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), z, z.1>)
+             ) @ #vk.17 )
+        case c_HKDFExtract
+        solve( !KU( H(<'v0a', $STc, $STs, ~Nc, Ns, 'Lc', sel, H(<'pub', ~qc>), 
+                       Qs, H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                       KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), ctC, cte>)
+               ) @ #vk.20 )
+          case c_H
+          solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.33 )
+            case C3_Msg3
+            solve( !KU( ~dkS ) @ #vk.55 )
+              case Reveal_Meter_Kem
+              solve( !KU( H(<KEM_PK(~dkS), H(<'pub', ~ps>)>) ) @ #vk.52 )
+                case c_H
+                solve( !KU( H(<KEM_PK(~dkC), H(<'pub', ~pc>)>) ) @ #vk.54 )
+                  case c_H
+                  solve( splitEqs(0) )
+                    case split_case_3
+                    solve( !KU( KEM_Decaps(ctC, ~dkC) ) @ #vk.48 )
+                      case c_KEM_Decaps
+                      solve( !KU( ~dkC ) @ #vk.62 )
+                        case Reveal_Client_Kem
+                        solve( !KU( KEM_Encaps_ct(KEM_PK(~eske), x) ) @ #vk.28 )
+                          case c_KEM_Encaps_ct
+                          solve( !KU( KEM_Encaps_ss(KEM_PK(~eske), x) ) @ #vk.50 )
+                            case c_KEM_Encaps_ss
+                            solve( !KU( ~Nc ) @ #vk.53 )
+                              case C1_AARQ
+                              solve( !KU( H(<'pub', ~qc>) ) @ #vk.55 )
+                                case C1_AARQ
+                                solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS) ) @ #vk.16 )
+                                  case C3_Msg3
+                                  solve( !KU( KEM_PK(~eske) ) @ #vk.56 )
+                                    case C3_Msg3
+                                    solve( !KU( KEM_PK(~dkS) ) @ #vk.58 )
+                                      case Setup_Meter
+                                      solve( !KU( H(<'pub', ~ps>) ) @ #vk.59 )
+                                        case Setup_Meter
+                                        solve( !KU( KEM_PK(~dkC) ) @ #vk.61 )
+                                          case Setup_Client
+                                          solve( !KU( H(<'pub', ~pc>) ) @ #vk.62 )
+                                            case Setup_Client
+                                            SOLVED // trace found
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma forward_secrecy_meter:
+  all-traces
+  "∀ S STs STc th k #i.
+    (((((S_Accept( S, STs, STc, th, k ) @ #i) ∧
+        (∀ #r. (RevKem( STs ) @ #r) ⇒ (#i < #r))) ∧
+       (∀ #r. (RevEcdh( STs ) @ #r) ⇒ (#i < #r))) ∧
+      (∀ #r. (RevKem( STc ) @ #r) ⇒ (#i < #r))) ∧
+     (∀ #r. (RevEcdh( STc ) @ #r) ⇒ (#i < #r))) ⇒
+    (¬(∃ #j. K( k ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th k #i.
+  (S_Accept( S, STs, STc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ #i < #r) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ #i < #r) ∧
+  (∃ #j. (K( k ) @ #j))"
+*/
+simplify
+solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+  case S4_Msg4
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                          'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                          KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                         >),
+                                       <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                        KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>),
+                           'ded', '32')
+           ) @ #vk.4 )
+      case c_HKDFExpand
+      solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                 KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                              <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+             ) @ #vk.17 )
+        case c_HKDFExtract
+        solve( !KU( KEM_Decaps(ctS, ~dkS) ) @ #vk.28 )
+          case c_KEM_Decaps
+          solve( !KU( ~dkS ) @ #vk.32 )
+            case Reveal_Meter_Kem
+            solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                       Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ct(epke, ~coinsE)>),
+                                                    <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                     KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                     KEM_Encaps_ss(epke, ~coinsE)>),
+                                        'cfin', '32'),
+                             H(<
+                                H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                   KEM_Encaps_ct(epke, ~coinsE)>), 
+                                HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                               Qc, H(<'pub', ~qs>), 
+                                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                                            <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                                'sfin', '32'),
+                                     H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                        H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                        H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                        KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                               >))
+                   ) @ #vk.8 )
+              case c_HMAC
+              solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                                    'sel', Qc, H(<'pub', ~qs>), 
+                                                    H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                    H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                    KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                    KEM_Encaps_ct(epke, ~coinsE)>),
+                                                 <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                  KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                  KEM_Encaps_ss(epke, ~coinsE)>),
+                                     'cfin', '32')
+                     ) @ #vk.33 )
+                case c_HKDFExpand
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                          'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                          epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                          KEM_Encaps_ct(epke, ~coinsE)>),
+                                       <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                        KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>),
+                           'ded', '32')
+           ) @ #vk.4 )
+      case c_HKDFExpand
+      solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                 H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                 H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                 epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                >),
+                              <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                               KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+             ) @ #vk.17 )
+        case c_HKDFExtract
+        solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                                   Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                   KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                   KEM_Encaps_ct(epke, ~coinsE)>),
+                                                <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                 KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                 KEM_Encaps_ss(epke, ~coinsE)>),
+                                    'cfin', '32'),
+                         H(<
+                            H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                            HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                           Qc, H(<'pub', ~qs>), 
+                                                           H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                           H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                           KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                           KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                           KEM_Encaps_ct(epke, ~coinsE)>),
+                                                        <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                         KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                         KEM_Encaps_ss(epke, ~coinsE)>),
+                                            'sfin', '32'),
+                                 H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                    H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                    KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                    KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                           >))
+               ) @ #vk.5 )
+          case C5_Accept
+          solve( !KU( H(<'v0a', $STc, $STs, ~Nc, ~Ns, 'Lc', 'sel', 
+                         H(<'pub', ~qc>), H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                         H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                         KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), KEM_PK(~eske), 
+                         KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                         KEM_Encaps_ct(KEM_PK(~eske), ~coinsE)>)
+                 ) @ #vk.20 )
+            case c_H
+            solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.34 )
+              case C3_Msg3
+              solve( !KU( ~dkS ) @ #vk.65 )
+                case Reveal_Meter_Kem
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.43 )
+                  case S4_Msg4
+                  solve( !KU( ~dkC ) @ #vk.66 )
+                    case Reveal_Client_Kem
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~eske), ~coinsE) ) @ #vk.47 )
+                      case S4_Msg4
+                      by solve( !KU( ~eske ) @ #vk.67 )
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsE ) @ #vk.67 )
+                    qed
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  by solve( !KU( ~coinsC ) @ #vk.67 )
+                qed
+              qed
+            next
+              case c_KEM_Encaps_ss
+              by solve( !KU( ~coinsS ) @ #vk.66 )
+            qed
+          qed
+        next
+          case c_HMAC
+          solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                                'sel', Qc, H(<'pub', ~qs>), 
+                                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                KEM_Encaps_ct(epke, ~coinsE)>),
+                                             <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                              KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                              KEM_Encaps_ss(epke, ~coinsE)>),
+                                 'cfin', '32')
+                 ) @ #vk.32 )
+            case c_HKDFExpand
+            solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), x) ) @ #vk.8 )
+              case C3_Msg3
+              solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                             H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                     ) @ #vk.21 )
+                case c_H
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.35 )
+                  case C3_Msg3
+                  solve( !KU( ~dkS ) @ #vk.66 )
+                    case Reveal_Meter_Kem
+                    by contradiction /* cyclic */
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  by solve( !KU( ~coinsS ) @ #vk.67 )
+                qed
+              qed
+            next
+              case S4_Msg4
+              solve( splitEqs(3) )
+                case split_case_1
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                       ) @ #vk.23 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.37 )
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.70 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* cyclic */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsE ) @ #vk.70 )
+                  qed
+                qed
+              next
+                case split_case_2
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                       ) @ #vk.23 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.37 )
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.70 )
+                      case Reveal_Meter_Kem
+                      by contradiction /* cyclic */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsE ) @ #vk.70 )
+                  qed
+                qed
+              qed
+            next
+              case c_KEM_Encaps_ct
+              solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                             H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                             epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                            >)
+                     ) @ #vk.21 )
+                case c_H
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), x) ) @ #vk.35 )
+                  case C3_Msg3
+                  solve( !KU( ~dkS ) @ #vk.68 )
+                    case Reveal_Meter_Kem
+                    by contradiction /* cyclic */
+                  qed
+                next
+                  case S4_Msg4
+                  solve( !KU( ~dkS ) @ #vk.64 )
+                    case Reveal_Meter_Kem
+                    by contradiction /* cyclic */
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.42 )
+                    case S4_Msg4
+                    solve( !KU( ~dkC ) @ #vk.60 )
+                      case Reveal_Client_Kem
+                      by contradiction /* cyclic */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsC ) @ #vk.61 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma kci_client:
+  all-traces
+  "∀ C STc STs STsc th k #i.
+    (((C_Accept( C, STc, STs, STsc, th, k ) @ #i) ∧
+      (¬(∃ #r. RevKem( STs ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STs ) @ #r))) ⇒
+    (∃ S #j. (S_Running( S, STs, STc, th, k ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ C STc STs STsc th k #i.
+  (C_Accept( C, STc, STs, STsc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RevKem( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ S #j. (S_Running( S, STs, STc, th, k ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( StC2( $C, $STc, $S, $STs, <ekS, Ps>, Nc, ~qc, STsc, Ns, sel, Qs,
+             ctS, KS, ~eske
+       ) ▶₀ #i )
+  case C3_Msg3
+  solve( !ClientLtk( $C, $STc, dkC, pc ) ▶₁ #i )
+    case Setup_Client
+    solve( splitEqs(0) )
+      case split_case_1
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma kci_meter:
+  all-traces
+  "∀ S STs STc th k #i.
+    ((((S_Accept( S, STs, STc, th, k ) @ #i) ∧
+       (¬(∃ #r. RogueMeter( STs ) @ #r))) ∧
+      (¬(∃ #r. RevKem( STc ) @ #r))) ∧
+     (¬(∃ #r. RevEcdh( STc ) @ #r))) ⇒
+    (∃ C STsc #j. (C_Running( C, STc, STs, STsc, th, k ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ S STs STc th k #i.
+  (S_Accept( S, STs, STc, th, k ) @ #i)
+ ∧
+  (∀ #r. (RogueMeter( STs ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevKem( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevEcdh( STc ) @ #r) ⇒ ⊥) ∧
+  (∀ C STsc #j. (C_Running( C, STc, STs, STsc, th, k ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( StS2( $S, $STs, STc, th, TH3, KfinC, k, AKs ) ▶₀ #i )
+  case S4_Msg4
+  solve( splitEqs(1) )
+    case split_case_1
+    solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                               Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                            <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                'cfin', '32'),
+                     H(<
+                        H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                           H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                           ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                           KEM_Encaps_ct(epke, ~coinsE)>), 
+                        HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                       Qc, H(<'pub', ~qs>), 
+                                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ct(epke, ~coinsE)>),
+                                                    <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                     KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                     KEM_Encaps_ss(epke, ~coinsE)>),
+                                        'sfin', '32'),
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                KEM_Encaps_ct(epke, ~coinsE)>))
+                       >))
+           ) @ #vk.3 )
+      case c_HMAC
+      solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                            'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                           >),
+                                         <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                         >),
+                             'cfin', '32')
+             ) @ #vk.16 )
+        case c_HKDFExpand
+        solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>),
+                                <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                 KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+               ) @ #vk.18 )
+          case c_HKDFExtract
+          solve( !KU( KEM_Decaps(ctS, ~dkS) ) @ #vk.29 )
+            case c_KEM_Decaps
+            solve( !KU( ~dkS ) @ #vk.33 )
+              case Reveal_Meter_Kem
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                KEM_Encaps_ct(epke, ~coinsE)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE)>),
+                                                         <'z1', 'z2', 'z3', KEM_Decaps(ctS, ~dkS), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     ctS, epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                     KEM_Encaps_ct(epke, ~coinsE)>))
+                            >)
+                     ) @ #vk.21 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), ctS, epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                       ) @ #vk.25 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.39 )
+                    case S4_Msg4
+                    solve( !KU( ~dkC ) @ #vk.59 )
+                      case Reveal_Client_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsC ) @ #vk.60 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case split_case_2
+    solve( !KU( HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, 
+                                               Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                               H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                               KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                               KEM_Encaps_ct(epke, ~coinsE)>),
+                                            <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                             KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                             KEM_Encaps_ss(epke, ~coinsE)>),
+                                'cfin', '32'),
+                     H(<
+                        H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                           H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                           KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                           KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                        HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                       Qc, H(<'pub', ~qs>), 
+                                                       H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                       H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                       KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                       KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                       KEM_Encaps_ct(epke, ~coinsE)>),
+                                                    <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                     KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                     KEM_Encaps_ss(epke, ~coinsE)>),
+                                        'sfin', '32'),
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                       >))
+           ) @ #vk.3 )
+      case C5_Accept
+      by contradiction /* from formulas */
+    next
+      case c_HMAC
+      solve( !KU( HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 
+                                            'sel', Qc, H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                            KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                           >),
+                                         <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)
+                                         >),
+                             'cfin', '32')
+             ) @ #vk.16 )
+        case c_HKDFExpand
+        solve( !KU( HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                                   H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                   H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                                   epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                                  >),
+                                <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                 KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ss(epke, ~coinsE)>)
+               ) @ #vk.18 )
+          case c_HKDFExtract
+          solve( !KU( KEM_Encaps_ct(KEM_PK(~dkS), x) ) @ #vk.7 )
+            case C3_Msg3
+            solve( !KU( H(<
+                           H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                              KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                           HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                          Qc, H(<'pub', ~qs>), 
+                                                          H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                          KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                                          KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ct(epke, ~coinsE)>),
+                                                       <'z1', 'z2', 'z3', 
+                                                        KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS), 
+                                                        KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                        KEM_Encaps_ss(epke, ~coinsE)>),
+                                           'sfin', '32'),
+                                H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                          >)
+                   ) @ #vk.18 )
+              case c_H
+              solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                             H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                             KEM_Encaps_ct(KEM_PK(~dkS), ~coinsS), epke, 
+                             KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>)
+                     ) @ #vk.21 )
+                case c_H
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsS) ) @ #vk.36 )
+                  case C3_Msg3
+                  solve( !KU( ~dkS ) @ #vk.66 )
+                    case Reveal_Meter_Kem
+                    solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.45 )
+                      case S4_Msg4
+                      solve( !KU( ~dkC ) @ #vk.67 )
+                        case Reveal_Client_Kem
+                        by contradiction /* from formulas */
+                      qed
+                    next
+                      case c_KEM_Encaps_ss
+                      by solve( !KU( ~coinsC ) @ #vk.68 )
+                    qed
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  by solve( !KU( ~coinsS ) @ #vk.67 )
+                qed
+              qed
+            qed
+          next
+            case S4_Msg4
+            solve( splitEqs(3) )
+              case split_case_1
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                         <'z1', 'z2', 'z3', 
+                                                          KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                            >)
+                     ) @ #vk.20 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                       ) @ #vk.23 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.70 )
+                      case Reveal_Meter_Kem
+                      solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.47 )
+                        case S4_Msg4
+                        solve( !KU( ~dkC ) @ #vk.71 )
+                          case Reveal_Client_Kem
+                          by contradiction /* from formulas */
+                        qed
+                      next
+                        case c_KEM_Encaps_ss
+                        by solve( !KU( ~coinsC ) @ #vk.72 )
+                      qed
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsE ) @ #vk.70 )
+                  qed
+                qed
+              qed
+            next
+              case split_case_2
+              solve( !KU( H(<
+                             H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>), 
+                             HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                            Qc, H(<'pub', ~qs>), 
+                                                            H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                            H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                            KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                                            KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                            KEM_Encaps_ct(epke, ~coinsE.1)>),
+                                                         <'z1', 'z2', 'z3', 
+                                                          KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE), 
+                                                          KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ss(epke, ~coinsE.1)>),
+                                             'sfin', '32'),
+                                  H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                     H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                     KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                                     KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>))
+                            >)
+                     ) @ #vk.20 )
+                case c_H
+                solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                               H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                               H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                               KEM_Encaps_ct(KEM_PK(~dkS), ~coinsE), epke, 
+                               KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE.1)>)
+                       ) @ #vk.23 )
+                  case c_H
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), ~coinsE) ) @ #vk.38 )
+                    case S4_Msg4
+                    solve( !KU( ~dkS ) @ #vk.70 )
+                      case Reveal_Meter_Kem
+                      solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.47 )
+                        case S4_Msg4
+                        solve( !KU( ~dkC ) @ #vk.71 )
+                          case Reveal_Client_Kem
+                          by contradiction /* from formulas */
+                        qed
+                      next
+                        case c_KEM_Encaps_ss
+                        by solve( !KU( ~coinsC ) @ #vk.72 )
+                      qed
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsE ) @ #vk.70 )
+                  qed
+                qed
+              qed
+            qed
+          next
+            case c_KEM_Encaps_ct
+            solve( !KU( H(<
+                           H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                              H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                              KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                              KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>), 
+                           HMAC(HKDFExpand(HKDFExtract(H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', 
+                                                          Qc, H(<'pub', ~qs>), 
+                                                          H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                                                          H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                                          KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                                          KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), 
+                                                          KEM_Encaps_ct(epke, ~coinsE)>),
+                                                       <'z1', 'z2', 'z3', KEM_Encaps_ss(KEM_PK(~dkS), x), 
+                                                        KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC), 
+                                                        KEM_Encaps_ss(epke, ~coinsE)>),
+                                           'sfin', '32'),
+                                H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, H(<'pub', ~qs>), 
+                                   H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), 
+                                   KEM_Encaps_ct(KEM_PK(~dkS), x), epke, 
+                                   KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)>))
+                          >)
+                   ) @ #vk.18 )
+              case c_H
+              solve( !KU( H(<'v0a', $STc, $STs, Nc, ~Ns, Lc, 'sel', Qc, 
+                             H(<'pub', ~qs>), H(<KEM_PK(~dkS), H(<'pub', ~ps>)>), 
+                             H(<KEM_PK(~dkC), H(<'pub', ~pc>)>), KEM_Encaps_ct(KEM_PK(~dkS), x), 
+                             epke, KEM_Encaps_ct(KEM_PK(~dkC), ~coinsC), KEM_Encaps_ct(epke, ~coinsE)
+                            >)
+                     ) @ #vk.21 )
+                case c_H
+                solve( !KU( KEM_Encaps_ss(KEM_PK(~dkS), x) ) @ #vk.36 )
+                  case C3_Msg3
+                  solve( !KU( ~dkS ) @ #vk.68 )
+                    case Reveal_Meter_Kem
+                    by solve( !KU( ~coinsS ) @ #vk.48 )
+                  qed
+                next
+                  case S4_Msg4
+                  solve( !KU( ~dkS ) @ #vk.64 )
+                    case Reveal_Meter_Kem
+                    by solve( !KU( ~coinsE ) @ #vk.51 )
+                  qed
+                next
+                  case c_KEM_Encaps_ss
+                  solve( !KU( KEM_Encaps_ss(KEM_PK(~dkC), ~coinsC) ) @ #vk.43 )
+                    case S4_Msg4
+                    solve( !KU( ~dkC ) @ #vk.60 )
+                      case Reveal_Client_Kem
+                      by contradiction /* from formulas */
+                    qed
+                  next
+                    case c_KEM_Encaps_ss
+                    by solve( !KU( ~coinsC ) @ #vk.61 )
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/*
+WARNING: the following wellformedness checks failed!
+
+Variable with mismatching sorts or capitalization
+=================================================
+
+Possible reasons:
+1. Identifiers are case sensitive, i.e.,'x' and 'X' are considered to be different.
+2. The same holds for sorts:, i.e., '$x', 'x', and '~x' are considered to be different.
+
+  rule `C3_Msg3': 
+    1. $STs, STs
+  
+  rule `C5_Accept': 
+    1. $STs, STs
+
+Subterm Convergence Warning
+===========================
+
+  User-defined equations must be convergent and have the finite variant property. The following equations are not subterm convergent. If you are sure that the set of equations is nevertheless convergent and has the finite variant property, you can ignore this warning and continue 
+
+    KEM_Decaps(KEM_Encaps_ct(KEM_PK(sk), coins), sk)
+  = KEM_Encaps_ss(KEM_PK(sk), coins)
+   
+ For more information, please refer to the manual : https://tamarin-prover.com/manual/master/book/010_modeling-issues.html 
+
+Message Derivation Checks
+=========================
+
+  The variables of the following rule(s) are not derivable from their premises, you may be performing unintended pattern matching.
+
+Rule S_Get_Prot: 
+Failed to derive Variable(s): iid
+
+Rule C_Rsp_Prot: 
+Failed to derive Variable(s): val
+*/
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: <ARCHIVE>/formal/m1/variants/ctrl_no_mac_check.spthy
+
+  processing time: 32.91s
+  
+  WARNING: 4 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  exec_handshake (exists-trace): verified (14 steps)
+  key_secrecy (all-traces): verified (10 steps)
+  peer_identity (all-traces): verified (3 steps)
+  agreement_client_injective (all-traces): falsified - found trace (6 steps)
+  agreement_meter_injective (all-traces): verified (52 steps)
+  agreement_meter_running (all-traces): verified (52 steps)
+  exec_protected_get (exists-trace): verified (16 steps)
+  serve_only_when_associated (all-traces): verified (3 steps)
+  request_authenticity (all-traces): verified (49 steps)
+  response_binding (all-traces): verified (5 steps)
+  value_secrecy (all-traces): verified (3 steps)
+  forward_secrecy (all-traces): falsified - found trace (24 steps)
+  forward_secrecy_meter (all-traces): verified (51 steps)
+  kci_client (all-traces): falsified - found trace (5 steps)
+  kci_meter (all-traces): verified (58 steps)
+
+==============================================================================
