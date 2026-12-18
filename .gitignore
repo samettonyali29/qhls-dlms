@@ -1,0 +1,11 @@
+# build output; everything tracked here is source, data or a report
+*.o
+*.d
+*.elf
+*.bin
+*.map
+*.class
+build/
+out/
+__pycache__/
+.sizes.md
